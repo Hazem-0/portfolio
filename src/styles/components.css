@@ -314,6 +314,19 @@
   display: block;
 }
 
+.modal-gallery-stage.is-portrait {
+  background: #070B14;
+}
+
+.modal-gallery-stage.is-portrait .modal-gallery-img {
+  object-fit: contain;
+}
+
+.modal-gallery-thumbs.is-portrait .modal-gallery-thumb img {
+  object-fit: contain;
+  background: #070B14;
+}
+
 .modal-gallery-img[hidden],
 .modal-gallery-video[hidden],
 .modal-gallery-bar[hidden],

@@ -111,6 +111,8 @@ const ICON_DEFS: Record<string, string> = {
 
 // Aliases for matching project IDs and semantic names
 const ALIASES: Record<string, string> = {
+  'career-pilot': 'rocket',
+  'dukkan': 'shopping-cart',
   'local-file-agent': 'cpu',
   'dooms-countdown': 'gamepad-2',
   'newspulse': 'newspaper',

@@ -2,6 +2,8 @@ import projectsData from '../content/projects.json';
 import { playTapSound } from '../utils/audio';
 import { iconSvg, getProjectAppIcon } from '../utils/icons';
 
+const EMULATOR_APP_IDS = new Set(['newspulse', 'tempsphere', 'piatto', 'summaquest', 'nile', 'weatherlens']);
+
 let projectModalReturnFocus: HTMLElement | null = null;
 
 function getFocusableElements(container: HTMLElement): HTMLElement[] {
@@ -187,6 +189,20 @@ export function openProjectModal(projectId: string, options?: { autoplayVideo?: 
   const isDesktop = (project as { formFactor?: string }).formFactor === 'desktop';
   const specs = (() => {
     switch (project.id) {
+      case 'career-pilot':
+        return {
+          platform: 'Android Native (API 26–37)',
+          language: 'Kotlin 2.4',
+          ui: 'Jetpack Compose + Nav 3',
+          arch: 'Multi-Module Clean MVI',
+        };
+      case 'dukkan':
+        return {
+          platform: 'Android Native',
+          language: 'Kotlin 2.0',
+          ui: 'Jetpack Compose (M3)',
+          arch: 'Multi-Module Clean MVVM',
+        };
       case 'local-file-agent':
         return {
           platform: 'Windows Desktop (.NET 10)',
@@ -224,13 +240,14 @@ export function openProjectModal(projectId: string, options?: { autoplayVideo?: 
 
   const launchEmulatorBtn = document.getElementById('modal-launch-emulator-btn') as HTMLElement | null;
   if (launchEmulatorBtn) {
-    launchEmulatorBtn.style.display = isDesktop ? 'none' : 'inline-flex';
+    launchEmulatorBtn.style.display = EMULATOR_APP_IDS.has(project.id) ? 'inline-flex' : 'none';
   }
 
   // Optional Screenshot Gallery & Inline Gameplay Video Player
   type ScreenshotItem = { src: string; caption: string };
   const projectMedia = project as { screenshots?: ScreenshotItem[]; videoUrl?: string };
   const gallerySection = document.getElementById('modal-gallery-section');
+  const galleryStage = gallerySection?.querySelector<HTMLElement>('.modal-gallery-stage') ?? null;
   const galleryMain = document.getElementById('modal-gallery-main') as HTMLImageElement | null;
   const galleryVideo = document.getElementById('modal-gallery-video') as HTMLVideoElement | null;
   const galleryBar = document.getElementById('modal-gallery-bar');
@@ -281,6 +298,9 @@ export function openProjectModal(projectId: string, options?: { autoplayVideo?: 
 
     if (shots.length > 0 || videoUrl) {
       gallerySection.hidden = false;
+      const isPortrait = !isDesktop;
+      galleryStage?.classList.toggle('is-portrait', isPortrait);
+      galleryThumbs.classList.toggle('is-portrait', isPortrait);
 
       if (videoToggle) {
         videoToggle.hidden = !videoUrl;
