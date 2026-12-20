@@ -218,7 +218,6 @@ export function renderProjectsSection(): string {
                 <div class="desktop-window-body${coverImage ? ' has-cover-image' : ''}" style="background: ${p.mockupBg};">
                   ${coverImage ? `
                     <img src="${coverImage}" alt="${p.title} screenshot" class="desktop-cover-img"${coverPosition ? ` style="object-position: ${coverPosition};"` : ''} loading="lazy" />
-                    <div class="desktop-cover-scrim" aria-hidden="true"></div>
                   ` : `
                     <div class="iphone-app-top-row">
                       <div class="iphone-app-icon" style="background: ${p.accentColor}33; border: 1px solid ${p.accentColor}77; display:flex; align-items:center; justify-content:center;">
@@ -226,8 +225,8 @@ export function renderProjectsSection(): string {
                       </div>
                       <div class="iphone-app-name" style="color: #FFF; font-size: 0.72rem;">${p.title}</div>
                     </div>
+                    ${renderMockupScreenPreview(p.id, p.accentColor, p.tags)}
                   `}
-                  ${renderMockupScreenPreview(p.id, p.accentColor, p.tags)}
                 </div>
               </div>
               ` : `

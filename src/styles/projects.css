@@ -374,8 +374,7 @@
 
 .desktop-window-body.has-cover-image {
   position: relative;
-  padding: 10px;
-  justify-content: flex-end;
+  padding: 0;
   overflow: hidden;
 }
 
@@ -391,21 +390,6 @@
 
 .iphone-mockup-wrapper:hover .desktop-cover-img {
   transform: scale(1.05);
-}
-
-.desktop-cover-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(6, 8, 14, 0.88) 0%, rgba(6, 8, 14, 0.28) 52%, rgba(6, 8, 14, 0.08) 100%);
-  pointer-events: none;
-}
-
-.desktop-window-body.has-cover-image .mockup-mini-widget {
-  position: relative;
-  z-index: 1;
-  margin-bottom: 0;
-  padding: 6px 8px;
-  background: rgba(9, 13, 22, 0.72);
 }
 
 .dynamic-island {
