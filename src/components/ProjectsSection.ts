@@ -145,6 +145,7 @@ export function renderProjectsSection(): string {
           const formFactor = (p as { formFactor?: string }).formFactor === 'desktop' ? 'desktop' : 'mobile';
           const isDesktop = formFactor === 'desktop';
           const coverImage = (p as { coverImage?: string }).coverImage;
+          const coverPosition = (p as { coverPosition?: string }).coverPosition;
           const videoUrl = (p as { videoUrl?: string }).videoUrl;
           const isFlagship = ['local-file-agent', 'newspulse', 'tempsphere', 'summaquest'].includes(p.id);
           return `
@@ -197,7 +198,7 @@ export function renderProjectsSection(): string {
                 </div>
                 <div class="desktop-window-body${coverImage ? ' has-cover-image' : ''}" style="background: ${p.mockupBg};">
                   ${coverImage ? `
-                    <img src="${coverImage}" alt="${p.title} screenshot" class="desktop-cover-img" loading="lazy" />
+                    <img src="${coverImage}" alt="${p.title} screenshot" class="desktop-cover-img"${coverPosition ? ` style="object-position: ${coverPosition};"` : ''} loading="lazy" />
                     <div class="desktop-cover-scrim" aria-hidden="true"></div>
                   ` : `
                     <div class="iphone-app-top-row">

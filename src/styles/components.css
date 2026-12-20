@@ -407,6 +407,10 @@
   gap: 8px;
 }
 
+.modal-gallery-thumbs[hidden] {
+  display: none;
+}
+
 .modal-gallery-thumb {
   padding: 0;
   border: 2px solid var(--border-light);

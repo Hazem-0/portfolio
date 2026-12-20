@@ -297,11 +297,12 @@ export function openProjectModal(projectId: string, options?: { autoplayVideo?: 
         };
       }
 
-      galleryThumbs.innerHTML = shots.map((shot, idx) => `
+      galleryThumbs.hidden = shots.length <= 1;
+      galleryThumbs.innerHTML = shots.length > 1 ? shots.map((shot, idx) => `
         <button type="button" class="modal-gallery-thumb${idx === 0 ? ' active' : ''}" data-shot-idx="${idx}" aria-label="View screenshot: ${shot.caption}">
           <img src="${shot.src}" alt="${shot.caption}" loading="lazy" />
         </button>
-      `).join('');
+      `).join('') : '';
 
       galleryThumbs.querySelectorAll<HTMLButtonElement>('.modal-gallery-thumb').forEach(thumb => {
         thumb.addEventListener('click', () => {

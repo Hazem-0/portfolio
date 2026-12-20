@@ -15,7 +15,12 @@
     "label": "LocalFileAgent.exe",
     "tags": ["C# / .NET 10", "WPF Desktop", "Ollama AI", "Hybrid RAG", "SQLite", "OCR"],
     "github": "https://github.com/Hazem-0/Local-File-Agent",
-    "formFactor": "desktop"
+    "formFactor": "desktop",
+    "coverImage": "/assets/local-file-agent/desktop-ui.png",
+    "coverPosition": "center top",
+    "screenshots": [
+      { "src": "/assets/local-file-agent/desktop-ui.png", "caption": "Arabic-First RTL Desktop Interface (WPF / .NET 10)" }
+    ]
   },
   {
     "id": "newspulse",
