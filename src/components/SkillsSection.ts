@@ -432,6 +432,117 @@ class NewsViewModelTest {
     }
 }`,
     desc: 'Deterministic testing of Kotlin Coroutines, StateFlow emissions with CashApp Turbine, MockK, and JUnit5.'
+  },
+  'C#': {
+    title: 'C# 13 / .NET 10 Async Hybrid Search Pipeline',
+    filename: 'Services/HybridSearchEngine.cs',
+    code: `public sealed class HybridSearchEngine(
+    ILexicalIndex lexical,
+    IVectorIndex vector,
+    IEmbeddingClient ollama)
+{
+    public async Task<IReadOnlyList<SearchHit>> QueryAsync(
+        string prompt, CancellationToken ct = default)
+    {
+        var embedding = await ollama.EmbedAsync(prompt, ct);
+        var bm25 = lexical.Search(prompt, limit: 40);
+        var dense = vector.Search(embedding, limit: 40);
+        return ReciprocalRankFusion.Merge(bm25, dense, k: 60);
+    }
+}`,
+    desc: 'Modern C# / .NET 10 engineering with primary constructors, async cancellation tokens, and offline RAG indexing pipelines.'
+  },
+  'C++': {
+    title: 'C++ Systems, Data Structures & Game Loops',
+    filename: 'src/EntityPool.hpp',
+    code: `template <typename T>
+class ObjectPool {
+    std::vector<T> pool_;
+    std::vector<std::size_t> freeList_;
+public:
+    explicit ObjectPool(std::size_t capacity) {
+        pool_.resize(capacity);
+        freeList_.reserve(capacity);
+        for (std::size_t i = capacity; i-- > 0; )
+            freeList_.push_back(i);
+    }
+
+    std::optional<std::size_t> acquire() {
+        if (freeList_.empty()) return std::nullopt;
+        auto id = freeList_.back();
+        freeList_.pop_back();
+        return id;
+    }
+
+    void release(std::size_t id) { freeList_.push_back(id); }
+};`,
+    desc: 'Algorithmic problem solving, memory-aware data structures, and real-time SFML/console software engineered in modern C++.'
+  },
+  'TypeScript / JS': {
+    title: 'Type-Safe Interactive UI & State Utilities',
+    filename: 'src/utils/filterState.ts',
+    code: `export type DomainFilter = 'all' | 'systems' | 'ai' | 'android' | 'ios-flutter';
+
+export function selectProjects<T extends { tags: string[]; category: string }>(
+  items: readonly T[],
+  filter: DomainFilter
+): T[] {
+  if (filter === 'all') return [...items];
+  return items.filter(item =>
+    item.category.toLowerCase().includes(filter) ||
+    item.tags.some(tag => tag.toLowerCase().includes(filter))
+  );
+}`,
+    desc: 'Strict TypeScript, Vite bundling, modular DOM architecture, and responsive web tooling.'
+  },
+  '.NET & WPF': {
+    title: '.NET 10 WPF Desktop Architecture & Commands',
+    filename: 'ViewModels/SearchViewModel.cs',
+    code: `public sealed partial class SearchViewModel : ObservableObject
+{
+    [ObservableProperty] private string _query = string.Empty;
+    [ObservableProperty] private bool _isSearching;
+
+    [RelayCommand]
+    private async Task RunSearchAsync(CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(Query)) return;
+        IsSearching = true;
+        try { await _engine.SearchAsync(Query, ct); }
+        finally { IsSearching = false; }
+    }
+}`,
+    desc: 'Air-gapped Windows desktop applications with WPF XAML, CommunityToolkit MVVM, SQLite storage, and local AI orchestration.'
+  },
+  'Unity 3D': {
+    title: 'Unity 3D C# Combat & AI State Controller',
+    filename: 'Scripts/EnemyBrain.cs',
+    code: `public class EnemyBrain : MonoBehaviour
+{
+    [SerializeField] private float aggroRange = 14f;
+    [SerializeField] private float attackRange = 2.4f;
+    public EnemyState CurrentState { get; private set; } = EnemyState.Patrol;
+
+    public void Evaluate(float distance)
+    {
+        CurrentState = distance <= attackRange ? EnemyState.Attack
+                     : distance <= aggroRange  ? EnemyState.Chase
+                     : EnemyState.Patrol;
+    }
+}`,
+    desc: 'Third-person 3D gameplay architecture, character controllers, enemy state machines, cutscenes, and shader VFX in Unity.'
+  },
+  'Local LLMs / RAG': {
+    title: 'Offline Ollama Embeddings & Hybrid Retrieval',
+    filename: 'AI/LocalRagPipeline.cs',
+    code: `public async Task<string> AnswerLocallyAsync(string question, CancellationToken ct)
+{
+    var chunks = await _searchEngine.SearchAsync(question, topK: 6, ct);
+    var context = string.Join("\\n---\\n", chunks.Select(c => c.Snippet));
+    var prompt = $"Answer strictly from context:\\n{context}\\nQ: {question}";
+    return await _ollama.GenerateAsync(model: "qwen2.5", prompt, ct);
+}`,
+    desc: 'Privacy-first, air-gapped AI retrieval combining lexical BM25, dense vector embeddings, OCR ingestion, and local Ollama inference.'
   }
 };
 
@@ -439,7 +550,7 @@ export function renderSkillsSection(): string {
   const categories = [
     {
       id: 'core',
-      title: 'Mobile & Core Languages',
+      title: 'Programming Languages',
       badge: 'Languages',
       badgeColor: 'blue',
       skills: [
@@ -450,6 +561,18 @@ export function renderSkillsSection(): string {
           svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M24 24H0V0h24L12 12l12 12z" fill="url(#kt-grad)"/><defs><linearGradient id="kt-grad" x1="24" y1="0" x2="0" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#E4485D"/><stop offset=".4" stop-color="#C711E1"/><stop offset="1" stop-color="#7F52FF"/></linearGradient></defs></svg>`
         },
         {
+          name: 'C#',
+          desc: '.NET 10, WPF & Unity',
+          color: '#68217A',
+          svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#68217A" fill-opacity="0.2" stroke="#9B4F96" stroke-width="1.8"/><text x="12" y="15.5" text-anchor="middle" fill="#C084FC" font-family="monospace" font-size="10" font-weight="800">C#</text></svg>`
+        },
+        {
+          name: 'C++',
+          desc: 'Systems, DSA & SFML',
+          color: '#00599C',
+          svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#00599C" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.7"/><text x="12" y="15.2" text-anchor="middle" fill="#7DD3FC" font-family="monospace" font-size="8.2" font-weight="800">C++</text></svg>`
+        },
+        {
           name: 'Swift',
           desc: 'iOS Native Engineering',
           color: '#F05138',
@@ -457,7 +580,7 @@ export function renderSkillsSection(): string {
         },
         {
           name: 'Java',
-          desc: 'Android SDK & RxJava',
+          desc: 'OOP, Android SDK & RxJava',
           color: '#E51F24',
           svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="#E51F24"><path d="M7.8 19.3s-1.2.1-1.7.3c-.5.2-.6.4-.3.6 1 .5 3.7.6 6.3.6 2.2 0 4.9-.1 5.9-.6.4-.2.2-.4-.3-.6-.5-.2-1.7-.3-1.7-.3s1.5-.9 3.5-.7c2 .2 2.1.8 1.1 1.4-2.1 1.1-6.9 1.3-10.4 1.3-3.6 0-7.8-.3-9.5-1.4-.9-.6-.2-1.2 1.3-1.4 1.7-.2 3.5-.1 3.5-.1zm-1-3.6s-1.4.1-2 .3c-.6.2-.7.4-.4.6 1.1.5 4.2.7 7.2.7 2.5 0 5.6-.2 6.7-.7.5-.2.3-.4-.4-.6-.6-.2-2-.3-2-.3s1.7-.8 4-.6c2.3.2 2.4.8 1.2 1.5-2.4 1.2-7.8 1.4-11.8 1.4-4.1 0-8.9-.3-10.8-1.5-1-.7-.2-1.3 1.5-1.5 2-.2 4.1-.2 4.1-.2zM12 1.5c-2.3 2.9.8 4.6 1.7 6.4.7 1.5.3 2.8-.7 3.9 2-1.7 2.5-3.6 1.7-5.1-1-1.8-3.4-2.6-2.7-5.2zm-2.8 3.8C8 7 9.8 8.6 10.4 9.9c.7 1.4.2 2.6-.9 3.6 1.8-1.5 2.1-3.2 1.5-4.6-.9-1.6-2.9-2.3-1.8-3.6z"/></svg>`
         },
@@ -469,13 +592,13 @@ export function renderSkillsSection(): string {
         },
         {
           name: 'Python',
-          desc: 'AI & NLP Pipelines',
+          desc: 'AI, NLP & Scripting',
           color: '#3776AB',
           svg: `<svg width="20" height="20" viewBox="0 0 24 24"><path d="M11.9 1.1c-5 0-4.7 2.2-4.7 2.2l.1 2.3h4.8v.7H4.4S1.1 5.9 1.1 11c0 5 2.9 4.8 2.9 4.8h1.7v-2.4c0-2.8 2.4-2.7 2.4-2.7h4.7c2.3 0 2.2-2.1 2.2-2.1V3.2s.3-2.1-3.1-2.1zm-2.6 1.5c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9z" fill="#3776AB"/><path d="M12.1 22.9c5 0 4.7-2.2 4.7-2.2l-.1-2.3H11.9v-.7h7.7s3.3.4 3.3-4.7c0-5-2.9-4.8-2.9-4.8h-1.7v2.4c0 2.8-2.4 2.7-2.4 2.7H11.2c-2.3 0-2.2 2.1-2.2 2.1v4.4s-.3 2.1 3.1 2.1zm2.6-1.5c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z" fill="#FFD43B"/></svg>`
         },
         {
-          name: 'JavaScript',
-          desc: 'TypeScript & Web Tooling',
+          name: 'TypeScript / JS',
+          desc: 'Web, Vite & Tooling',
           color: '#F7DF1E',
           svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="#F7DF1E"><rect width="24" height="24" rx="4" fill="#F7DF1E"/><path d="M7 17.5c.8.5 1.7.8 2.6.8 1.4 0 2.3-.7 2.3-2.1v-6.4h-2.1v6.4c0 .6-.4.9-.9.9-.4 0-.8-.1-1.1-.3l-.8.7zm7.5.3c1 .6 2.1.9 3.2.9 2.5 0 3.8-1.3 3.8-3.1 0-1.8-1.2-2.5-2.8-3.2-.9-.4-1.4-.7-1.4-1.3 0-.5.4-.9 1.3-.9.7 0 1.4.2 2 .5l.7-1.3c-.7-.4-1.6-.7-2.7-.7-2.3 0-3.5 1.3-3.5 2.9 0 1.6 1.1 2.4 2.7 3.1.9.4 1.5.7 1.5 1.4 0 .6-.5 1-1.6 1-.9 0-1.8-.3-2.5-.7l-.7 1.3z" fill="#000"/></svg>`
         }
@@ -483,8 +606,8 @@ export function renderSkillsSection(): string {
     },
     {
       id: 'ui',
-      title: 'Declarative UI & Multiplatform',
-      badge: 'UI Engines',
+      title: 'Frameworks & Platforms',
+      badge: 'Platforms',
       badgeColor: 'cyan',
       skills: [
         {
@@ -510,12 +633,24 @@ export function renderSkillsSection(): string {
           desc: 'Declarative iOS Views',
           color: '#007AFF',
           svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" fill="#007AFF"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#FFF" stroke-width="2" stroke-linecap="round"/></svg>`
+        },
+        {
+          name: '.NET & WPF',
+          desc: 'Desktop Apps & Local AI',
+          color: '#512BD4',
+          svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="15" rx="2.5" stroke="#8B5CF6" stroke-width="2"/><line x1="8" y1="21" x2="16" y2="21" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="18" x2="12" y2="21" stroke="#8B5CF6" stroke-width="2"/><circle cx="12" cy="10.5" r="2.2" fill="#A78BFA"/></svg>`
+        },
+        {
+          name: 'Unity 3D',
+          desc: 'C# Game & Interactive Systems',
+          color: '#94A3B8',
+          svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5" stroke="#CBD5E1" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 12l8-4.5M12 12l-8-4.5M12 12v9" stroke="#94A3B8" stroke-width="1.6"/></svg>`
         }
       ]
     },
     {
       id: 'arch',
-      title: 'Architecture, Async & Persistence',
+      title: 'Architecture, Data & AI',
       badge: 'Architecture',
       badgeColor: 'green',
       skills: [
@@ -533,21 +668,27 @@ export function renderSkillsSection(): string {
         },
         {
           name: 'Room DB',
-          desc: 'Offline-First SQLite Persistence',
+          desc: 'SQLite & Offline-First Data',
           color: '#3DDC84',
           svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="5" rx="8" ry="3" fill="#3DDC84"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" stroke="#3DDC84" stroke-width="2"/></svg>`
         },
         {
           name: 'Retrofit & Ktor',
-          desc: 'REST & Multiplatform HTTP',
+          desc: 'REST, HTTP & API Design',
           color: '#48B5A9',
           svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1v12z" stroke="#48B5A9" stroke-width="2"/><line x1="4" y1="22" x2="4" y2="15" stroke="#48B5A9" stroke-width="2" stroke-linecap="round"/></svg>`
         },
         {
           name: 'Hilt / DI',
-          desc: 'Dagger-Hilt & Koin DI',
+          desc: 'Dependency Injection',
           color: '#0F9D58',
           svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="#0F9D58" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="#0F9D58" stroke-width="2" stroke-linecap="round"/></svg>`
+        },
+        {
+          name: 'Local LLMs / RAG',
+          desc: 'Ollama, Hybrid & Vector Search',
+          color: '#06B6D4',
+          svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="#22D3EE" stroke-width="2"/><circle cx="5" cy="6" r="2" fill="#06B6D4"/><circle cx="19" cy="6" r="2" fill="#06B6D4"/><circle cx="5" cy="18" r="2" fill="#06B6D4"/><circle cx="19" cy="18" r="2" fill="#06B6D4"/><path d="M6.6 7.4L9.8 10M17.4 7.4L14.2 10M6.6 16.6L9.8 14M17.4 16.6L14.2 14" stroke="#22D3EE" stroke-width="1.6"/></svg>`
         },
         {
           name: 'Firebase',
@@ -571,7 +712,7 @@ export function renderSkillsSection(): string {
         },
         {
           name: 'Git & CI/CD',
-          desc: 'GitHub Actions & Gradle',
+          desc: 'GitHub Flow, Actions & Vercel',
           color: '#F97316',
           svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="18" cy="18" r="3" stroke="#F97316" stroke-width="2"/><circle cx="6" cy="6" r="3" stroke="#F97316" stroke-width="2"/><path d="M13 6h3a2 2 0 012 2v7M6 9v12" stroke="#F97316" stroke-width="2" stroke-linecap="round"/></svg>`
         },
@@ -602,7 +743,7 @@ export function renderSkillsSection(): string {
           <div class="section-header-rule" aria-hidden="true"></div>
         </div>
         <h2 class="section-title">Tech Stack &amp; Capabilities</h2>
-        <p class="section-subtitle">The tools and frameworks I use to build fast, reliable mobile apps — click any skill to view a real code sample.</p>
+        <p class="section-subtitle">Languages, frameworks, and architectural tools I use to engineer reliable software — click any skill to inspect a real code sample.</p>
       </div>
 
       <!-- Skills Grid -->

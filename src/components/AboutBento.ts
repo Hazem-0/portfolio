@@ -15,8 +15,8 @@ export function renderAboutBento(): string {
           </span>
           <div class="section-header-rule" aria-hidden="true"></div>
         </div>
-        <h2 class="section-title">Crafting Scalable Mobile Solutions</h2>
-        <p class="section-subtitle">Blending clean mobile architecture with fast, intuitive user experiences across Android, iOS, Flutter, and Kotlin Multiplatform.</p>
+        <h2 class="section-title">Engineering Scalable Software Systems</h2>
+        <p class="section-subtitle">Crafting apps, solving problems, and learning new skills across mobile, desktop, and AI.</p>
       </div>
 
       <div class="bento-grid">
@@ -33,19 +33,19 @@ export function renderAboutBento(): string {
               <div class="profile-heading-group">
                 <div class="profile-name-verified">
                   <h3 class="profile-name">Hazem Abdelraouf</h3>
-                  <span class="verified-badge" title="Verified Mobile App Developer">${iconSvg('check', { size: 11, strokeWidth: 3 })}</span>
+                  <span class="verified-badge" title="Verified Software Engineer">${iconSvg('check', { size: 11, strokeWidth: 3 })}</span>
                 </div>
-                <p class="profile-title">Mobile App Developer · Android, iOS &amp; Flutter</p>
+                <p class="profile-title">Software Engineer · Mobile, Cross-Platform &amp; Systems</p>
               </div>
             </div>
             <p class="profile-bio-text">
-              I build mobile applications from idea to launch — focusing on fast load times, intuitive interfaces, offline reliability, and maintainable code that grows with your business.
+              Software developer crafting apps, solving problems, and learning new skills. I work across Kotlin, Flutter, Swift, C#/.NET, and C++ to build fast, reliable software.
             </p>
             <div class="profile-mini-tags">
-              <span>Android (Kotlin &amp; Compose)</span>
-              <span>iOS (SwiftUI)</span>
-              <span>Flutter</span>
-              <span>Kotlin Multiplatform</span>
+              <span>Kotlin &amp; Jetpack Compose</span>
+              <span>Flutter &amp; KMP</span>
+              <span>Swift &amp; SwiftUI</span>
+              <span>C# / .NET &amp; C++</span>
             </div>
           </div>
 
@@ -115,8 +115,8 @@ export function renderAboutBento(): string {
               <span class="status-dot"></span>
               <span class="status-text">OPEN FOR PROJECTS &amp; ROLES</span>
             </div>
-            <h3 class="cta-headline">HAVE AN APP IDEA?<br/><span class="cta-highlight">LET'S BUILD IT</span> <em>together.</em></h3>
-            <p class="cta-subtext">Available for freelance mobile projects, startup MVPs, and full-time mobile engineering roles.</p>
+            <h3 class="cta-headline">HAVE A PRODUCT IDEA?<br/><span class="cta-highlight">LET'S ENGINEER IT</span> <em>together.</em></h3>
+            <p class="cta-subtext">Available for full-time software engineering roles, startup MVPs, and freelance builds across mobile, desktop, and web.</p>
           </div>
           <div class="cta-buttons-group">
             <a href="#contact" class="pill-cta-btn shimmer-btn">
@@ -148,8 +148,8 @@ export function renderAboutBento(): string {
             <span class="card-eyebrow">HOW I DELIVER</span>
           </div>
           <div class="quote-body">
-            <p class="quote-italic-text">Great mobile apps feel effortless to the user — fast to open, smooth to scroll, and reliable even when the connection drops.</p>
-            <div class="quote-author-tag">HAZEM ABDELRAOUF · MOBILE DEVELOPER</div>
+            <p class="quote-italic-text">Great software feels effortless to use — fast to respond, resilient offline, and architected cleanly enough to evolve without friction.</p>
+            <div class="quote-author-tag">HAZEM ABDELRAOUF · SOFTWARE ENGINEER</div>
           </div>
         </div>
 
@@ -157,23 +157,23 @@ export function renderAboutBento(): string {
         <div class="bento-stats-row">
           <div class="stat-card-item spotlight-card">
             <div class="spotlight-overlay"></div>
-            <div class="stat-icon" style="display:flex; align-items:center; justify-content:center;">${iconSvg('smartphone', { size: 22, color: 'var(--accent-blue)' })}</div>
-            <div class="stat-number-bold" data-count-up="8" data-suffix="+">8+</div>
-            <div class="stat-label">Shipped Mobile Apps</div>
+            <div class="stat-icon" style="display:flex; align-items:center; justify-content:center;">${iconSvg('code-2', { size: 22, color: 'var(--accent-blue)' })}</div>
+            <div class="stat-number-bold" data-count-up="10" data-suffix="+">10+</div>
+            <div class="stat-label">Shipped Projects</div>
           </div>
 
           <div class="stat-card-item spotlight-card">
             <div class="spotlight-overlay"></div>
             <div class="stat-icon" style="display:flex; align-items:center; justify-content:center;">${iconSvg('layers', { size: 22, color: 'var(--accent-cyan)' })}</div>
-            <div class="stat-number-bold" data-count-up="4">4</div>
-            <div class="stat-label">Mobile Platforms</div>
+            <div class="stat-number-bold" data-count-up="5">5</div>
+            <div class="stat-label">Target Platforms</div>
           </div>
 
           <div class="stat-card-item spotlight-card">
             <div class="spotlight-overlay"></div>
             <div class="stat-icon" style="display:flex; align-items:center; justify-content:center;">${iconSvg('graduation-cap', { size: 22, color: 'var(--accent-purple)' })}</div>
-            <div class="stat-number-bold">ITI</div>
-            <div class="stat-label">9-Month Mobile Diploma</div>
+            <div class="stat-number-bold">CS + ITI</div>
+            <div class="stat-label">B.Sc. CS &amp; 9-Month Diploma</div>
           </div>
         </div>
 

@@ -37,13 +37,15 @@ export function initCountUps(): void {
       const duration = 1800;
       const startTime = performance.now();
 
+      const formatVal = (val: number) => (val >= 1000 ? val.toLocaleString() : String(val));
+
       function step(now: number) {
-        const elapsed = now - startTime;
+        const elapsed = Math.max(0, now - startTime);
         const progress = Math.min(elapsed / duration, 1);
         // Ease-out cubic
         const eased = 1 - Math.pow(1 - progress, 3);
         const current = Math.round(eased * target);
-        el.textContent = `${current}${suffix}`;
+        el.textContent = `${formatVal(current)}${suffix}`;
         if (progress < 1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);

@@ -1,10 +1,8 @@
 import projectsData from '../content/projects.json';
-import { playTapSound, playSuccessSound } from '../utils/audio';
+import { playTapSound } from '../utils/audio';
 import { iconSvg, getProjectAppIcon } from '../utils/icons';
-import { highlightCodeWithLineNumbers } from '../utils/syntaxHighlight';
 
 let projectModalReturnFocus: HTMLElement | null = null;
-let activeProjectRawCode = '';
 
 function getFocusableElements(container: HTMLElement): HTMLElement[] {
   return Array.from(container.querySelectorAll<HTMLElement>(
@@ -12,12 +10,23 @@ function getFocusableElements(container: HTMLElement): HTMLElement[] {
   )).filter(element => !element.hasAttribute('hidden'));
 }
 
+function stopGalleryVideo(): void {
+  const video = document.getElementById('modal-gallery-video') as HTMLVideoElement | null;
+  if (!video) return;
+  video.pause();
+  try {
+    video.currentTime = 0;
+  } catch {
+    // ignore if metadata not yet loaded
+  }
+}
+
 export function renderProjectModal(): string {
   return `
     <div id="project-modal" class="project-modal-overlay" aria-hidden="true" aria-labelledby="modal-title" role="dialog" aria-modal="true" inert>
       <div class="project-modal-card spotlight-card">
         <div class="spotlight-overlay"></div>
-        
+
         <!-- Modal Header -->
         <div class="modal-header">
           <div class="modal-title-group">
@@ -34,19 +43,28 @@ export function renderProjectModal(): string {
           </button>
         </div>
 
-        <!-- Modal Nav Tabs -->
-        <div class="modal-tabs" role="tablist">
-          <button class="modal-tab active" data-tab="overview" role="tab" aria-selected="true">Overview &amp; Specs</button>
-          <button class="modal-tab" data-tab="architecture" role="tab" aria-selected="false">Clean Architecture Flow</button>
-          <button class="modal-tab" data-tab="code" role="tab" aria-selected="false">Production Code</button>
-        </div>
-
-        <!-- Tab Content Pages -->
+        <!-- Modal Body: Overview & Specs -->
         <div class="modal-body">
-          <!-- Overview Tab -->
           <div class="modal-tab-page active" id="tab-page-overview">
+            <div class="modal-gallery" id="modal-gallery-section" hidden>
+              <div class="modal-gallery-stage">
+                <img id="modal-gallery-main" class="modal-gallery-img" src="" alt="" />
+                <video id="modal-gallery-video" class="modal-gallery-video" controls playsinline preload="metadata" hidden></video>
+                <button type="button" id="modal-video-back-btn" class="modal-video-back-btn" hidden>
+                  ${iconSvg('arrow-left', { size: 13 })} Screenshots
+                </button>
+                <div class="modal-gallery-bar" id="modal-gallery-bar">
+                  <span id="modal-gallery-caption" class="modal-gallery-caption"></span>
+                  <button type="button" id="modal-video-toggle" class="modal-video-pill" hidden>
+                    ${iconSvg('play', { size: 12 })} Watch Gameplay
+                  </button>
+                </div>
+              </div>
+              <div class="modal-gallery-thumbs" id="modal-gallery-thumbs" role="group" aria-label="Project screenshots"></div>
+            </div>
+
             <p class="modal-desc-full" id="modal-desc">Detailed description goes here...</p>
-            
+
             <div class="modal-specs-grid">
               <div class="spec-box">
                 <span class="spec-label">Target Platform</span>
@@ -57,7 +75,7 @@ export function renderProjectModal(): string {
                 <span class="spec-value" id="modal-language">Kotlin 2.0</span>
               </div>
               <div class="spec-box">
-                <span class="spec-label">UI Engine</span>
+                <span class="spec-label">UI / Engine</span>
                 <span class="spec-value" id="modal-uiframework">Jetpack Compose</span>
               </div>
               <div class="spec-box">
@@ -68,52 +86,6 @@ export function renderProjectModal(): string {
 
             <div class="modal-tags-container" id="modal-tags">
               <!-- Tags injected dynamically -->
-            </div>
-          </div>
-
-          <!-- Architecture Tab -->
-          <div class="modal-tab-page" id="tab-page-architecture">
-            <div class="arch-flowchart-container">
-              <div class="arch-layer presentation">
-                <div class="layer-badge">PRESENTATION LAYER (Declarative UI &amp; State)</div>
-                <div class="layer-nodes">
-                  <div class="arch-node">Declarative UI (Compose / SwiftUI / Flutter)</div>
-                  <div class="arch-arrow" style="display:flex; align-items:center; justify-content:center;">${iconSvg('arrow-right', { size: 16 })}</div>
-                  <div class="arch-node">ViewModel / BLoC (StateFlow / MVI Intent)</div>
-                </div>
-              </div>
-              <div class="arch-layer domain">
-                <div class="layer-badge">DOMAIN LAYER (Pure Business Rules · Zero Framework Deps)</div>
-                <div class="layer-nodes">
-                  <div class="arch-node">UseCases / Interactors</div>
-                  <div class="arch-arrow" style="display:flex; align-items:center; justify-content:center;">${iconSvg('arrow-right', { size: 16 })}</div>
-                  <div class="arch-node">Domain Entities &amp; Repository Contracts</div>
-                </div>
-              </div>
-              <div class="arch-layer data">
-                <div class="layer-badge">DATA LAYER (Offline-First Persistence &amp; Remote API)</div>
-                <div class="layer-nodes">
-                  <div class="arch-node">Repository Implementation (Single Source of Truth)</div>
-                  <div class="arch-arrow" style="display:flex; align-items:center; justify-content:center;">${iconSvg('arrow-right', { size: 16 })}</div>
-                  <div class="arch-node">Room DB / Ktor / Retrofit / Firebase</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Code Tab -->
-          <div class="modal-tab-page" id="tab-page-code">
-            <div class="code-snippet-box">
-              <div class="code-header">
-                <div class="code-window-dots" aria-hidden="true">
-                  <span class="win-dot red"></span>
-                  <span class="win-dot amber"></span>
-                  <span class="win-dot green"></span>
-                  <span class="code-filename" id="modal-code-filename">MainViewModel.kt</span>
-                </div>
-                <button class="code-copy-btn" id="modal-code-copy">Copy Code</button>
-              </div>
-              <pre class="code-pre"><code class="code-content" id="modal-code-content">// Production code sample...</code></pre>
             </div>
           </div>
         </div>
@@ -135,12 +107,11 @@ export function renderProjectModal(): string {
 export function initProjectModalEvents(): void {
   const modal = document.getElementById('project-modal');
   const closeBtn = document.getElementById('modal-close-btn');
-  const tabs = document.querySelectorAll('.modal-tab');
-  const pages = document.querySelectorAll('.modal-tab-page');
 
   if (!modal) return;
 
   function closeModal() {
+    stopGalleryVideo();
     modal?.classList.remove('visible');
     modal?.setAttribute('aria-hidden', 'true');
     modal?.setAttribute('inert', '');
@@ -177,25 +148,6 @@ export function initProjectModalEvents(): void {
     }
   });
 
-  // Tab Switching
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      pages.forEach(p => p.classList.remove('active'));
-
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected', 'true');
-      const targetPageId = `tab-page-${tab.getAttribute('data-tab')}`;
-      const targetPage = document.getElementById(targetPageId);
-      if (targetPage) targetPage.classList.add('active');
-
-      playTapSound(600, 0.03);
-    });
-  });
-
   // Launch in emulator action
   document.getElementById('modal-launch-emulator-btn')?.addEventListener('click', () => {
     const currentAppId = modal.getAttribute('data-active-project');
@@ -211,18 +163,9 @@ export function initProjectModalEvents(): void {
       if (appIcon) appIcon.click();
     }, 500);
   });
-
-  // Copy code button
-  document.getElementById('modal-code-copy')?.addEventListener('click', (e) => {
-    navigator.clipboard.writeText(activeProjectRawCode);
-    playSuccessSound();
-    const btn = e.currentTarget as HTMLElement;
-    btn.innerHTML = `${iconSvg('check', { size: 13, color: '#34D399' })} Copied!`;
-    setTimeout(() => { btn.textContent = 'Copy Code'; }, 2000);
-  });
 }
 
-export function openProjectModal(projectId: string): void {
+export function openProjectModal(projectId: string, options?: { autoplayVideo?: boolean }): void {
   const modal = document.getElementById('project-modal');
   const project = projectsData.find(p => p.id === projectId);
   if (!modal || !project) return;
@@ -240,10 +183,150 @@ export function openProjectModal(projectId: string): void {
   (document.getElementById('modal-title') as HTMLElement).textContent = project.title;
   (document.getElementById('modal-category') as HTMLElement).textContent = project.category;
   (document.getElementById('modal-desc') as HTMLElement).textContent = project.description;
-  (document.getElementById('modal-platform') as HTMLElement).textContent = project.tags.includes('iOS') ? 'iOS Native' : project.tags.includes('KMP') ? 'Android & iOS (KMP Shared)' : project.tags.includes('Flutter') ? 'Flutter Cross-Platform' : 'Android Native (Kotlin)';
-  (document.getElementById('modal-language') as HTMLElement).textContent = project.tags[0];
-  (document.getElementById('modal-uiframework') as HTMLElement).textContent = project.tags[1] || 'Declarative UI';
-  (document.getElementById('modal-arch') as HTMLElement).textContent = project.tags.includes('MVI') ? 'MVI Clean Architecture' : project.tags.includes('MVP') ? 'MVP Architecture' : 'Clean Architecture + MVVM';
+
+  const isDesktop = (project as { formFactor?: string }).formFactor === 'desktop';
+  const specs = (() => {
+    switch (project.id) {
+      case 'local-file-agent':
+        return {
+          platform: 'Windows Desktop (.NET 10)',
+          language: 'C# 13',
+          ui: 'WPF (XAML)',
+          arch: 'Hybrid RAG + Clean MVVM',
+        };
+      case 'dooms-countdown':
+        return {
+          platform: 'Unity 3D / Windows',
+          language: 'C#',
+          ui: 'Unity Engine',
+          arch: 'Component & State Machine',
+        };
+      default:
+        return {
+          platform: project.tags.includes('iOS')
+            ? 'iOS Native'
+            : project.tags.some(t => t.includes('Multiplatform') || t.includes('KMP'))
+              ? 'Android & iOS (KMP Shared)'
+              : project.tags.includes('Flutter')
+                ? 'Flutter Cross-Platform'
+                : 'Android Native (Kotlin)',
+          language: project.tags[0],
+          ui: project.tags[1] || 'Declarative UI',
+          arch: project.tags.includes('MVI') ? 'MVI Clean Architecture' : project.tags.includes('MVP') ? 'MVP Architecture' : 'Clean Architecture + MVVM',
+        };
+    }
+  })();
+
+  (document.getElementById('modal-platform') as HTMLElement).textContent = specs.platform;
+  (document.getElementById('modal-language') as HTMLElement).textContent = specs.language;
+  (document.getElementById('modal-uiframework') as HTMLElement).textContent = specs.ui;
+  (document.getElementById('modal-arch') as HTMLElement).textContent = specs.arch;
+
+  const launchEmulatorBtn = document.getElementById('modal-launch-emulator-btn') as HTMLElement | null;
+  if (launchEmulatorBtn) {
+    launchEmulatorBtn.style.display = isDesktop ? 'none' : 'inline-flex';
+  }
+
+  // Optional Screenshot Gallery & Inline Gameplay Video Player
+  type ScreenshotItem = { src: string; caption: string };
+  const projectMedia = project as { screenshots?: ScreenshotItem[]; videoUrl?: string };
+  const gallerySection = document.getElementById('modal-gallery-section');
+  const galleryMain = document.getElementById('modal-gallery-main') as HTMLImageElement | null;
+  const galleryVideo = document.getElementById('modal-gallery-video') as HTMLVideoElement | null;
+  const galleryBar = document.getElementById('modal-gallery-bar');
+  const galleryCaption = document.getElementById('modal-gallery-caption');
+  const galleryThumbs = document.getElementById('modal-gallery-thumbs');
+  const videoToggle = document.getElementById('modal-video-toggle') as HTMLButtonElement | null;
+  const videoBackBtn = document.getElementById('modal-video-back-btn') as HTMLButtonElement | null;
+
+  stopGalleryVideo();
+
+  if (gallerySection && galleryMain && galleryCaption && galleryThumbs) {
+    const shots = projectMedia.screenshots || [];
+    const videoUrl = projectMedia.videoUrl || '';
+
+    const showGalleryImage = (idx: number) => {
+      const selected = shots[idx];
+      if (!selected) return;
+      stopGalleryVideo();
+      if (galleryVideo) galleryVideo.hidden = true;
+      if (videoBackBtn) videoBackBtn.hidden = true;
+      galleryMain.hidden = false;
+      if (galleryBar) galleryBar.hidden = false;
+      galleryMain.src = selected.src;
+      galleryMain.alt = `${project.title} — ${selected.caption}`;
+      galleryCaption.textContent = selected.caption;
+      galleryThumbs.querySelectorAll('.modal-gallery-thumb').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
+    };
+
+    const showGalleryVideo = (autoplay: boolean) => {
+      if (!galleryVideo || !videoUrl) return;
+      const desiredSrc = new URL(videoUrl, window.location.origin).href;
+      if (galleryVideo.src !== desiredSrc || galleryVideo.error || galleryVideo.readyState === 0) {
+        galleryVideo.src = videoUrl;
+        galleryVideo.load();
+      }
+      galleryVideo.poster = shots[1]?.src || shots[0]?.src || '';
+      galleryMain.hidden = true;
+      if (galleryBar) galleryBar.hidden = true;
+      galleryVideo.hidden = false;
+      if (videoBackBtn) videoBackBtn.hidden = false;
+      galleryThumbs.querySelectorAll('.modal-gallery-thumb').forEach(el => el.classList.remove('active'));
+      if (autoplay) {
+        galleryVideo.play().catch(() => {});
+      }
+    };
+
+    if (shots.length > 0 || videoUrl) {
+      gallerySection.hidden = false;
+
+      if (videoToggle) {
+        videoToggle.hidden = !videoUrl;
+        videoToggle.onclick = () => {
+          showGalleryVideo(true);
+          playTapSound(700, 0.04);
+        };
+      }
+
+      if (videoBackBtn) {
+        videoBackBtn.onclick = () => {
+          showGalleryImage(0);
+          playTapSound(600, 0.03);
+        };
+      }
+
+      galleryThumbs.innerHTML = shots.map((shot, idx) => `
+        <button type="button" class="modal-gallery-thumb${idx === 0 ? ' active' : ''}" data-shot-idx="${idx}" aria-label="View screenshot: ${shot.caption}">
+          <img src="${shot.src}" alt="${shot.caption}" loading="lazy" />
+        </button>
+      `).join('');
+
+      galleryThumbs.querySelectorAll<HTMLButtonElement>('.modal-gallery-thumb').forEach(thumb => {
+        thumb.addEventListener('click', () => {
+          const idx = Number(thumb.getAttribute('data-shot-idx') || '0');
+          showGalleryImage(idx);
+          playTapSound(640, 0.03);
+        });
+      });
+
+      if (options?.autoplayVideo && videoUrl) {
+        showGalleryVideo(true);
+      } else if (shots.length > 0) {
+        showGalleryImage(0);
+      }
+    } else {
+      gallerySection.hidden = true;
+      galleryThumbs.innerHTML = '';
+      if (galleryVideo) {
+        galleryVideo.hidden = true;
+        galleryVideo.removeAttribute('src');
+      }
+      if (videoToggle) videoToggle.hidden = true;
+      if (videoBackBtn) videoBackBtn.hidden = true;
+    }
+  }
 
   const tagsContainer = document.getElementById('modal-tags');
   if (tagsContainer) {
@@ -252,155 +335,6 @@ export function openProjectModal(projectId: string): void {
 
   const ghLink = document.getElementById('modal-gh-link') as HTMLAnchorElement | null;
   if (ghLink) ghLink.href = project.github;
-
-  const codeContent = document.getElementById('modal-code-content');
-  const codeFilename = document.getElementById('modal-code-filename');
-
-  if (codeContent && codeFilename) {
-    let rawSnippet = '';
-    if (project.id === 'newspulse') {
-      codeFilename.textContent = 'NewsRepositoryImpl.kt (KMP Shared)';
-      rawSnippet = `class NewsRepositoryImpl(
-    private val httpClient: HttpClient,
-    private val newsDao: NewsDao
-) : NewsRepository {
-    override fun getTopHeadlines(): Flow<Result<List<Article>>> = flow {
-        emit(Result.Loading)
-        val cached = newsDao.getAllArticles()
-        if (cached.isNotEmpty()) emit(Result.Success(cached))
-        
-        try {
-            val response: NewsResponse = httpClient.get("v2/top-headlines").body()
-            newsDao.insertArticles(response.articles)
-            emit(Result.Success(response.articles))
-        } catch (e: Exception) {
-            if (cached.isEmpty()) emit(Result.Error(e))
-        }
-    }.flowOn(Dispatchers.IO)
-}`;
-    } else if (project.id === 'tempsphere') {
-      codeFilename.textContent = 'WeatherViewModel.kt';
-      rawSnippet = `@HiltViewModel
-class WeatherViewModel @Inject constructor(
-    private val getWeatherUseCase: GetWeatherUseCase
-) : ViewModel() {
-    private val _uiState = MutableStateFlow<WeatherUiState>(WeatherUiState.Loading)
-    val uiState: StateFlow<WeatherUiState> = _uiState.asStateFlow()
-
-    fun fetchForecast(city: String) = viewModelScope.launch {
-        getWeatherUseCase(city)
-            .catch { _uiState.value = WeatherUiState.Error(it.message) }
-            .collect { _uiState.value = WeatherUiState.Success(it) }
-    }
-}`;
-    } else if (project.id === 'piatto') {
-      codeFilename.textContent = 'MealDetailPresenter.java (MVP)';
-      rawSnippet = `public class MealDetailPresenter implements MealContract.Presenter {
-    private final MealRepository repository;
-    private final MealContract.View view;
-    private final CompositeDisposable disposables = new CompositeDisposable();
-
-    public MealDetailPresenter(MealRepository repository, MealContract.View view) {
-        this.repository = repository;
-        this.view = view;
-    }
-
-    @Override
-    public void getMealById(String id) {
-        view.showLoading();
-        disposables.add(repository.fetchMealDetails(id)
-            .subscribeOn(Schedulers.io())
-            .observeOn(AndroidSchedulers.mainThread())
-            .subscribe(view::showMealDetails, view::showError)
-        );
-    }
-}`;
-    } else if (project.id === 'sportix') {
-      codeFilename.textContent = 'LeaguePresenter.swift (MVP)';
-      rawSnippet = `class LeaguePresenter: LeaguePresenterProtocol {
-    weak var view: LeagueViewProtocol?
-    private let networkService: NetworkServiceProtocol
-    private let coreDataManager: CoreDataManager
-    
-    init(view: LeagueViewProtocol, networkService: NetworkServiceProtocol, coreDataManager: CoreDataManager) {
-        self.view = view
-        self.networkService = networkService
-        self.coreDataManager = coreDataManager
-    }
-    
-    func fetchLeagues(for sport: String) {
-        view?.showLoadingIndicator()
-        networkService.request(endpoint: .leagues(sport)) { [weak self] (result: Result<[League], Error>) in
-            self?.view?.hideLoadingIndicator()
-            switch result {
-            case .success(let leagues):
-                self?.view?.didFetchLeagues(leagues)
-            case .failure(let error):
-                self?.view?.didFailWithError(error.localizedDescription)
-            }
-        }
-    }
-}`;
-    } else if (project.id === 'weatherlens') {
-      codeFilename.textContent = 'WeatherViewModel.swift (SwiftUI)';
-      rawSnippet = `import SwiftUI
-import Combine
-
-@MainActor
-final class WeatherViewModel: ObservableObject {
-    @Published private(set) var uiState: WeatherUiState = .idle
-    private let repository: WeatherRepositoryProtocol
-    
-    init(repository: WeatherRepositoryProtocol = WeatherRepository()) {
-        self.repository = repository
-    }
-    
-    func searchCity(_ query: String) async {
-        uiState = .loading
-        do {
-            let forecast = try await repository.getForecast(for: query)
-            uiState = .success(forecast)
-        } catch {
-            uiState = .error(error.localizedDescription)
-        }
-    }
-}`;
-    } else if (project.id === 'summaquest') {
-      codeFilename.textContent = 'summarizer_bloc.dart (Flutter AI)';
-      rawSnippet = `class SummarizerBloc extends Bloc<SummarizerEvent, SummarizerState> {
-  final AiRepository aiRepository;
-  
-  SummarizerBloc({required this.aiRepository}) : super(SummarizerInitial()) {
-    on<GenerateSummaryEvent>((event, emit) async {
-      emit(SummarizerGenerating(progress: 0.2));
-      try {
-        final result = await aiRepository.summarizeDocument(
-          text: event.inputText,
-          maxLength: event.targetLength
-        );
-        emit(SummarizerSuccess(summary: result));
-      } catch (e) {
-        emit(SummarizerFailure(error: e.toString()));
-      }
-    });
-  }
-}`;
-    } else {
-      codeFilename.textContent = 'CartCubit.dart (Flutter)';
-      rawSnippet = `class CartCubit extends Cubit<CartState> {
-  final CartRepository repository;
-  CartCubit(this.repository) : super(const CartInitial());
-
-  Future<void> addItem(Product item) async {
-    final currentItems = state is CartLoaded ? (state as CartLoaded).items : <Product>[];
-    emit(CartLoaded(items: [...currentItems, item], total: _calculateTotal([...currentItems, item])));
-  }
-}`;
-    }
-
-    activeProjectRawCode = rawSnippet;
-    codeContent.innerHTML = highlightCodeWithLineNumbers(rawSnippet);
-  }
 
   modal.classList.add('visible');
   modal.setAttribute('aria-hidden', 'false');

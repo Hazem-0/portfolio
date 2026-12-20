@@ -52,7 +52,7 @@ export function renderContributionsSection(): string {
           <div class="section-header-rule" aria-hidden="true"></div>
         </div>
         <h2 class="section-title">Open Source &amp; GitHub Activity</h2>
-        <p class="section-subtitle">Consistent daily building, public mobile repositories, and open-source contributions on GitHub.</p>
+        <p class="section-subtitle">Consistent daily engineering, public software repositories across mobile, desktop, AI, and systems on GitHub.</p>
       </div>
 
       <div class="contributions-container">

@@ -56,7 +56,7 @@ export function renderHeroSection(): string {
 
         <!-- Live Status Pill -->
         <div class="hero-status-pill">
-          <span class="hero-status-text">Available for Mobile Projects &amp; Roles · Cairo, EG</span>
+          <span class="hero-status-text">Available for Software Engineering Roles &amp; Projects · Cairo, EG</span>
         </div>
 
         <h1 class="hero-name-title" aria-label="Hazem Abdelraouf">
@@ -70,22 +70,22 @@ export function renderHeroSection(): string {
 
         <div class="hero-tagline-wrapper" aria-live="polite">
           <span class="hero-tagline-prefix">— </span>
-          <span id="hero-typewriter" class="hero-tagline-text">Mobile App Developer</span>
+          <span id="hero-typewriter" class="hero-tagline-text">Software Engineer</span>
           <span class="hero-typewriter-cursor" aria-hidden="true">|</span>
         </div>
 
         <p class="hero-summary-lead">
-          I build fast, reliable mobile applications for <strong>Android</strong> and <strong>iOS</strong> using <strong>Kotlin &amp; Jetpack Compose</strong>, <strong>Flutter</strong>, <strong>Kotlin Multiplatform</strong>, and <strong>SwiftUI</strong>.
+          Software developer <strong>crafting apps</strong>, <strong>solving problems</strong>, and <strong>learning new skills</strong>.
         </p>
 
         <div class="hero-cta-row">
           <a href="#projects" class="hero-cta-btn primary shimmer-btn" id="cta-projects">
-            <span class="btn-text">View My Apps</span>
+            <span class="btn-text">View My Work</span>
             <span class="btn-arrow">${iconSvg('arrow-right', { size: 15 })}</span>
           </a>
           <a href="#emulator" class="hero-cta-btn emulator-btn" id="cta-emulator">
             ${iconSvg('smartphone', { size: 15 })}
-            <span class="btn-text">Try Live Emulator</span>
+            <span class="btn-text">Interactive Lab</span>
           </a>
           <a href="/cv.pdf" download class="hero-cta-btn secondary" id="cta-cv" title="Download Official CV (PDF)">
             ${iconSvg('download', { size: 15 })}

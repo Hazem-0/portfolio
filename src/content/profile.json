@@ -1,11 +1,11 @@
 {
   "fullName": "Hazem Abdelraouf Mohammed",
   "name": "Hazem Abdelraouf",
-  "title": "Android Developer & Cross-Platform Mobile Engineer",
-  "tagline": "Mobile Developer specializing in Native Android (Kotlin, Jetpack Compose), KMP, Flutter & iOS (SwiftUI). Building scalable mobile apps using Clean Architecture.",
+  "title": "Software Engineer",
+  "tagline": "Software developer crafting apps, solving problems, and learning new skills — across Kotlin, Flutter, Swift, C#/.NET, and C++.",
   "location": "Cairo, Egypt",
-  "availability": "Available for High-Impact Mobile Engineering Roles",
-  "summary": "Mobile Developer with experience in Native Android development, building scalable mobile applications using clean architecture and maintainable code. Focused on delivering high-quality solutions in Agile environments with a fast learning, adaptable mindset, and strong problem-solving, teamwork, and communication skills.",
+  "availability": "Available for Software Engineering Roles & Projects",
+  "summary": "Software Engineer with a Computer Science foundation and deep expertise across Native Android, Cross-Platform Mobile, Desktop AI Systems, and Clean Architecture. Focused on building fast, maintainable, offline-capable software in Agile environments with strong problem-solving and engineering discipline.",
   "phone": "+20 101 360 8519",
   "email": "hazemabdelraouf6@gmail.com",
   "github": "https://github.com/Hazem-0",
@@ -47,8 +47,8 @@
     }
   ],
   "stats": [
-    { "number": "8+", "label": "Shipped Mobile Apps", "icon": "smartphone" },
-    { "number": "4", "label": "Mobile Platforms", "icon": "layers" },
-    { "number": "ITI", "label": "Native Android Track", "icon": "graduation-cap" }
+    { "number": "10+", "label": "Shipped Software Projects", "icon": "code-2" },
+    { "number": "5", "label": "Target Platforms", "icon": "layers" },
+    { "number": "CS + ITI", "label": "Engineering Foundation", "icon": "graduation-cap" }
   ]
 }

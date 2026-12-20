@@ -3,9 +3,9 @@ import { iconSvg } from '../utils/icons';
 
 export function renderContactSection(): string {
   const inquiryTypes = [
-    { label: 'Build a New App', subject: 'New Mobile App Project Inquiry' },
-    { label: 'Full-Time Role', subject: 'Mobile Developer Role Opportunity' },
-    { label: 'App Feature / Redesign', subject: 'Mobile App Upgrade / Feature Inquiry' },
+    { label: 'Software Engineering Role', subject: 'Software Engineer Role Opportunity' },
+    { label: 'Build a Product / App', subject: 'New Software / App Project Inquiry' },
+    { label: 'Architecture / Feature Work', subject: 'Software Upgrade / Feature Inquiry' },
     { label: 'General Hello', subject: 'Hello Hazem — Quick Question' },
   ];
 
@@ -20,7 +20,7 @@ export function renderContactSection(): string {
           <div class="section-header-rule" aria-hidden="true"></div>
         </div>
         <h2 class="section-title">Start a Project or Say Hello</h2>
-        <p class="section-subtitle">Need a mobile app built from scratch, want to upgrade an existing product, or hiring a mobile developer? Let's talk.</p>
+        <p class="section-subtitle">Hiring a software engineer, building a new product from scratch, or scaling an existing system? Let's talk.</p>
       </div>
 
       <div class="contact-bento-grid">
@@ -57,7 +57,7 @@ export function renderContactSection(): string {
             </div>
             <div class="form-group">
               <label for="subject">Subject</label>
-              <input type="text" id="subject" name="subject" value="New Mobile App Project Inquiry" placeholder="Project Inquiry / Job Opportunity" required />
+              <input type="text" id="subject" name="subject" value="Software Engineer Role Opportunity" placeholder="Project Inquiry / Job Opportunity" required />
             </div>
             <div class="form-group">
               <label for="message">Project or Role Details</label>
@@ -81,7 +81,7 @@ export function renderContactSection(): string {
             </div>
             <div class="info-content">
               <h3>Available for Projects &amp; Hiring</h3>
-              <p>Open to freelance mobile app projects, startup MVPs, and full-time roles (Remote, Hybrid, or Cairo On&#8209;Site).</p>
+              <p>Open to full-time software engineering roles, startup MVPs, and freelance builds across mobile, desktop, and web (Remote, Hybrid, or Cairo On&#8209;Site).</p>
             </div>
           </div>
 

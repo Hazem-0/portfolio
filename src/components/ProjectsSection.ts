@@ -6,6 +6,22 @@ import { iconSvg, getProjectAppIcon } from '../utils/icons';
 
 function renderMockupScreenPreview(projectId: string, accentColor: string, tags: string[]): string {
   switch (projectId) {
+    case 'local-file-agent':
+      return `
+        <div class="mockup-mini-widget">
+          <div class="mockup-widget-pill" style="color:${accentColor};">HYBRID RAG · OFFLINE</div>
+          <div class="mockup-widget-headline">Arabic + PDF Semantic Search</div>
+          <div class="mockup-widget-meta">Ollama · C# / .NET 10 · Air-Gapped</div>
+        </div>
+      `;
+    case 'dooms-countdown':
+      return `
+        <div class="mockup-mini-widget">
+          <div class="mockup-widget-pill" style="color:${accentColor};">UNITY 3D · C#</div>
+          <div class="mockup-widget-headline">Third-Person Action Combat</div>
+          <div class="mockup-widget-meta">Wave AI · Shaders · Cutscenes</div>
+        </div>
+      `;
     case 'newspulse':
       return `
         <div class="mockup-mini-widget">
@@ -74,12 +90,24 @@ function renderMockupScreenPreview(projectId: string, accentColor: string, tags:
 }
 
 export function renderProjectsSection(): string {
+  const isDesktopItem = (p: (typeof projectsData)[number]) => (p as { formFactor?: string }).formFactor === 'desktop';
+  const matchesFilter = (p: (typeof projectsData)[number], filter: string) => {
+    const cat = p.category.toLowerCase();
+    const tags = p.tags.join(' ').toLowerCase();
+    if (filter === 'all') return true;
+    if (filter === 'systems') return isDesktopItem(p) || cat.includes('desktop') || cat.includes('web') || cat.includes('game');
+    if (filter === 'ai') return cat.includes('ai') || tags.includes('ai') || tags.includes('llm') || tags.includes('rag') || tags.includes('ollama');
+    if (filter === 'android') return cat.includes('android') || cat.includes('kmp') || tags.includes('android') || tags.includes('multiplatform');
+    if (filter === 'ios-flutter') return cat.includes('ios') || cat.includes('flutter') || tags.includes('ios') || tags.includes('swift') || tags.includes('flutter');
+    return false;
+  };
+
   const filterCategories = [
-    { label: 'All Apps', filter: 'all', count: projectsData.length },
-    { label: 'Android', filter: 'android', count: projectsData.filter(p => p.category.toLowerCase().includes('android') || p.tags.some(t => t.toLowerCase().includes('android'))).length },
-    { label: 'iOS', filter: 'ios', count: projectsData.filter(p => p.category.toLowerCase().includes('ios') || p.tags.some(t => t.toLowerCase().includes('ios') || t.toLowerCase().includes('swift'))).length },
-    { label: 'Flutter & AI', filter: 'flutter', count: projectsData.filter(p => p.category.toLowerCase().includes('flutter') || p.tags.some(t => t.toLowerCase().includes('flutter'))).length },
-    { label: 'Cross-Platform KMP', filter: 'kmp', count: projectsData.filter(p => p.category.toLowerCase().includes('kmp') || p.tags.some(t => t.toLowerCase().includes('multiplatform'))).length },
+    { label: 'All Projects', filter: 'all', count: projectsData.length },
+    { label: 'Desktop & 3D Games', filter: 'systems', count: projectsData.filter(p => matchesFilter(p, 'systems')).length },
+    { label: 'AI & Data', filter: 'ai', count: projectsData.filter(p => matchesFilter(p, 'ai')).length },
+    { label: 'Android & KMP', filter: 'android', count: projectsData.filter(p => matchesFilter(p, 'android')).length },
+    { label: 'iOS & Flutter', filter: 'ios-flutter', count: projectsData.filter(p => matchesFilter(p, 'ios-flutter')).length },
   ];
 
   return `
@@ -92,12 +120,12 @@ export function renderProjectsSection(): string {
           </span>
           <div class="section-header-rule" aria-hidden="true"></div>
         </div>
-        <h2 class="section-title">Featured Mobile Apps</h2>
-        <p class="section-subtitle">Explore real Android, iOS, and Cross-Platform applications — built for speed, offline reliability, and great everyday user experience.</p>
+        <h2 class="section-title">Featured Engineering Work</h2>
+        <p class="section-subtitle">Selected software projects spanning desktop AI agents, native Android &amp; iOS apps, cross-platform systems, and 3D games.</p>
       </div>
 
       <!-- Interactive Category Filter Bar -->
-      <div class="projects-filter-bar" role="group" aria-label="Filter projects by platform">
+      <div class="projects-filter-bar" role="group" aria-label="Filter projects by domain">
         ${filterCategories.map((cat, i) => `
           <button 
             class="project-filter-btn ${i === 0 ? 'active' : ''}" 
@@ -114,7 +142,11 @@ export function renderProjectsSection(): string {
       <div class="projects-grid" id="projects-grid">
         ${projectsData.map((p, i) => {
           const isIOS = p.category.toLowerCase().includes('ios');
-          const isFlagship = ['newspulse', 'tempsphere', 'summaquest'].includes(p.id);
+          const formFactor = (p as { formFactor?: string }).formFactor === 'desktop' ? 'desktop' : 'mobile';
+          const isDesktop = formFactor === 'desktop';
+          const coverImage = (p as { coverImage?: string }).coverImage;
+          const videoUrl = (p as { videoUrl?: string }).videoUrl;
+          const isFlagship = ['local-file-agent', 'newspulse', 'tempsphere', 'summaquest'].includes(p.id);
           return `
           <article 
             class="project-card beam-card spotlight-card${i >= 6 ? ' project-archive-card' : ''}" 
@@ -122,6 +154,7 @@ export function renderProjectsSection(): string {
             data-project-id="${p.id}"
             data-category="${p.category.toLowerCase()}"
             data-tags="${p.tags.join(' ').toLowerCase()}"
+            data-form-factor="${formFactor}"
             ${i >= 6 ? 'hidden' : ''}
           >
             <div class="spotlight-overlay"></div>
@@ -136,7 +169,7 @@ export function renderProjectsSection(): string {
                 <span class="project-year">${p.timeframe}</span>
               </div>
               ${isFlagship ? `<span class="project-flagship-pill">Featured</span>` : ''}
-              <button class="project-modal-trigger-btn" data-open-modal="${p.id}" title="View App Case Study & Code" aria-label="View Case Study for ${p.title}">
+              <button class="project-modal-trigger-btn" data-open-modal="${p.id}" title="View Project Overview & Specs" aria-label="View Overview for ${p.title}">
                 <span style="display:inline-flex; align-items:center; gap:4px;">Case Study ${iconSvg('arrow-up-right', { size: 12 })}</span>
               </button>
             </div>
@@ -151,7 +184,33 @@ export function renderProjectsSection(): string {
             <p class="project-card-desc">${p.description}</p>
 
             <!-- Platform-Authentic Device Mockup Frame -->
-            <div class="iphone-mockup-wrapper" data-open-modal="${p.id}" style="--accent: ${p.accentColor};" title="Click to view ${p.title} details & code">
+            <div class="iphone-mockup-wrapper" data-open-modal="${p.id}" style="--accent: ${p.accentColor};" title="Click to view ${p.title} overview & specs">
+              ${isDesktop ? `
+              <div class="desktop-window-frame">
+                <div class="desktop-window-titlebar">
+                  <div class="desktop-window-dots" aria-hidden="true">
+                    <span class="win-dot red"></span>
+                    <span class="win-dot amber"></span>
+                    <span class="win-dot green"></span>
+                  </div>
+                  <span class="desktop-window-label">${p.label}</span>
+                </div>
+                <div class="desktop-window-body${coverImage ? ' has-cover-image' : ''}" style="background: ${p.mockupBg};">
+                  ${coverImage ? `
+                    <img src="${coverImage}" alt="${p.title} screenshot" class="desktop-cover-img" loading="lazy" />
+                    <div class="desktop-cover-scrim" aria-hidden="true"></div>
+                  ` : `
+                    <div class="iphone-app-top-row">
+                      <div class="iphone-app-icon" style="background: ${p.accentColor}33; border: 1px solid ${p.accentColor}77; display:flex; align-items:center; justify-content:center;">
+                        ${getProjectAppIcon(p.id, 17, '#FFF')}
+                      </div>
+                      <div class="iphone-app-name" style="color: #FFF; font-size: 0.72rem;">${p.title}</div>
+                    </div>
+                  `}
+                  ${renderMockupScreenPreview(p.id, p.accentColor, p.tags)}
+                </div>
+              </div>
+              ` : `
               <div class="iphone-frame ${isIOS ? 'ios-bezel' : 'android-bezel'}">
                 ${isIOS ? `<div class="dynamic-island"></div>` : `<div class="device-punch-hole"></div>`}
                 <div class="iphone-screen" style="background: ${p.mockupBg};">
@@ -176,6 +235,7 @@ export function renderProjectsSection(): string {
                 </div>
                 <div class="iphone-home-bar"></div>
               </div>
+              `}
             </div>
 
             <!-- Tags -->
@@ -185,9 +245,19 @@ export function renderProjectsSection(): string {
 
             <!-- Card Bottom Interactive Quick Actions -->
             <div class="project-card-footer-actions">
+              ${isDesktop && videoUrl ? `
+              <button class="card-action-pill emulator-launch" data-open-video="${p.id}">
+                <span style="display:inline-flex; align-items:center; gap:5px;">Watch Gameplay ${iconSvg('play', { size: 13 })}</span>
+              </button>
+              ` : isDesktop ? `
+              <button class="card-action-pill emulator-launch" data-open-modal="${p.id}">
+                <span style="display:inline-flex; align-items:center; gap:5px;">Project Details ${iconSvg('arrow-up-right', { size: 13 })}</span>
+              </button>
+              ` : `
               <button class="card-action-pill emulator-launch" data-launch-app="${p.id}">
                 <span style="display:inline-flex; align-items:center; gap:5px;">Try Live Demo ${iconSvg('smartphone', { size: 13 })}</span>
               </button>
+              `}
               <a href="${p.github}" target="_blank" rel="noopener" class="card-action-pill github">
                 <span style="display:inline-flex; align-items:center; gap:5px;">GitHub ${iconSvg('external-link', { size: 12 })}</span>
               </a>
@@ -199,7 +269,7 @@ export function renderProjectsSection(): string {
 
       <div class="project-archive-control">
         <button class="project-archive-toggle" id="project-archive-toggle" type="button" aria-controls="projects-grid" aria-expanded="false">
-          <span>Show all ${projectsData.length} mobile apps</span>
+          <span>Show all ${projectsData.length} projects</span>
           ${iconSvg('arrow-right', { size: 14 })}
         </button>
       </div>
@@ -241,13 +311,14 @@ export function initProjectsEvents(): void {
     cards.forEach((card) => {
       const cat = card.getAttribute('data-category') || '';
       const tags = card.getAttribute('data-tags') || '';
+      const formFactor = card.getAttribute('data-form-factor') || 'mobile';
 
       let match = false;
       if (filter === 'all') match = true;
-      else if (filter === 'android' && (cat.includes('android') || tags.includes('android') || tags.includes('kotlin'))) match = true;
-      else if (filter === 'kmp' && (cat.includes('kmp') || tags.includes('multiplatform'))) match = true;
-      else if (filter === 'flutter' && (cat.includes('flutter') || tags.includes('flutter'))) match = true;
-      else if (filter === 'ios' && (cat.includes('ios') || tags.includes('ios') || tags.includes('swift'))) match = true;
+      else if (filter === 'systems' && (formFactor === 'desktop' || cat.includes('desktop') || cat.includes('web') || cat.includes('game'))) match = true;
+      else if (filter === 'ai' && (cat.includes('ai') || tags.includes('ai') || tags.includes('llm') || tags.includes('rag') || tags.includes('ollama'))) match = true;
+      else if (filter === 'android' && (cat.includes('android') || cat.includes('kmp') || tags.includes('android') || tags.includes('multiplatform'))) match = true;
+      else if (filter === 'ios-flutter' && (cat.includes('ios') || cat.includes('flutter') || tags.includes('ios') || tags.includes('swift') || tags.includes('flutter'))) match = true;
 
       const isArchived = card.classList.contains('project-archive-card');
       const shouldShow = match && (!isAllFilter || archiveExpanded || !isArchived);
@@ -293,6 +364,14 @@ export function initProjectsEvents(): void {
       e.stopPropagation();
       const id = btn.getAttribute('data-open-modal');
       if (id) openProjectModal(id);
+    });
+  });
+
+  document.querySelectorAll('[data-open-video]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.getAttribute('data-open-video');
+      if (id) openProjectModal(id, { autoplayVideo: true });
     });
   });
 

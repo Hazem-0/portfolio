@@ -67,7 +67,7 @@ export function renderExperienceTimeline(): string {
           <div class="section-header-rule" aria-hidden="true"></div>
         </div>
         <h2 class="section-title">Experience &amp; Education</h2>
-        <p class="section-subtitle">Professional mobile engineering training at ITI, Computer Science degree, and technical mentorship.</p>
+        <p class="section-subtitle">Computer Science foundation, intensive engineering training at ITI, and hands-on technical mentorship.</p>
       </div>
 
       <div class="timeline-container" id="timeline-container">

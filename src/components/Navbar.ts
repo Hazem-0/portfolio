@@ -33,7 +33,7 @@ export function renderNavbar(): string {
 
   return `
     <!-- Fixed Logo (#5 Circular Orbital Coin) -->
-    <a href="#hero" class="nav-logo-fixed" id="nav-logo" title="Hazem Abdelraouf — Mobile App Developer" aria-label="Hazem Abdelraouf — Go to Top">
+    <a href="#hero" class="nav-logo-fixed" id="nav-logo" title="Hazem Abdelraouf — Software Engineer" aria-label="Hazem Abdelraouf — Go to Top">
       ${renderHazemLogoSvg(50, 'nav')}
       <div class="nav-logo-ring" aria-hidden="true"></div>
     </a>
@@ -43,7 +43,7 @@ export function renderNavbar(): string {
       <div class="nav-glow-beam" aria-hidden="true"></div>
 
       <!-- Greeting / Status Badge -->
-      <a href="#contact" class="nav-greeting-state" id="nav-greeting" title="Available for Mobile Projects & Roles">
+      <a href="#contact" class="nav-greeting-state" id="nav-greeting" title="Available for Software Engineering Projects & Roles">
         <span class="nav-status-dot" aria-hidden="true"></span>
         <span class="nav-greeting-icon-box" style="display:inline-flex; align-items:center;">
           ${getGreetingIcon(hour, 14)}
@@ -56,7 +56,7 @@ export function renderNavbar(): string {
         <ul class="nav-links" role="list">
           <li class="nav-link-item"><a href="#about"      class="nav-link" data-section="about">About</a></li>
           <li class="nav-link-item"><a href="#projects"   class="nav-link" data-section="projects">Work</a></li>
-          <li class="nav-link-item"><a href="#emulator"   class="nav-link" data-section="emulator">Emulator</a></li>
+          <li class="nav-link-item"><a href="#emulator"   class="nav-link" data-section="emulator">Live Lab</a></li>
           <li class="nav-link-item"><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
           <li class="nav-link-item"><a href="#skills"     class="nav-link" data-section="skills">Skills</a></li>
           <li class="nav-link-item"><a href="#contact"    class="nav-link" data-section="contact">Contact</a></li>
@@ -85,9 +85,9 @@ export function renderNavbar(): string {
         <span class="mobile-nav-icon">${iconSvg('layers', { size: 18 })}</span>
         <span class="mobile-nav-text">Work</span>
       </a>
-      <a href="#emulator" class="mobile-nav-item" data-section="emulator" aria-label="Emulator">
+      <a href="#emulator" class="mobile-nav-item" data-section="emulator" aria-label="Live Lab">
         <span class="mobile-nav-icon">${iconSvg('smartphone', { size: 18 })}</span>
-        <span class="mobile-nav-text">Emulator</span>
+        <span class="mobile-nav-text">Live Lab</span>
       </a>
       <a href="#skills" class="mobile-nav-item" data-section="skills" aria-label="Skills">
         <span class="mobile-nav-icon">${iconSvg('code-2', { size: 18 })}</span>

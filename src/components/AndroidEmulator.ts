@@ -55,12 +55,12 @@ export function renderAndroidEmulator(): string {
         <div class="section-header-top">
           <span class="pill-badge cyan">
             ${iconSvg('smartphone', { size: 13, className: 'badge-icon' })}
-            INTERACTIVE SIMULATOR
+            INTERACTIVE SANDBOX
           </span>
           <div class="section-header-rule" aria-hidden="true"></div>
         </div>
-        <h2 class="section-title">Test Drive My Apps Live</h2>
-        <p class="section-subtitle">Click any app below to launch a live interactive preview right inside the virtual phone simulator.</p>
+        <h2 class="section-title">Interactive Mobile Lab</h2>
+        <p class="section-subtitle">Test live interactive previews of my mobile engineering work inside a simulated Pixel 8 Pro runtime — complete with real-time logcat telemetry.</p>
       </div>
 
       <div class="emulator-workbench-grid">

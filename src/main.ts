@@ -64,7 +64,7 @@ function mountApp(): void {
       <div class="footer-inner container">
         <div class="footer-brand" style="display:inline-flex; align-items:center; gap:8px;">
           ${renderHazemLogoSvg(22, 'footer')}
-          <span><strong>hazem.dev</strong> — Mobile App Developer</span>
+          <span><strong>hazem.dev</strong> — Software Engineer</span>
         </div>
         <nav class="footer-links" aria-label="Footer Navigation">
           <a href="#about">About</a>
@@ -100,13 +100,13 @@ function mountApp(): void {
   initScrollReveal();
   initCountUps();
 
-  // Simple, clear Hero typewriter
+  // Hero typewriter phrases
   initTypewriterCycler('hero-typewriter', [
-    'Mobile App Developer',
-    'Android Developer',
-    'Flutter Developer',
-    'Kotlin Multiplatform Engineer',
-    'iOS SwiftUI Developer',
+    'Software Engineer',
+    'Mobile & Cross-Platform Engineer',
+    'Desktop & Local AI Builder',
+    'Clean Architecture Specialist',
+    'Android, iOS & .NET Developer',
   ]);
 
   // Subtle card spotlight interaction

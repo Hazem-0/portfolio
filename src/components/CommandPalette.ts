@@ -70,7 +70,7 @@ export function renderCommandPalette(): string {
             <span class="cmd-item-icon" style="display:inline-flex; align-items:center;">${iconSvg('layers', { size: 16 })}</span>
             <div class="cmd-item-info">
               <div class="cmd-item-title">Featured Projects</div>
-              <div class="cmd-item-sub">Android, KMP, Flutter & iOS Apps</div>
+              <div class="cmd-item-sub">Mobile, Desktop AI &amp; 3D Game Projects</div>
             </div>
             <kbd class="cmd-kbd">Jump</kbd>
           </button>
@@ -78,8 +78,8 @@ export function renderCommandPalette(): string {
           <button type="button" class="cmd-item" data-action="nav-emulator">
             <span class="cmd-item-icon" style="display:inline-flex; align-items:center;">${iconSvg('smartphone', { size: 16 })}</span>
             <div class="cmd-item-info">
-              <div class="cmd-item-title">Interactive Android Emulator</div>
-              <div class="cmd-item-sub">Test live apps directly in device</div>
+              <div class="cmd-item-title">Interactive Mobile Lab</div>
+              <div class="cmd-item-sub">Test live mobile apps directly in device</div>
             </div>
             <kbd class="cmd-kbd">Jump</kbd>
           </button>
@@ -88,7 +88,7 @@ export function renderCommandPalette(): string {
             <span class="cmd-item-icon" style="display:inline-flex; align-items:center;">${iconSvg('code-2', { size: 16 })}</span>
             <div class="cmd-item-info">
               <div class="cmd-item-title">Skills & Tech Stack</div>
-              <div class="cmd-item-sub">Kotlin, Compose, KMP, Swift, Flutter</div>
+              <div class="cmd-item-sub">Kotlin, C#/.NET, C++, Swift, Flutter, TS</div>
             </div>
             <kbd class="cmd-kbd">Jump</kbd>
           </button>
@@ -364,16 +364,18 @@ export function initCommandPaletteEvents(): void {
       return;
     } else if (cmd === 'github' || cmd === 'repos') {
       line.innerHTML = `
-        <span style="color:#38BDF8;">$ gh repo list Hazem-0 --limit 10</span><br/>
+        <span style="color:#38BDF8;">$ gh repo list Hazem-0 --limit 12</span><br/>
+        • <strong>Local-File-Agent</strong> (C# / .NET 10 · WPF · Offline Hybrid RAG &amp; Ollama AI)<br/>
+        • <strong>Dooms-Countdown</strong> (Unity 3D · C# · Third-Person Action Game)<br/>
         • <strong>NewsPulse</strong> (Kotlin Multiplatform · CMP · Koin · Ktor · MVI)<br/>
         • <strong>TempSphere</strong> (Android · Kotlin · Jetpack Compose · Room · Retrofit)<br/>
         • <strong>Piatto</strong> (Android · Java · Clean Architecture · TheMealDB · RxJava)<br/>
         • <strong>Sportix</strong> (iOS · Swift · MVP · CoreData · Alamofire)<br/>
         • <strong>WeatherLens</strong> (iOS · SwiftUI · MVVM · Clean Architecture)<br/>
         • <strong>SummaQuest</strong> (Flutter · AI Document Summarization · Grad Project: Excellent)<br/>
-        • <strong>Nile-e-Commerce-</strong> (Flutter · Firebase · Cart & Auth)<br/>
+        • <strong>Nile-e-Commerce-</strong> (Flutter · Firebase · Cart &amp; Auth)<br/>
         • <strong>CognoRise-Infotech</strong> (Flutter Mobile Utilities Suite)<br/>
-        <a href="https://github.com/Hazem-0" target="_blank" style="color:#34D399; font-weight:800; margin-top:4px; display:inline-block;">Visit https://github.com/Hazem-0 (19 Repos) ↗</a>
+        <a href="https://github.com/Hazem-0" target="_blank" style="color:#34D399; font-weight:800; margin-top:4px; display:inline-block;">Visit https://github.com/Hazem-0 (21 Public Repos) ↗</a>
       `;
     } else if (cmd.includes('adb')) {
       line.innerHTML = `
@@ -386,7 +388,7 @@ export function initCommandPaletteEvents(): void {
       playSuccessSound();
       line.innerHTML = `
         <span style="color:#34A853; font-weight:900;">[SUCCESS] Offer Extended to Hazem Abdelraouf!</span><br/>
-        Role: Android / KMP Engineer · Status: High Impact Guarantee!
+        Role: Software Engineer (Mobile, Desktop &amp; AI Systems) · Status: High Impact Guarantee!
       `;
       triggerConfetti();
     } else if (cmd === 'clear') {
