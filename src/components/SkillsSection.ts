@@ -36,7 +36,7 @@ const SKILL_DOMAINS: SkillDomain[] = [
         name: 'Kotlin',
         core: true,
         summary: 'Primary language for Native Android, Kotlin Multiplatform (KMP), and Coroutines/Flow.',
-        projects: ['newspulse', 'tempsphere'],
+        projects: ['career-pilot', 'dukkan', 'newspulse', 'tempsphere'],
       },
       {
         id: 'java',
@@ -108,14 +108,14 @@ const SKILL_DOMAINS: SkillDomain[] = [
         name: 'Android SDK',
         core: true,
         summary: 'Activity/Fragment lifecycle, permissions, location services, and background jobs.',
-        projects: ['tempsphere', 'piatto'],
+        projects: ['career-pilot', 'dukkan', 'tempsphere', 'piatto'],
       },
       {
         id: 'jetpack-compose',
         name: 'Jetpack Compose',
         core: true,
         summary: 'Declarative Android UI, state hoisting, Material 3, and custom animations.',
-        projects: ['newspulse', 'tempsphere'],
+        projects: ['career-pilot', 'dukkan', 'newspulse', 'tempsphere'],
       },
       {
         id: 'kmp',
@@ -226,13 +226,13 @@ const SKILL_DOMAINS: SkillDomain[] = [
         name: 'Clean Architecture',
         core: true,
         summary: 'Strict Domain / Data / Presentation boundaries with framework-independent use cases.',
-        projects: ['newspulse', 'tempsphere', 'piatto', 'weatherlens'],
+        projects: ['career-pilot', 'dukkan', 'newspulse', 'tempsphere', 'piatto'],
       },
       {
         id: 'multi-module',
         name: 'Multi-Module Architecture',
         summary: 'Feature and core module separation for scalable builds and isolated responsibilities.',
-        projects: ['newspulse', 'local-file-agent'],
+        projects: ['career-pilot', 'dukkan', 'newspulse', 'local-file-agent'],
       },
       {
         id: 'mvvm-mvi-mvp',
@@ -253,7 +253,7 @@ const SKILL_DOMAINS: SkillDomain[] = [
         name: 'Hilt & Koin DI',
         core: true,
         summary: 'Compile-time Dagger-Hilt and KMP-friendly Koin dependency injection graphs.',
-        projects: ['newspulse', 'tempsphere'],
+        projects: ['career-pilot', 'dukkan', 'newspulse', 'tempsphere'],
       },
       {
         id: 'bloc-cubit',
@@ -292,16 +292,14 @@ const SKILL_DOMAINS: SkillDomain[] = [
       {
         id: 'graphql',
         name: 'GraphQL',
-        summary: 'Typed GraphQL queries and storefront integrations.',
-        projects: [],
-        externalUrl: 'https://github.com/Hazem-0',
-        externalLabel: 'GitHub Profile',
+        summary: 'Typed GraphQL queries and Shopify Storefront integrations via Apollo Kotlin.',
+        projects: ['dukkan'],
       },
       {
         id: 'ktor',
         name: 'Ktor',
         summary: 'Cross-platform HTTP client and serialization shared across Android and iOS.',
-        projects: ['newspulse'],
+        projects: ['career-pilot', 'newspulse'],
       },
       {
         id: 'retrofit-alamofire',
@@ -314,7 +312,7 @@ const SKILL_DOMAINS: SkillDomain[] = [
         name: 'Room DB',
         core: true,
         summary: 'Offline-first SQLite DAO layer with reactive Flow queries.',
-        projects: ['newspulse', 'tempsphere', 'piatto'],
+        projects: ['dukkan', 'newspulse', 'tempsphere', 'piatto'],
       },
       {
         id: 'sqlite-fts5',
@@ -332,7 +330,7 @@ const SKILL_DOMAINS: SkillDomain[] = [
         id: 'firebase',
         name: 'Firebase',
         summary: 'Authentication, Cloud Firestore realtime sync, and cloud messaging.',
-        projects: ['nile', 'piatto', 'summaquest'],
+        projects: ['dukkan', 'nile', 'piatto', 'summaquest'],
       },
     ],
   },
