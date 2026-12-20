@@ -4,8 +4,26 @@ import { openProjectModal } from './ProjectModal';
 import { playTapSound } from '../utils/audio';
 import { iconSvg, getProjectAppIcon } from '../utils/icons';
 
+const EMULATOR_APP_IDS = new Set(['newspulse', 'tempsphere', 'piatto', 'summaquest', 'nile', 'weatherlens']);
+
 function renderMockupScreenPreview(projectId: string, accentColor: string, tags: string[]): string {
   switch (projectId) {
+    case 'career-pilot':
+      return `
+        <div class="mockup-mini-widget">
+          <div class="mockup-widget-pill" style="color:${accentColor};">AI INTERVIEW COACH</div>
+          <div class="mockup-widget-headline">MediaPipe + Gemini Flash</div>
+          <div class="mockup-widget-meta">ATS Studio · Coding Arena</div>
+        </div>
+      `;
+    case 'dukkan':
+      return `
+        <div class="mockup-mini-widget">
+          <div class="mockup-widget-pill" style="color:${accentColor};">SHOPIFY GRAPHQL · AI</div>
+          <div class="mockup-widget-headline">Multi-Module Storefront</div>
+          <div class="mockup-widget-meta">Compose · Paymob · Room</div>
+        </div>
+      `;
     case 'local-file-agent':
       return `
         <div class="mockup-mini-widget">
@@ -147,7 +165,8 @@ export function renderProjectsSection(): string {
           const coverImage = (p as { coverImage?: string }).coverImage;
           const coverPosition = (p as { coverPosition?: string }).coverPosition;
           const videoUrl = (p as { videoUrl?: string }).videoUrl;
-          const isFlagship = ['local-file-agent', 'newspulse', 'tempsphere', 'summaquest'].includes(p.id);
+          const isFlagship = ['career-pilot', 'dukkan', 'piatto', 'summaquest'].includes(p.id);
+          const hasEmulatorDemo = !isDesktop && EMULATOR_APP_IDS.has(p.id);
           return `
           <article 
             class="project-card beam-card spotlight-card${i >= 6 ? ' project-archive-card' : ''}" 
@@ -214,7 +233,10 @@ export function renderProjectsSection(): string {
               ` : `
               <div class="iphone-frame ${isIOS ? 'ios-bezel' : 'android-bezel'}">
                 ${isIOS ? `<div class="dynamic-island"></div>` : `<div class="device-punch-hole"></div>`}
-                <div class="iphone-screen" style="background: ${p.mockupBg};">
+                <div class="iphone-screen${coverImage ? ' has-phone-cover' : ''}" style="background: ${p.mockupBg};">
+                  ${coverImage ? `
+                    <img src="${coverImage}" alt="${p.title} screenshot" class="phone-cover-img" loading="lazy" />
+                  ` : `
                   <div class="iphone-app-header">
                     <div class="iphone-status-icons">
                       <span style="font-size: 0.52rem; opacity: 0.92; font-weight:800; font-family: var(--font-mono);">${isIOS ? '9:41' : '12:30'}</span>
@@ -233,6 +255,7 @@ export function renderProjectsSection(): string {
                     </div>
                     ${renderMockupScreenPreview(p.id, p.accentColor, p.tags)}
                   </div>
+                  `}
                 </div>
                 <div class="iphone-home-bar"></div>
               </div>
@@ -250,13 +273,13 @@ export function renderProjectsSection(): string {
               <button class="card-action-pill emulator-launch" data-open-video="${p.id}">
                 <span style="display:inline-flex; align-items:center; gap:5px;">Watch Gameplay ${iconSvg('play', { size: 13 })}</span>
               </button>
-              ` : isDesktop ? `
-              <button class="card-action-pill emulator-launch" data-open-modal="${p.id}">
-                <span style="display:inline-flex; align-items:center; gap:5px;">Project Details ${iconSvg('arrow-up-right', { size: 13 })}</span>
-              </button>
-              ` : `
+              ` : hasEmulatorDemo ? `
               <button class="card-action-pill emulator-launch" data-launch-app="${p.id}">
                 <span style="display:inline-flex; align-items:center; gap:5px;">Try Live Demo ${iconSvg('smartphone', { size: 13 })}</span>
+              </button>
+              ` : `
+              <button class="card-action-pill emulator-launch" data-open-modal="${p.id}">
+                <span style="display:inline-flex; align-items:center; gap:5px;">Project Details ${iconSvg('arrow-up-right', { size: 13 })}</span>
               </button>
               `}
               <a href="${p.github}" target="_blank" rel="noopener" class="card-action-pill github">

@@ -158,7 +158,7 @@ export function renderAboutBento(): string {
           <div class="stat-card-item spotlight-card">
             <div class="spotlight-overlay"></div>
             <div class="stat-icon" style="display:flex; align-items:center; justify-content:center;">${iconSvg('code-2', { size: 22, color: 'var(--accent-blue)' })}</div>
-            <div class="stat-number-bold" data-count-up="10" data-suffix="+">10+</div>
+            <div class="stat-number-bold" data-count-up="12" data-suffix="+">12+</div>
             <div class="stat-label">Shipped Projects</div>
           </div>
 

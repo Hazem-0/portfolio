@@ -365,6 +365,8 @@ export function initCommandPaletteEvents(): void {
     } else if (cmd === 'github' || cmd === 'repos') {
       line.innerHTML = `
         <span style="color:#38BDF8;">$ gh repo list Hazem-0 --limit 12</span><br/>
+        • <strong>CareerPilot</strong> (Android · Kotlin · Jetpack Compose · MediaPipe AI · Multi-Module MVI)<br/>
+        • <strong>Dukkan</strong> (Android · Kotlin · Jetpack Compose · GraphQL / Apollo · AI Assistant)<br/>
         • <strong>Local-File-Agent</strong> (C# / .NET 10 · WPF · Offline Hybrid RAG &amp; Ollama AI)<br/>
         • <strong>Dooms-Countdown</strong> (Unity 3D · C# · Third-Person Action Game)<br/>
         • <strong>NewsPulse</strong> (Kotlin Multiplatform · CMP · Koin · Ktor · MVI)<br/>

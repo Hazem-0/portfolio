@@ -47,7 +47,7 @@
     }
   ],
   "stats": [
-    { "number": "10+", "label": "Shipped Software Projects", "icon": "code-2" },
+    { "number": "12+", "label": "Shipped Software Projects", "icon": "code-2" },
     { "number": "5", "label": "Target Platforms", "icon": "layers" },
     { "number": "CS + ITI", "label": "Engineering Foundation", "icon": "graduation-cap" }
   ]
