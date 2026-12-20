@@ -1,4 +1,4 @@
-/* Skills Explorer — Filterable, Searchable Domain Matrix & Live Spotlight */
+/* Skills Matrix — Clean, Filterable & Searchable Display-Only Pills */
 
 .skills-toolbar {
   display: flex;
@@ -90,7 +90,6 @@
   box-shadow: 0 0 0 3px var(--accent-blue-light);
 }
 
-/* Remove native search clear button to avoid duplicate icons */
 .skills-search-input::-webkit-search-cancel-button {
   display: none;
 }
@@ -120,120 +119,12 @@
   background: var(--bg-surface-subtle);
 }
 
-/* Live Skill Spotlight Strip */
-.skill-spotlight-bar {
-  margin-top: 16px;
-  padding: 18px 20px;
-  border-radius: var(--radius-lg);
-  background: var(--bg-card);
-  border: 1px solid color-mix(in srgb, var(--skill-accent, var(--accent-blue)) 32%, var(--border-light));
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  flex-wrap: wrap;
-  transition: border-color 0.2s ease;
-}
-
-.skill-spotlight-info {
-  flex: 1 1 320px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.skill-spotlight-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.skill-spotlight-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.skill-spotlight-name {
-  font-family: var(--font-display);
-  font-size: 1.08rem;
-  font-weight: 800;
-  color: var(--text-primary);
-  letter-spacing: -0.015em;
-}
-
-.skill-core-tag {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: var(--radius-full);
-  background: var(--accent-blue-light);
-  color: var(--accent-blue);
-  border: 1px solid color-mix(in srgb, var(--accent-blue) 28%, transparent);
-}
-
-.skill-spotlight-summary {
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--text-secondary);
-  max-width: 68ch;
-}
-
-.skill-spotlight-links {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.skill-spotlight-links-label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  margin-right: 2px;
-}
-
-.skill-spotlight-links-label.muted {
-  font-family: var(--font-sans);
-  font-weight: 500;
-}
-
-.skill-project-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 12px;
-  border-radius: var(--radius-full);
-  border: 1px solid color-mix(in srgb, var(--skill-accent, var(--accent-blue)) 35%, var(--border-light));
-  background: color-mix(in srgb, var(--skill-accent, var(--accent-blue)) 10%, var(--bg-surface-subtle));
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-size: 0.76rem;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
-}
-
-.skill-project-pill:hover {
-  transform: translateY(-1px);
-  border-color: var(--skill-accent, var(--accent-blue));
-  background: color-mix(in srgb, var(--skill-accent, var(--accent-blue)) 18%, var(--bg-surface-subtle));
-}
-
 /* Domain Cards Grid */
 .skills-explorer-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 .skills-explorer-grid.is-single-col {
@@ -249,7 +140,7 @@
   flex-direction: column;
   gap: 14px;
   min-width: 0;
-  transition: border-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.2s ease;
 }
 
 .skill-domain-card[hidden] {
@@ -257,7 +148,7 @@
 }
 
 .skill-domain-card:hover {
-  border-color: color-mix(in srgb, var(--domain-accent, var(--accent-blue)) 35%, var(--border-light));
+  border-color: color-mix(in srgb, var(--domain-accent, var(--accent-blue)) 32%, var(--border-light));
 }
 
 .skill-domain-header {
@@ -305,6 +196,7 @@
   gap: 8px;
 }
 
+/* Display-only skill pills (not clickable) */
 .skill-chip {
   display: inline-flex;
   align-items: center;
@@ -318,8 +210,8 @@
   font-size: 0.8rem;
   font-weight: 600;
   line-height: 1.2;
-  cursor: pointer;
-  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+  cursor: default;
+  user-select: text;
 }
 
 .skill-chip[hidden] {
@@ -331,9 +223,8 @@
   height: 6px;
   border-radius: 50%;
   background: var(--skill-accent, var(--accent-blue));
-  opacity: 0.55;
+  opacity: 0.6;
   flex-shrink: 0;
-  transition: opacity 0.16s ease, transform 0.16s ease;
 }
 
 .skill-chip.is-core {
@@ -344,31 +235,7 @@
 }
 
 .skill-chip.is-core .skill-chip-dot {
-  opacity: 0.9;
-}
-
-.skill-chip:hover {
-  transform: translateY(-1px);
-  color: var(--text-primary);
-  border-color: var(--skill-accent, var(--accent-blue));
-  background: color-mix(in srgb, var(--skill-accent, var(--accent-blue)) 14%, var(--bg-surface-subtle));
-}
-
-.skill-chip:hover .skill-chip-dot {
-  opacity: 1;
-  transform: scale(1.15);
-}
-
-.skill-chip.active {
-  color: var(--text-primary);
-  font-weight: 750;
-  border-color: var(--skill-accent, var(--accent-blue));
-  background: color-mix(in srgb, var(--skill-accent, var(--accent-blue)) 20%, var(--bg-surface-subtle));
-}
-
-.skill-chip.active .skill-chip-dot {
-  opacity: 1;
-  transform: scale(1.2);
+  opacity: 0.92;
 }
 
 /* Empty State */
@@ -420,10 +287,6 @@
 @media (max-width: 640px) {
   .skill-domain-card {
     padding: 16px;
-  }
-
-  .skill-spotlight-bar {
-    padding: 15px 16px;
   }
 
   .skill-chip {

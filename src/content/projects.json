@@ -43,8 +43,26 @@
     "formFactor": "mobile"
   },
   {
-    "id": "piatto",
+    "id": "weatherlens",
     "indexBadge": "03",
+    "title": "WeatherLens iOS",
+    "category": "iOS Native · SwiftUI",
+    "timeframe": "2026",
+    "description": "Sleek native iPhone weather app crafted with SwiftUI. Features adaptive day/night visual themes, instant multi-city search, CoreLocation radar, and fluid Apple-grade motion.",
+    "mockupBg": "linear-gradient(160deg, #0A1628 0%, #162236 60%, #007AFF 100%)",
+    "previewColor": "#007AFF",
+    "accentColor": "#007AFF",
+    "icon": "compass",
+    "glyph": "compass",
+    "emoji": "compass",
+    "label": "WeatherLens",
+    "tags": ["iOS", "SwiftUI", "Swift", "CoreLocation", "Adaptive UI"],
+    "github": "https://github.com/Hazem-0/WeatherLens",
+    "formFactor": "mobile"
+  },
+  {
+    "id": "piatto",
+    "indexBadge": "04",
     "title": "Piatto Recipe & Meal Planner",
     "category": "Android Native · Java",
     "timeframe": "2026",
@@ -62,7 +80,7 @@
   },
   {
     "id": "summaquest",
-    "indexBadge": "04",
+    "indexBadge": "05",
     "title": "SummaQuest AI",
     "category": "AI & Flutter · LLM",
     "timeframe": "2025",
@@ -80,7 +98,7 @@
   },
   {
     "id": "tempsphere",
-    "indexBadge": "05",
+    "indexBadge": "06",
     "title": "TempSphere Weather",
     "category": "Android Native · Kotlin",
     "timeframe": "2026",
@@ -98,7 +116,7 @@
   },
   {
     "id": "newspulse",
-    "indexBadge": "06",
+    "indexBadge": "07",
     "title": "NewsPulse",
     "category": "Cross-Platform · KMP",
     "timeframe": "2026",
@@ -116,7 +134,7 @@
   },
   {
     "id": "local-file-agent",
-    "indexBadge": "07",
+    "indexBadge": "08",
     "title": "Local File Agent",
     "category": "Desktop & AI · C# / .NET 10",
     "timeframe": "2026",
@@ -140,7 +158,7 @@
   },
   {
     "id": "dooms-countdown",
-    "indexBadge": "08",
+    "indexBadge": "09",
     "title": "Doom's Countdown",
     "category": "3D Game · Unity & C#",
     "timeframe": "2026",
@@ -163,24 +181,6 @@
       { "src": "/assets/dooms-countdown/gameplay-2.jpg", "caption": "Throne Room Encounter" }
     ],
     "videoUrl": "/assets/dooms-countdown/gameplay.mp4"
-  },
-  {
-    "id": "weatherlens",
-    "indexBadge": "09",
-    "title": "WeatherLens iOS",
-    "category": "iOS Native · SwiftUI",
-    "timeframe": "2026",
-    "description": "Sleek native iPhone weather app crafted with SwiftUI. Features adaptive day/night visual themes, instant multi-city search, CoreLocation radar, and fluid Apple-grade motion.",
-    "mockupBg": "linear-gradient(160deg, #0A1628 0%, #162236 60%, #007AFF 100%)",
-    "previewColor": "#007AFF",
-    "accentColor": "#007AFF",
-    "icon": "compass",
-    "glyph": "compass",
-    "emoji": "compass",
-    "label": "WeatherLens",
-    "tags": ["iOS", "SwiftUI", "Swift", "CoreLocation", "Adaptive UI"],
-    "github": "https://github.com/Hazem-0/WeatherLens",
-    "formFactor": "mobile"
   },
   {
     "id": "sportix",
