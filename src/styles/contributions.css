@@ -1,0 +1,264 @@
+/* Contributions & Code Stats — Pro CSS */
+
+.contributions-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+/* ─── Heatmap Card ───────────────────────────────────────────────────────── */
+.contrib-graph-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contrib-header-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+
+.contrib-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-light);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+}
+
+.contrib-avatar-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-blue);
+  object-fit: cover;
+}
+
+.contrib-user-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.contrib-user-name {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.contrib-user-handle {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+  text-decoration: none;
+}
+.contrib-user-handle:hover { text-decoration: underline; }
+
+.github-sync-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.sync-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  box-shadow: 0 0 8px var(--accent-green-glow);
+}
+
+.contrib-count-val {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--accent-blue);
+  line-height: 1;
+}
+
+.contrib-count-sub {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* ─── Heatmap Grid ───────────────────────────────────────────────────────── */
+.heatmap-months-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.heatmap-body {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.heatmap-day-labels {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  padding: 8px 0;
+}
+
+.heatmap-squares-grid {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-rows: repeat(7, 12px);
+  grid-auto-flow: column;
+  gap: 4px;
+  overflow-x: auto;
+  min-width: 0;
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+  padding-bottom: 8px; /* For scrollbar */
+}
+.heatmap-squares-grid::-webkit-scrollbar { height: 4px; }
+.heatmap-squares-grid::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 4px; }
+
+.heat-sq {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid rgba(255,255,255,0.02);
+  transition: transform 0.15s ease, opacity 0.3s ease;
+}
+.heat-sq:hover { transform: scale(1.3); z-index: 10; position: relative; }
+
+/* Colors - adapt to theme */
+[data-theme="light"] .heat-sq.l-0 { background: #ebedf0; }
+[data-theme="light"] .heat-sq.l-1 { background: #9be9a8; }
+[data-theme="light"] .heat-sq.l-2 { background: #40c463; }
+[data-theme="light"] .heat-sq.l-3 { background: #30a14e; }
+[data-theme="light"] .heat-sq.l-4 { background: #216e39; }
+
+[data-theme="dark"] .heat-sq.l-0 { background: #161b22; border-color: rgba(255,255,255,0.05); }
+[data-theme="dark"] .heat-sq.l-1 { background: #0e4429; }
+[data-theme="dark"] .heat-sq.l-2 { background: #006d32; }
+[data-theme="dark"] .heat-sq.l-3 { background: #26a641; }
+[data-theme="dark"] .heat-sq.l-4 { background: #39d353; }
+
+.heatmap-legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+.legend-squares {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+/* ─── Mini Stats Stack ───────────────────────────────────────────────────── */
+.contrib-stats-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.mini-stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mini-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.mini-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+.mini-stat-icon.blue { background: rgba(59, 130, 246, 0.1); color: #3B82F6; border: 1px solid rgba(59, 130, 246, 0.2); }
+.mini-stat-icon.cyan { background: rgba(6, 182, 212, 0.1); color: #06B6D4; border: 1px solid rgba(6, 182, 212, 0.2); }
+.mini-stat-icon.amber { background: rgba(245, 158, 11, 0.1); color: #F59E0B; border: 1px solid rgba(245, 158, 11, 0.2); }
+
+.mini-stat-val {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.mini-stat-lbl {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .contributions-container { grid-template-columns: minmax(0, 1fr); }
+  .contrib-stats-stack { flex-direction: row; }
+  .mini-stat-card { flex: 1; padding: 16px; }
+  .contrib-header-info { flex-direction: column; align-items: flex-start; gap: 16px; }
+}
+@media (max-width: 600px) {
+  .contrib-stats-stack { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .contrib-graph-card {
+    padding: 18px 14px;
+    border-radius: var(--radius-lg);
+  }
+  .contrib-user {
+    padding: 6px 12px;
+  }
+  .contrib-avatar-img {
+    width: 32px;
+    height: 32px;
+  }
+  .contrib-count-val {
+    font-size: 1.6rem;
+  }
+  .mini-stat-card {
+    padding: 14px 12px;
+    border-radius: var(--radius-md);
+  }
+  .mini-stat-val {
+    font-size: 1.35rem;
+  }
+}

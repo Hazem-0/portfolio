@@ -1,0 +1,550 @@
+/* Projects Section — Pro CSS */
+
+/* ─── Filter Bar ──────────────────────────────────────────────────────────── */
+.projects-filter-bar {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.project-filter-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.project-filter-btn:hover {
+  border-color: var(--accent-blue);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+.project-filter-btn.active {
+  background: var(--accent-blue);
+  color: #FFF;
+  border-color: var(--accent-blue);
+  box-shadow: 0 6px 20px -4px var(--accent-blue-glow);
+}
+
+.filter-count-badge {
+  background: var(--bg-surface-subtle);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  transition: all 0.2s ease;
+}
+
+.project-filter-btn.active .filter-count-badge {
+  background: rgba(255, 255, 255, 0.24);
+  color: #FFF;
+}
+
+/* ─── Section & Grid ──────────────────────────────────────────────────────── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 28px;
+  align-items: stretch;
+}
+
+.project-archive-control {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.project-archive-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 22px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm), var(--inner-highlight);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.project-archive-toggle:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.project-archive-toggle[hidden],
+.project-card[hidden] {
+  display: none;
+}
+
+/* ─── Project Card ────────────────────────────────────────────────────────── */
+.project-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm), var(--inner-highlight);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+  cursor: default;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent, var(--accent-blue)) 55%, transparent);
+  box-shadow: var(--shadow-lg), 0 10px 30px -10px color-mix(in srgb, var(--accent, var(--accent-blue)) 28%, transparent);
+}
+
+/* ─── Border Beam ─────────────────────────────────────────────────────────── */
+.border-beam-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--beam-angle, 0deg),
+    transparent 0deg,
+    var(--accent, var(--accent-blue)) 60deg,
+    var(--accent-cyan) 120deg,
+    transparent 180deg
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 1.5px;
+}
+
+.project-card:hover .border-beam-ring {
+  opacity: 1;
+  animation: beam-border-spin 2.4s linear infinite;
+}
+
+@property --beam-angle {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@keyframes beam-border-spin {
+  to { --beam-angle: 360deg; }
+}
+
+/* ─── Card Header ─────────────────────────────────────────────────────────── */
+.project-card-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  min-height: 28px;
+}
+
+.project-index-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--accent, var(--accent-blue));
+  background: color-mix(in srgb, var(--accent, var(--accent-blue)) 14%, transparent);
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  border: 1px solid color-mix(in srgb, var(--accent, var(--accent-blue)) 30%, transparent);
+}
+
+.project-meta-inline {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.project-category {
+  font-size: 0.7rem;
+  font-weight: 750;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.project-dot {
+  color: var(--text-muted);
+}
+
+.project-year {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.project-flagship-pill {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  background: var(--accent-amber-light);
+  color: var(--accent-amber);
+  border: 1px solid color-mix(in srgb, var(--accent-amber) 35%, transparent);
+}
+
+.project-modal-trigger-btn {
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-light);
+  color: var(--text-primary);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.68rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  margin-left: auto;
+}
+.project-modal-trigger-btn:hover {
+  background: var(--accent-blue);
+  color: #FFF;
+  border-color: var(--accent-blue);
+}
+
+/* ─── Card Title ──────────────────────────────────────────────────────────── */
+.project-card-title {
+  font-family: var(--font-display);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.16rem;
+  font-weight: 850;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.project-emoji {
+  font-size: 1.2rem;
+}
+
+/* ─── Description ─────────────────────────────────────────────────────────── */
+.project-card-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.58;
+  min-height: calc(1.58em * 3);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ─── Platform-Authentic Device Mockup ───────────────────────────────────── */
+.iphone-mockup-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 6px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: border-color 0.22s ease;
+}
+
+.project-card:hover .iphone-mockup-wrapper {
+  border-color: color-mix(in srgb, var(--accent, var(--accent-blue)) 30%, transparent);
+}
+
+.iphone-frame {
+  width: 132px;
+  height: 204px;
+  background: #141720;
+  border-radius: 22px;
+  position: relative;
+  box-shadow:
+    0 0 0 2px #272D3D,
+    0 12px 26px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.iphone-mockup-wrapper:hover .iphone-frame {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.dynamic-island {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 9px;
+  background: #000;
+  border-radius: 10px;
+  z-index: 10;
+}
+
+.device-punch-hole {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  background: #000;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  z-index: 10;
+}
+
+.iphone-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+}
+
+.iphone-app-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10px;
+  margin-bottom: 6px;
+}
+
+.iphone-status-icons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.iphone-app-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 10px 14px;
+  flex: 1;
+}
+
+.iphone-app-top-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.iphone-app-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  backdrop-filter: blur(8px);
+}
+
+.iphone-app-name {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mockup-mini-widget {
+  background: rgba(9, 13, 22, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: auto;
+  margin-bottom: 6px;
+}
+
+.mockup-mini-widget.center {
+  align-items: center;
+  text-align: center;
+}
+
+.mockup-widget-pill {
+  font-family: var(--font-mono);
+  font-size: 0.44rem;
+  font-weight: 850;
+  letter-spacing: 0.06em;
+}
+
+.mockup-widget-temp {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #FFF;
+  line-height: 1.05;
+}
+
+.mockup-widget-headline {
+  font-size: 0.54rem;
+  font-weight: 750;
+  color: #FFF;
+  line-height: 1.25;
+}
+
+.mockup-widget-meta {
+  font-family: var(--font-mono);
+  font-size: 0.44rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.iphone-home-bar {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.38);
+  border-radius: 2px;
+}
+
+/* ─── Project Tags ────────────────────────────────────────────────────────── */
+.project-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: auto;
+}
+
+.project-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--tag-color, var(--accent-blue)) 12%, transparent);
+  color: var(--tag-color, var(--accent-blue));
+  border: 1px solid color-mix(in srgb, var(--tag-color, var(--accent-blue)) 26%, transparent);
+}
+
+/* ─── Card Quick Actions ─────────────────────────────────────────────────── */
+.project-card-footer-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.card-action-pill {
+  flex: 1;
+  text-align: center;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 750;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+.card-action-pill.emulator-launch {
+  background: color-mix(in srgb, var(--accent-blue) 14%, transparent);
+  color: var(--accent-blue);
+  border: 1px solid color-mix(in srgb, var(--accent-blue) 30%, transparent);
+}
+.card-action-pill.emulator-launch:hover {
+  background: var(--accent-blue);
+  color: #FFF;
+}
+.card-action-pill.github {
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+}
+.card-action-pill.github:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  background: var(--bg-card-hover);
+}
+
+/* ─── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .projects-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+}
+
+@media (max-width: 768px) {
+  .projects-filter-bar {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 8px;
+    width: 100%;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px;
+  }
+  .projects-filter-bar::-webkit-scrollbar { display: none; }
+  .project-filter-btn {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    font-size: 0.8rem;
+  }
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-card {
+    padding: 18px 14px;
+    border-radius: var(--radius-lg);
+    gap: 12px;
+  }
+  .project-card-title {
+    font-size: 1.12rem;
+  }
+  .project-card-desc {
+    font-size: 0.83rem;
+  }
+  .card-action-pill {
+    padding: 9px 8px;
+    font-size: 0.74rem;
+    min-height: 40px;
+  }
+}

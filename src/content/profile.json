@@ -1,0 +1,54 @@
+{
+  "fullName": "Hazem Abdelraouf Mohammed",
+  "name": "Hazem Abdelraouf",
+  "title": "Android Developer & Cross-Platform Mobile Engineer",
+  "tagline": "Mobile Developer specializing in Native Android (Kotlin, Jetpack Compose), KMP, Flutter & iOS (SwiftUI). Building scalable mobile apps using Clean Architecture.",
+  "location": "Cairo, Egypt",
+  "availability": "Available for High-Impact Mobile Engineering Roles",
+  "summary": "Mobile Developer with experience in Native Android development, building scalable mobile applications using clean architecture and maintainable code. Focused on delivering high-quality solutions in Agile environments with a fast learning, adaptable mindset, and strong problem-solving, teamwork, and communication skills.",
+  "phone": "+20 101 360 8519",
+  "email": "hazemabdelraouf6@gmail.com",
+  "github": "https://github.com/Hazem-0",
+  "linkedin": "https://linkedin.com/in/hazem-abdelraouf",
+  "education": [
+    {
+      "institution": "Information Technology Institute (ITI)",
+      "degree": "9-Month Professional Diploma",
+      "period": "Oct 2024 – Present",
+      "details": "Track: Mobile Applications Development (Native) | Branch: Smart Village",
+      "badge": "Enrolled"
+    },
+    {
+      "institution": "Ain Shams University",
+      "degree": "B.Sc. in Computer Science (Grade: B+)",
+      "period": "Sep 2021 – May 2025",
+      "details": "Graduation Project: SummaQuest AI App (Grade: Excellent) - AI-powered text summarization & Q&A",
+      "badge": "Graduate"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Native Android Track Trainee",
+      "company": "Information Technology Institute (ITI)",
+      "period": "OCT 2024 – PRESENT",
+      "description": "Specializing in Native Android Development (Kotlin, Jetpack Compose, Clean Architecture, Coroutines/Flow, Room, Retrofit, Hilt, WorkManager) at Smart Village Branch.",
+      "tags": ["Android SDK", "Kotlin", "Jetpack Compose", "Clean Architecture", "Hilt", "Room"],
+      "icon": "bot",
+      "color": "#10B981"
+    },
+    {
+      "role": "Coding Instructor",
+      "company": "DEMI iSchool",
+      "period": "SEP 2024 – JAN 2025",
+      "description": "Delivered hands-on lessons to simplify programming concepts. Mentored learners in building interactive projects using Python and Godot Engine.",
+      "tags": ["Python", "Godot Engine", "Mentorship", "Teaching"],
+      "icon": "book-open",
+      "color": "#3B82F6"
+    }
+  ],
+  "stats": [
+    { "number": "8+", "label": "Shipped Mobile Apps", "icon": "smartphone" },
+    { "number": "4", "label": "Mobile Platforms", "icon": "layers" },
+    { "number": "ITI", "label": "Native Android Track", "icon": "graduation-cap" }
+  ]
+}

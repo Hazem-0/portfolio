@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vercel/
+
+# Environment & logs
+.env
+.env.*
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+
+# Local tooling & scratch files
+.agents/
+.codex/
+.impeccable/
+ChatGPT Image*.png
+local-file-intelligence-agent-design.md
+portfolio-professional-plan.md
+/Hazem_Abdelraouf.pdf

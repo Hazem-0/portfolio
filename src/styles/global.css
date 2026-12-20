@@ -1,0 +1,322 @@
+@import './tokens.css';
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-underline-offset: 0.22em;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  caret-color: var(--accent-blue);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.modal-open {
+  overflow: hidden !important;
+  touch-action: none;
+}
+
+::selection {
+  background: var(--accent-blue);
+  color: #FFFFFF;
+}
+
+/* Tabular Numerals for Metrics, Badges, Dates, and Clocks */
+[data-count-up],
+.stat-number-bold,
+.clock-digits,
+.timeline-period,
+.filter-count-badge,
+.cmd-key,
+.code-content,
+.status-time,
+.widget-time,
+.telemetry-val,
+.section-index-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' on, 'cv02' on;
+}
+
+/* Accessibility Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Prefers Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track-content,
+  .hero-particle,
+  .pulse-dot,
+  .scroll-wheel,
+  .avatar-ring-glow,
+  .border-beam-ring {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.05s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Interactive Spotlight Card System */
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlight-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--spotlight-opacity, 0);
+  background: radial-gradient(
+    420px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    var(--spotlight-color),
+    transparent 65%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.spotlight-card > *:not(.spotlight-overlay):not(.border-beam-ring):not(.quote-decorative-mark) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Section Layout & Architectural Rhythm */
+.section-wrapper {
+  padding: 84px 0;
+  position: relative;
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.section-header-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.section-header-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-strong), transparent 85%);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+  font-weight: 850;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin: 2px 0 0;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.section-subtitle {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  font-weight: 450;
+  margin: 0;
+  max-width: 65ch;
+  line-height: 1.6;
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-blue);
+}
+
+/* Pill Badges */
+.pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.pill-badge:hover {
+  transform: translateY(-1px);
+}
+
+.pill-badge.blue {
+  background: var(--accent-blue-light);
+  color: var(--accent-blue);
+  border: 1px solid color-mix(in srgb, var(--accent-blue) 32%, transparent);
+}
+
+.pill-badge.green {
+  background: var(--accent-green-light);
+  color: var(--accent-green);
+  border: 1px solid color-mix(in srgb, var(--accent-green) 32%, transparent);
+}
+
+.pill-badge.cyan {
+  background: var(--accent-cyan-light);
+  color: var(--accent-cyan);
+  border: 1px solid color-mix(in srgb, var(--accent-cyan) 32%, transparent);
+}
+
+.pill-badge.amber {
+  background: var(--accent-amber-light);
+  color: var(--accent-amber);
+  border: 1px solid color-mix(in srgb, var(--accent-amber) 32%, transparent);
+}
+
+.pill-badge.purple {
+  background: var(--accent-purple-light);
+  color: var(--accent-purple);
+  border: 1px solid color-mix(in srgb, var(--accent-purple) 32%, transparent);
+}
+
+/* Background Interactive Canvas */
+.bg-interactive-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.42;
+}
+
+/* Keyframes */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes floatAnim {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+@keyframes radarPing {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  70%, 100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* ─── Mobile First & Responsive Rules ─────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-wrapper {
+    padding: 72px 0;
+  }
+  .section-header {
+    margin-bottom: 36px;
+  }
+  .section-title {
+    font-size: clamp(1.7rem, 5vw, 2.15rem);
+  }
+  .section-subtitle {
+    font-size: 0.96rem;
+  }
+  .container {
+    padding: 0 18px;
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+  }
+}
+
+@media (max-width: 480px) {
+  .section-wrapper {
+    padding: 56px 0;
+  }
+  .section-header {
+    margin-bottom: 28px;
+  }
+  .section-title {
+    font-size: 1.6rem;
+  }
+  .section-subtitle {
+    font-size: 0.9rem;
+  }
+  .container {
+    padding: 0 14px;
+  }
+  .pill-badge {
+    font-size: 0.66rem;
+    padding: 4px 10px;
+  }
+}

@@ -1,0 +1,141 @@
+/* Design System Tokens: Electric Blue & Cyber Cyan Theme (Light + Dark Mode) */
+:root {
+  /* Default Light Mode Palette (Ultra-clean Frost Studio) */
+  --bg-primary: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #F1F5F9;
+  --bg-surface-elevated: #E2E8F0;
+  --bg-surface-glass: rgba(255, 255, 255, 0.84);
+  --bg-surface-glass-heavy: rgba(255, 255, 255, 0.94);
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F8FAFC;
+  --bg-modal: #FFFFFF;
+
+  /* Legacy alias mappings for components */
+  --card-bg: var(--bg-card);
+  --surface-bg: var(--bg-surface-subtle);
+  --card-border: var(--border-light);
+
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --text-inverse: #FFFFFF;
+
+  /* Electric Android Blue & Cyber Cyan Accents */
+  --accent-blue: #2563EB;
+  --accent-blue-dark: #1D4ED8;
+  --accent-blue-glow: rgba(37, 99, 235, 0.28);
+  --accent-blue-light: rgba(37, 99, 235, 0.1);
+
+  --accent-cyan: #0284C7;
+  --accent-cyan-glow: rgba(2, 132, 199, 0.28);
+  --accent-cyan-light: rgba(2, 132, 199, 0.1);
+
+  --accent-green: #059669;
+  --accent-green-glow: rgba(5, 150, 105, 0.28);
+  --accent-green-light: rgba(5, 150, 105, 0.1);
+
+  --accent-amber: #D97706;
+  --accent-amber-glow: rgba(217, 119, 6, 0.28);
+  --accent-amber-light: rgba(217, 119, 6, 0.1);
+
+  --accent-purple: #7C3AED;
+  --accent-purple-glow: rgba(124, 58, 237, 0.28);
+  --accent-purple-light: rgba(124, 58, 237, 0.1);
+
+  --accent-red: #EF4444;
+  --accent-red-glow: rgba(239, 68, 68, 0.28);
+  --accent-red-light: rgba(239, 68, 68, 0.1);
+
+  --border-light: rgba(15, 23, 42, 0.09);
+  --border-subtle: rgba(15, 23, 42, 0.05);
+  --border-strong: rgba(15, 23, 42, 0.15);
+  --border-focus: rgba(37, 99, 235, 0.45);
+  --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  --spotlight-color: rgba(37, 99, 235, 0.06);
+  --spotlight-border: rgba(37, 99, 235, 0.28);
+
+  --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.07), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 20px 44px -10px rgba(15, 23, 42, 0.11), 0 8px 18px -4px rgba(15, 23, 42, 0.05);
+  --shadow-xl: 0 28px 64px -12px rgba(15, 23, 42, 0.16), 0 12px 24px -6px rgba(15, 23, 42, 0.06);
+  --shadow-glow: 0 8px 28px -4px var(--accent-blue-glow);
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-full: 9999px;
+
+  --font-display: 'Roboto Flex', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --transition-fast: 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-spring: 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark Mode Tokens Override (Obsidian & Electric Neon Theme) */
+[data-theme="dark"] {
+  --bg-primary: #06080E;
+  --bg-surface: #0B101B;
+  --bg-surface-subtle: #111827;
+  --bg-surface-elevated: #1A2438;
+  --bg-surface-glass: rgba(11, 16, 27, 0.82);
+  --bg-surface-glass-heavy: rgba(11, 16, 27, 0.94);
+  --bg-card: #0C1220;
+  --bg-card-hover: #111A2E;
+  --bg-modal: #0B101D;
+
+  --card-bg: var(--bg-card);
+  --surface-bg: var(--bg-surface-subtle);
+  --card-border: var(--border-light);
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-inverse: #06080E;
+
+  --accent-blue: #38BDF8;
+  --accent-blue-dark: #0284C7;
+  --accent-blue-glow: rgba(56, 189, 248, 0.35);
+  --accent-blue-light: rgba(56, 189, 248, 0.13);
+
+  --accent-cyan: #22D3EE;
+  --accent-cyan-glow: rgba(34, 211, 238, 0.35);
+  --accent-cyan-light: rgba(34, 211, 238, 0.13);
+
+  --accent-green: #34D399;
+  --accent-green-glow: rgba(52, 211, 153, 0.35);
+  --accent-green-light: rgba(52, 211, 153, 0.13);
+
+  --accent-amber: #FBBF24;
+  --accent-amber-glow: rgba(251, 191, 36, 0.35);
+  --accent-amber-light: rgba(251, 191, 36, 0.13);
+
+  --accent-purple: #A78BFA;
+  --accent-purple-glow: rgba(167, 139, 250, 0.35);
+  --accent-purple-light: rgba(167, 139, 250, 0.13);
+
+  --accent-red: #F87171;
+  --accent-red-glow: rgba(248, 113, 113, 0.35);
+  --accent-red-light: rgba(248, 113, 113, 0.13);
+
+  --border-light: rgba(255, 255, 255, 0.085);
+  --border-subtle: rgba(255, 255, 255, 0.045);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-focus: rgba(56, 189, 248, 0.48);
+  --inner-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+
+  --spotlight-color: rgba(56, 189, 248, 0.085);
+  --spotlight-border: rgba(56, 189, 248, 0.35);
+
+  --shadow-sm: 0 4px 14px -2px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 12px 32px -4px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 20px 48px -8px rgba(0, 0, 0, 0.75);
+  --shadow-xl: 0 28px 72px -10px rgba(0, 0, 0, 0.88);
+  --shadow-glow: 0 8px 32px -4px var(--accent-blue-glow);
+}

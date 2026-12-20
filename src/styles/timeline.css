@@ -1,0 +1,281 @@
+/* Experience Timeline — Clean Alignment CSS */
+
+/* ─── Container ────────────────────────────────────────────────────────────── */
+.timeline-container {
+  position: relative;
+  padding: 20px 0 40px;
+  margin-top: 24px;
+}
+
+/* ─── SVG Spine ────────────────────────────────────────────────────────────── */
+.timeline-spine-svg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.spine-static {
+  stroke: var(--border-light);
+  stroke-width: 2;
+}
+
+.spine-draw {
+  stroke: var(--accent-blue);
+  stroke-width: 2.5;
+  transition: stroke-dashoffset 0.05s linear;
+  filter: drop-shadow(0 0 6px var(--accent-blue-glow));
+}
+
+/* ─── Timeline Item ────────────────────────────────────────────────────────── */
+.timeline-item {
+  display: grid;
+  grid-template-columns: 1fr 68px 1fr;
+  align-items: start;
+  margin-bottom: 44px;
+  position: relative;
+  z-index: 1;
+}
+
+.timeline-item.left .timeline-content-box {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: left;
+}
+
+.timeline-item.left .timeline-node-outer {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.timeline-item.right .timeline-content-box {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.timeline-item.right .timeline-node-outer {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* ─── Node ─────────────────────────────────────────────────────────────────── */
+.timeline-node-outer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto;
+}
+
+.timeline-node-ring {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--node-color, var(--accent-blue));
+  background: var(--bg-card);
+  box-shadow: 0 0 18px var(--node-glow, var(--accent-blue-glow));
+}
+
+.timeline-node-icon {
+  position: relative;
+  z-index: 2;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Content Box ──────────────────────────────────────────────────────────── */
+.timeline-content-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-sm), var(--inner-highlight);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.timeline-content-box:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-md), var(--inner-highlight);
+}
+
+.timeline-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.timeline-period {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent-blue);
+}
+
+.timeline-status-badge {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.05em;
+}
+.timeline-status-badge.active {
+  background: var(--accent-green-light);
+  color: var(--accent-green);
+  border: 1px solid color-mix(in srgb, var(--accent-green) 35%, transparent);
+}
+.timeline-status-badge.done {
+  background: var(--bg-surface-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border-light);
+}
+
+.timeline-role {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 850;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.timeline-company-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.timeline-company {
+  color: var(--text-primary);
+  font-weight: 750;
+}
+
+.timeline-description {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.62;
+  margin-bottom: 12px;
+}
+
+.timeline-highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.timeline-highlights li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  line-height: 1.48;
+}
+
+.timeline-highlights li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--node-color, var(--accent-blue));
+}
+
+.timeline-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.timeline-tag {
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  font-size: 0.71rem;
+  font-weight: 650;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .timeline-spine-svg { left: 24px; }
+  .timeline-item {
+    grid-template-columns: 48px 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .timeline-item.left .timeline-node-outer,
+  .timeline-item.right .timeline-node-outer {
+    grid-column: 1;
+  }
+  .timeline-item.left .timeline-content-box,
+  .timeline-item.right .timeline-content-box {
+    grid-column: 2;
+    text-align: left;
+    padding: 18px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .timeline-container { padding: 10px 0 20px; }
+  .timeline-spine-svg { left: 16px; }
+  .timeline-item {
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .timeline-node-outer {
+    width: 32px;
+    height: 32px;
+  }
+  .timeline-node-ring {
+    width: 28px;
+    height: 28px;
+  }
+  .timeline-node-icon {
+    font-size: 0.9rem;
+  }
+  .timeline-content-box {
+    padding: 14px 12px;
+    border-radius: var(--radius-lg);
+  }
+  .timeline-role {
+    font-size: 1rem;
+  }
+  .timeline-company-row {
+    font-size: 0.78rem;
+  }
+  .timeline-description {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  .timeline-tag {
+    font-size: 0.68rem;
+    padding: 2px 8px;
+  }
+}
