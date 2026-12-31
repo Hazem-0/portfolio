@@ -51,7 +51,7 @@ export function renderAndroidEmulator(): string {
 
   return `
     <section id="emulator" class="section-wrapper container">
-      <div class="section-header">
+      <div class="section-header" data-enter>
         <div class="section-header-top">
           <span class="pill-badge cyan">
             ${iconSvg('smartphone', { size: 13, className: 'badge-icon' })}
@@ -106,7 +106,7 @@ export function renderAndroidEmulator(): string {
               </div>
               <button type="button" class="logcat-clear-btn" id="logcat-clear-btn">Clear</button>
             </div>
-            <div class="logcat-body" id="emulator-logcat-body" aria-live="polite">
+            <div class="logcat-body" id="emulator-logcat-body" aria-live="polite" data-lenis-prevent>
               <div class="logcat-line level-i"><span class="log-ts">12:00:00.012</span> <span class="log-lvl">I/SystemServer:</span> <span class="log-msg">Android 14 (API 34) Pixel 8 Pro initialized</span></div>
               <div class="logcat-line level-d"><span class="log-ts">12:00:00.048</span> <span class="log-lvl">D/ComposeRuntime:</span> <span class="log-msg">Recomposition Engine active (120Hz Smooth Display)</span></div>
               <div class="logcat-line level-i"><span class="log-ts">12:00:00.105</span> <span class="log-lvl">I/ActivityTaskManager:</span> <span class="log-msg">Displayed com.google.android.apps.nexuslauncher/.NexusLauncherActivity</span></div>
@@ -152,7 +152,7 @@ export function renderAndroidEmulator(): string {
               </div>
 
               <!-- Main Screen Content -->
-              <div class="android-screen-content" id="android-screen">
+              <div class="android-screen-content" id="android-screen" data-lenis-prevent>
                 ${renderHomeScreen()}
               </div>
 

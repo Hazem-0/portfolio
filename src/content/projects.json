@@ -16,12 +16,43 @@
     "tags": ["Kotlin", "Jetpack Compose", "Navigation 3", "Multi-Module MVI", "MediaPipe AI", "Hilt", "Ktor"],
     "github": "https://github.com/Career-Pilot-ITI/Career-Pilot-Android",
     "formFactor": "mobile",
-    "coverImage": "/assets/career-pilot/home_dark.jpg",
+    "coverImage": "/assets/career-pilot/mockups/mockup-01-hero-showcase.png",
     "screenshots": [
-      { "src": "/assets/career-pilot/home_dark.jpg", "caption": "Home Dashboard (Dark Mode)" },
-      { "src": "/assets/career-pilot/interview_feedback.jpg", "caption": "AI Interview & Body Language Feedback" },
-      { "src": "/assets/career-pilot/ats_match.jpg", "caption": "ATS Resume Match & Studio" },
-      { "src": "/assets/career-pilot/challenges_arena.jpg", "caption": "Multiplayer Coding Challenges Arena" }
+      { "src": "/assets/career-pilot/mockups/mockup-01-hero-showcase.png", "caption": "Showcase — Meet CareerPilot (Hero Campaign)", "kind": "mockup" },
+      { "src": "/assets/career-pilot/mockups/mockup-02-interview-coaching.png", "caption": "Showcase — AI Interview & Speech Radar", "kind": "mockup" },
+      { "src": "/assets/career-pilot/mockups/mockup-03-ats-arena.png", "caption": "Showcase — ATS Resume Studio & Live Arena", "kind": "mockup" },
+      { "src": "/assets/career-pilot/mockups/mockup-04-complete-suite.png", "caption": "Showcase — Dual-Theme Complete Feature Suite", "kind": "mockup" },
+      { "src": "/assets/career-pilot/mockups/mockup-05-video-qr-suite.png", "caption": "Showcase — Video Body Language AI & QR Sharing", "kind": "mockup" },
+      { "src": "/assets/career-pilot/screens/01-home-dark.png", "caption": "Home Dashboard (Dark Mode · Max Plan)", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/02-home-light.png", "caption": "Home Dashboard (Light Mode Contrast)", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/03-interviews.png", "caption": "Interview Tracks & Preparation Catalog", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/04-ai-voice-interview.png", "caption": "Active AI Voice Interview & Live Waveform", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/05-lesson-study.png", "caption": "Technical Lesson Study & Code Walkthrough", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/06-reports-history.png", "caption": "Session History & Average Score Tracking", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/07-report-details.png", "caption": "AI Report Details & 5-Axis Speech Radar", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/08-question-breakdown.png", "caption": "Per-Question Coaching & Filler Word Highlights", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/09-ats-studio.png", "caption": "ATS Job Match — LinkedIn URL & CV Ready", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/10-ats-job-parsed.png", "caption": "Parsed Job Description & Required Skills", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/11-challenges-arena.png", "caption": "Multiplayer Coding Challenges Arena", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/12-challenge-details.png", "caption": "Challenge Details & Audio/Camera Readiness", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/13-challenge-dashboard.png", "caption": "Challenge Host Dashboard & Reports", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/14-profile.png", "caption": "User Profile, Coin Wallet & Career Info", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/15-subscription-plans.png", "caption": "Subscription Tiers (Free / Plus / Max)", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/16-settings.png", "caption": "Settings — Theme, Language & Account", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/17-video-ready.png", "caption": "Video Interview Setup — Face, Posture & Hands AI", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/18-video-interview-live.png", "caption": "Live Video Interview & Real-Time Camera Coaching", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/19-learning-path.png", "caption": "Structured Android Learning Path & Progress", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/20-knowledge-quiz.png", "caption": "AI Knowledge Check & Technical Quiz", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/21-quiz-results.png", "caption": "Quiz Results & Detailed Answer Explanations", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/22-voice-interview-dark.png", "caption": "Dark Mode AI Voice Orb & Live Audio Waveform", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/23-session-results.png", "caption": "Session Results — Score Ring & Delivery Bars", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/24-ats-match-score.png", "caption": "ATS Job Match Score & Missing Skills Gap", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/25-ats-optimized-cv.png", "caption": "ATS Optimized CV — Original vs Improved Diff", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/26-create-challenge.png", "caption": "Create Custom Challenge (Audio / Video · Public / Private)", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/27-join-challenge-code.png", "caption": "Join Private Challenge via Invitation Code", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/28-cover-letter.png", "caption": "AI Tailored Cover Letter & Approach Tips", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/29-share-challenge-qr.png", "caption": "Share Challenge Dialog — Scannable QR & Deep Link", "kind": "screen" },
+      { "src": "/assets/career-pilot/screens/30-company-interview-b2b.png", "caption": "Enterprise B2B Company Interview Assessment", "kind": "screen" }
     ]
   },
   {
@@ -40,7 +71,27 @@
     "label": "Dukkan",
     "tags": ["Kotlin", "Jetpack Compose", "GraphQL / Apollo", "Multi-Module MVVM", "AI Assistant", "Hilt", "Room"],
     "github": "https://github.com/Dukkan-ITI/Dukkan",
-    "formFactor": "mobile"
+    "formFactor": "mobile",
+    "coverImage": "/assets/dukkan/mockups/mockup-01-hero-showcase.png",
+    "screenshots": [
+      { "src": "/assets/dukkan/mockups/mockup-01-hero-showcase.png", "caption": "Showcase — Meet Dukkan (Hero Campaign)", "kind": "mockup" },
+      { "src": "/assets/dukkan/mockups/mockup-02-ai-assistant.png", "caption": "Showcase — AI Shopping Assistant & Comparison", "kind": "mockup" },
+      { "src": "/assets/dukkan/mockups/mockup-03-commerce-checkout.png", "caption": "Showcase — Seamless Cart to Paymob Checkout", "kind": "mockup" },
+      { "src": "/assets/dukkan/mockups/mockup-04-complete-suite.png", "caption": "Showcase — Complete Dual-Theme Commerce Suite", "kind": "mockup" },
+      { "src": "/assets/dukkan/screens/01-home-storefront.png", "caption": "Latest Home Storefront, Categories, Brands & AI Chat FAB", "kind": "screen" },
+      { "src": "/assets/dukkan/screens/02-ai-chatbot.png", "caption": "AI Shopping Assistant — Markdown Replies & Product Cards", "kind": "screen" },
+      { "src": "/assets/dukkan/screens/03-smart-search.png", "caption": "Agentic Product Search, Filters & AI Sparkle Action", "kind": "screen" },
+      { "src": "/assets/dukkan/screens/04-categories-brands.png", "caption": "Brand Products Grid & Quick Wishlist Controls", "kind": "screen" },
+      { "src": "/assets/dukkan/screens/05-product-details.png", "caption": "Product Details — Gallery, Share, Variants & Add to Cart", "kind": "screen" },
+      { "src": "/assets/dukkan/screens/06-ai-comparison.png", "caption": "AI Side-by-Side Product Comparison & Verdict", "kind": "screen" },
+      { "src": "/assets/dukkan/screens/07-shopping-cart.png", "caption": "Shopping Cart, Applied Promo Code & Live Subtotal", "kind": "screen" },
+      { "src": "/assets/dukkan/screens/08-checkout-paymob.png", "caption": "Checkout — Address Selection, COD & Paymob Online Payment", "kind": "screen" },
+      { "src": "/assets/dukkan/screens/09-favorites-wishlist.png", "caption": "Favorites Wishlist Grid & AI Chat Quick Access", "kind": "screen" },
+      { "src": "/assets/dukkan/screens/10-orders-history.png", "caption": "Order History & Fulfillment Status Tracking", "kind": "screen" },
+      { "src": "/assets/dukkan/screens/11-saved-addresses.png", "caption": "Saved Delivery Addresses & Default Selection", "kind": "screen" },
+      { "src": "/assets/dukkan/screens/12-profile-dark-settings.png", "caption": "Dark Mode Profile — Currency (USD/EGP) & Arabic Toggle", "kind": "screen" },
+      { "src": "/assets/dukkan/screens/13-onboarding.png", "caption": "Editorial Welcome & Guided Onboarding Flow", "kind": "screen" }
+    ]
   },
   {
     "id": "tempsphere",
@@ -58,7 +109,14 @@
     "label": "TempSphere",
     "tags": ["Android", "Kotlin", "Jetpack Compose", "Live GPS Alerts", "WorkManager", "Room DB"],
     "github": "https://github.com/Hazem-0/TempSphere",
-    "formFactor": "mobile"
+    "formFactor": "mobile",
+    "coverImage": "/assets/tempsphere/tempsphere-1.png",
+    "screenshots": [
+      { "src": "/assets/tempsphere/tempsphere-1.png", "caption": "Live Cairo Weather & Hourly Forecast" },
+      { "src": "/assets/tempsphere/tempsphere-2.png", "caption": "7-Day Forecast & Temperature Range Bars" },
+      { "src": "/assets/tempsphere/tempsphere-3.png", "caption": "Scheduled Weather Alerts & Alarm Modal" },
+      { "src": "/assets/tempsphere/tempsphere-4.png", "caption": "Units, GPS, Language & Refresh Rate Settings" }
+    ]
   },
   {
     "id": "piatto",
@@ -76,7 +134,25 @@
     "label": "Piatto",
     "tags": ["Android", "Meal Planner", "Offline Sync", "Firebase Auth", "Room DB", "RxJava"],
     "github": "https://github.com/Hazem-0/Piatto",
-    "formFactor": "mobile"
+    "formFactor": "mobile",
+    "coverImage": "/assets/piatto/mockups/mockup-01-hero-showcase.png",
+    "screenshots": [
+      { "src": "/assets/piatto/mockups/mockup-01-hero-showcase.png", "caption": "Showcase — Meet Piatto (Hero Campaign)", "kind": "mockup" },
+      { "src": "/assets/piatto/mockups/mockup-02-discover-recipes.png", "caption": "Showcase — Global Discovery & Video Guides", "kind": "mockup" },
+      { "src": "/assets/piatto/mockups/mockup-03-planner-offline.png", "caption": "Showcase — Weekly Meal Planner & Offline Favorites", "kind": "mockup" },
+      { "src": "/assets/piatto/mockups/mockup-04-complete-suite.png", "caption": "Showcase — Splash, Onboarding, Directions & Profile", "kind": "mockup" },
+      { "src": "/assets/piatto/screens/01-splash-screen.png", "caption": "Animated Splash Screen (Ramadan Lanterns & Cooking Pot Lottie)", "kind": "screen" },
+      { "src": "/assets/piatto/screens/02-welcome-onboarding.png", "caption": "Mediterranean Welcome & Guest Onboarding", "kind": "screen" },
+      { "src": "/assets/piatto/screens/03-auth-login.png", "caption": "Culinary Sign In & Social Authentication", "kind": "screen" },
+      { "src": "/assets/piatto/screens/04-home-meal-of-day.png", "caption": "Home — Meal of the Day & Seasonal Culinary Picks", "kind": "screen" },
+      { "src": "/assets/piatto/screens/05-discover-categories.png", "caption": "Discover — High-Contrast Categories Filter & Meal Grid", "kind": "screen" },
+      { "src": "/assets/piatto/screens/06-discover-countries.png", "caption": "Discover — Global Cuisine Filter by Country", "kind": "screen" },
+      { "src": "/assets/piatto/screens/07-recipe-details-video.png", "caption": "Recipe Details — Hero, YouTube Video Player & Ingredients", "kind": "screen" },
+      { "src": "/assets/piatto/screens/08-recipe-directions.png", "caption": "Step-by-Step Cooking Directions & Numbered Badges", "kind": "screen" },
+      { "src": "/assets/piatto/screens/09-weekly-meal-planner.png", "caption": "Weekly Meal Planner Calendar & Pinned Recipes", "kind": "screen" },
+      { "src": "/assets/piatto/screens/10-favorites-offline.png", "caption": "Offline Favorites Grid (Room SQLite Persistence)", "kind": "screen" },
+      { "src": "/assets/piatto/screens/11-profile-stats.png", "caption": "Chef Profile, Favorites Count & Planned Meals Stats", "kind": "screen" }
+    ]
   },
   {
     "id": "summaquest",
@@ -94,7 +170,26 @@
     "label": "SummaQuest",
     "tags": ["Flutter", "AI / LLM", "PDF Summarizer", "Smart Q&A", "Firebase"],
     "github": "https://github.com/Hazem-0/SummaQuest",
-    "formFactor": "mobile"
+    "formFactor": "mobile",
+    "coverImage": "/assets/summaquest/mockups/mockup-01-hero-showcase.png",
+    "screenshots": [
+      { "src": "/assets/summaquest/mockups/mockup-01-hero-showcase.png", "caption": "Showcase — Meet SummaQuest AI (Hero Campaign)", "kind": "mockup" },
+      { "src": "/assets/summaquest/mockups/mockup-02-summarizer-qa.png", "caption": "Showcase — PDF Summarizer & Grounded Q&A", "kind": "mockup" },
+      { "src": "/assets/summaquest/mockups/mockup-03-flashcards-history.png", "caption": "Showcase — Interactive Flashcards & History", "kind": "mockup" },
+      { "src": "/assets/summaquest/mockups/mockup-04-complete-suite.png", "caption": "Showcase — Dual-Theme & Bilingual Study Suite", "kind": "mockup" },
+      { "src": "/assets/summaquest/screens/01-home-light.png", "caption": "Study Dashboard & Quick AI Actions (Light Mode)", "kind": "screen" },
+      { "src": "/assets/summaquest/screens/02-home-dark.png", "caption": "Study Dashboard & Recent Activity (Dark Mode)", "kind": "screen" },
+      { "src": "/assets/summaquest/screens/03-summarizer-workspace.png", "caption": "Text Summarizer Input & PDF/DOCX Upload", "kind": "screen" },
+      { "src": "/assets/summaquest/screens/04-summarizer-result.png", "caption": "AI Key Takeaways Result (Dark Mode)", "kind": "screen" },
+      { "src": "/assets/summaquest/screens/05-question-generator.png", "caption": "Question Generator & FlipCard Quiz (Light Mode)", "kind": "screen" },
+      { "src": "/assets/summaquest/screens/06-question-generator-dark.png", "caption": "Question Generator & FlipCard Quiz (Dark Mode)", "kind": "screen" },
+      { "src": "/assets/summaquest/screens/07-qa-assistant.png", "caption": "Document Q&A Assistant & Export Actions", "kind": "screen" },
+      { "src": "/assets/summaquest/screens/08-history-dark.png", "caption": "Saved History, Search, Sort & PDF Export (Dark)", "kind": "screen" },
+      { "src": "/assets/summaquest/screens/09-history-light.png", "caption": "Saved History & Bookmarks Archive (Light)", "kind": "screen" },
+      { "src": "/assets/summaquest/screens/10-settings-dark.png", "caption": "Dark Mode Appearance & Bilingual EN/AR Settings", "kind": "screen" },
+      { "src": "/assets/summaquest/screens/11-onboarding.png", "caption": "Guided Onboarding & Feature Tour", "kind": "screen" },
+      { "src": "/assets/summaquest/screens/12-auth-login.png", "caption": "Account Sign In & Authentication (Dark Mode)", "kind": "screen" }
+    ]
   },
   {
     "id": "weatherlens",
@@ -130,7 +225,14 @@
     "label": "NewsPulse",
     "tags": ["Android & iOS", "Kotlin Multiplatform", "Compose UI", "Offline Reading", "Ktor", "Room DB"],
     "github": "https://github.com/Hazem-0/NewsPulse",
-    "formFactor": "mobile"
+    "formFactor": "mobile",
+    "coverImage": "/assets/newspulse/newspulse-1.png",
+    "screenshots": [
+      { "src": "/assets/newspulse/newspulse-1.png", "caption": "Shared Compose Headlines Feed (Tech & AI)" },
+      { "src": "/assets/newspulse/newspulse-2.png", "caption": "Scrollable Article Cards (Science & Space)" },
+      { "src": "/assets/newspulse/newspulse-3.png", "caption": "Engineering & Clean Energy Coverage" },
+      { "src": "/assets/newspulse/newspulse-4.png", "caption": "Offline Room Favorites Reading List" }
+    ]
   },
   {
     "id": "local-file-agent",
@@ -216,7 +318,14 @@
     "label": "Nile Shop",
     "tags": ["Flutter", "E-Commerce", "Firebase", "Cubit / BLoC", "Live Cart"],
     "github": "https://github.com/Hazem-0/Nile-e-Commerce-",
-    "formFactor": "mobile"
+    "formFactor": "mobile",
+    "coverImage": "/assets/nile/nile-1.png",
+    "screenshots": [
+      { "src": "/assets/nile/nile-1.png", "caption": "Storefront Home, Promo Banners & Sale Carousel" },
+      { "src": "/assets/nile/nile-2.png", "caption": "Product Details, Ratings & Add to Cart" },
+      { "src": "/assets/nile/nile-3.png", "caption": "Shopping Cart, Promo Code & Live Total" },
+      { "src": "/assets/nile/nile-4.png", "caption": "Onboarding Flow & Guided Introduction" }
+    ]
   },
   {
     "id": "cognorise",
@@ -234,6 +343,13 @@
     "label": "CognoRise",
     "tags": ["Flutter", "Productivity", "Health Tracker", "Task Manager"],
     "github": "https://github.com/Hazem-0/CognoRise-Infotech",
-    "formFactor": "mobile"
+    "formFactor": "mobile",
+    "coverImage": "/assets/cognorise/cognorise-1.png",
+    "screenshots": [
+      { "src": "/assets/cognorise/cognorise-1.png", "caption": "BMI Calculator — Weight, Age & Height Controls" },
+      { "src": "/assets/cognorise/cognorise-2.png", "caption": "BMI Result & Healthy Weight Range Analysis" },
+      { "src": "/assets/cognorise/cognorise-3.png", "caption": "Color-Coded Daily Task & Habit Organizer" },
+      { "src": "/assets/cognorise/cognorise-4.png", "caption": "Task Detail View with Color Picker & Edit Tools" }
+    ]
   }
 ]

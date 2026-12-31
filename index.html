@@ -1,22 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>
-    try {
-      var savedTheme = localStorage.getItem('portfolio_theme');
-      document.documentElement.setAttribute('data-theme', savedTheme === 'light' ? 'light' : 'dark');
-    } catch (e) {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
-  </script>
   <title>Hazem Abdelraouf Mohammed | Software Engineer — Mobile, Desktop &amp; AI Systems</title>
   <meta name="description" content="Official portfolio of Hazem Abdelraouf Mohammed — Software developer crafting apps, solving problems, and learning new skills — working with Kotlin, Flutter, Swift, C#/.NET, and C++." />
   
   <!-- Mobile Browser Status Bar Theme Colors -->
-  <meta name="theme-color" content="#07090E" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" />
   <meta name="author" content="Hazem Abdelraouf Mohammed" />
   <meta name="keywords" content="Software Engineer, Clean Architecture, C#, .NET, C++, Kotlin, Android SDK, Jetpack Compose, Kotlin Multiplatform, Flutter, iOS SwiftUI, AI Systems, RAG, Cairo Egypt, ITI" />
   
@@ -33,10 +24,10 @@
   
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Google Sans Flex & Google Sans Code -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Flex:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400..700&family=Google+Sans+Flex:opsz,wght,ROND@8..144,300..800,0..100&display=swap" rel="stylesheet" />
 
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">
@@ -53,6 +44,18 @@
     ],
     "knowsAbout": ["Software Engineering", "Clean Architecture", "C#", ".NET", "C++", "Kotlin", "Android SDK", "Jetpack Compose", "Kotlin Multiplatform", "Flutter", "SwiftUI", "AI & RAG Systems"]
   }
+  </script>
+  <script>
+    (function () {
+      var t = 'dark';
+      try {
+        var s = localStorage.getItem('portfolio_theme');
+        if (s === 'light' || s === 'dark') t = s;
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'dark' ? '#000000' : '#FFFFFF');
+    })();
   </script>
 </head>
 <body>

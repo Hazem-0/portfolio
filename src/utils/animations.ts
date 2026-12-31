@@ -1,403 +1,339 @@
-// Centralized Animation Utilities
-// Uses AnimeJS v4 and Motion.dev for high-performance animations
+// Apple-Grade 3D Scroll Choreography Engine
+// Lenis smooth scroll + Hero 3D Tilt-to-Flat + Sticky 3D Stacking Chapters +
+// Scroll-Illuminated Keynote Words + Adaptive Frosted Chapter Header + Live Cairo Clock.
+import Lenis from 'lenis';
+import { inView } from 'motion';
+import { syncLiquidNavIndicator } from '../components/Navbar';
 
-import { animate as motionAnimate, inView, scroll } from 'motion';
+const prefersReducedMotion = (): boolean =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v: number, min = 0, max = 1): number => Math.min(Math.max(v, min), max);
 
-// ─── Scroll Progress Bar ───────────────────────────────────────────────────────
-export function initScrollProgress(): void {
-  const bar = document.getElementById('scroll-progress-bar');
-  if (!bar) return;
-  scroll(
-    motionAnimate(bar, { scaleX: [0, 1] }, { ease: 'linear' })
-  );
+let lenisInstance: Lenis | null = null;
+let rafId: number | null = null;
+
+export function pauseSmoothScroll(): void {
+  lenisInstance?.stop();
 }
 
-// ─── InView Blur-Fade Reveal (Stable — no layout shift) ──────────────────────
-export function initScrollReveal(): void {
-  // Keep elements stable in place without hiding or shifting Y position
+export function resumeSmoothScroll(): void {
+  lenisInstance?.start();
 }
 
-// ─── Number Count-Up ──────────────────────────────────────────────────────────
-export function initCountUps(): void {
-  document.querySelectorAll<HTMLElement>('[data-count-up]').forEach(el => {
-    const target = parseInt(el.getAttribute('data-count-up') || '0', 10);
-    const suffix = el.getAttribute('data-suffix') ?? (el.textContent?.replace(/^[0-9,\s]+/, '') || '');
-    if (prefersReducedMotion()) {
-      el.textContent = `${target}${suffix}`;
+export function scrollToTarget(target: string | HTMLElement, offset = -56): void {
+  const el = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target;
+  if (!el) return;
+  if (lenisInstance) {
+    lenisInstance.scrollTo(el, { offset, duration: 1.05 });
+  } else {
+    const top = el.getBoundingClientRect().top + window.scrollY + offset;
+    window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }
+}
+
+// ─── Lenis Damped Smooth Scroll ──────────────────────────────────────────────
+export function initSmoothScroll(): void {
+  if (prefersReducedMotion() || lenisInstance) return;
+
+  lenisInstance = new Lenis({
+    lerp: 0.085,
+    smoothWheel: true,
+    wheelMultiplier: 0.92,
+    touchMultiplier: 1.4,
+  });
+
+  function raf(time: number): void {
+    lenisInstance?.raf(time);
+    rafId = requestAnimationFrame(raf);
+  }
+  rafId = requestAnimationFrame(raf);
+
+  document.addEventListener('click', (e) => {
+    const link = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector<HTMLElement>(href);
+    if (!target) return;
+    e.preventDefault();
+    scrollToTarget(target, href === '#hero' ? 0 : -56);
+  });
+
+  window.addEventListener('beforeunload', () => {
+    if (rafId !== null) cancelAnimationFrame(rafId);
+    lenisInstance?.destroy();
+    lenisInstance = null;
+  });
+}
+
+// ─── Focal Moment 1: Hero 3D Perspective Tilt-to-Flat Showcase ───────────────
+export function initHero3DStage(): void {
+  const stage = document.getElementById('hero-3d-stage');
+  if (!stage) return;
+
+  if (prefersReducedMotion()) {
+    stage.style.transform = 'none';
+    return;
+  }
+
+  let ticking = false;
+  const update = (): void => {
+    ticking = false;
+    if (window.innerWidth <= 820) {
+      stage.style.transform = 'none';
       return;
     }
-    let triggered = false;
+    const progress = clamp(window.scrollY / 440);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const inv = 1 - eased;
+    const rx = (inv * 18).toFixed(2);
+    const scale = (0.90 + eased * 0.10).toFixed(4);
+    const ty = (inv * 30).toFixed(1);
+    stage.style.transform = `perspective(1400px) translate3d(0, ${ty}px, 0) rotateX(${rx}deg) scale(${scale})`;
+  };
 
-    inView(el, () => {
-      if (triggered) return;
-      triggered = true;
-
-      const duration = 1800;
-      const startTime = performance.now();
-
-      const formatVal = (val: number) => (val >= 1000 ? val.toLocaleString() : String(val));
-
-      function step(now: number) {
-        const elapsed = Math.max(0, now - startTime);
-        const progress = Math.min(elapsed / duration, 1);
-        // Ease-out cubic
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const current = Math.round(eased * target);
-        el.textContent = `${formatVal(current)}${suffix}`;
-        if (progress < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }, { margin: '-20% 0px' });
-  });
+  const onScroll = (): void => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
 }
 
-// ─── Spring Hover on Elements ─────────────────────────────────────────────────
-export function addSpringHover(selector: string): void {
-  if (prefersReducedMotion()) return;
-  document.querySelectorAll<HTMLElement>(selector).forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      motionAnimate(el, { scale: 1.04, y: -3 }, { type: 'spring', stiffness: 300, damping: 20 });
-    });
-    el.addEventListener('mouseleave', () => {
-      motionAnimate(el, { scale: 1, y: 0 }, { type: 'spring', stiffness: 300, damping: 25 });
-    });
-  });
-}
+// ─── Focal Moment 2: Sticky 3D Stacking Project Chapters ─────────────────────
+export function initSticky3DStack(): void {
+  const sheets = Array.from(document.querySelectorAll<HTMLElement>('.stack-sheet'));
+  if (!sheets.length) return;
 
-// ─── Staggered Children Reveal (Stable — no layout shift) ────────────────────
-export function initStaggeredReveal(_parentSelector: string, _childSelector: string, _staggerMs = 80): void {
-  // Keep child cards stable in place without transform conflicts
-}
-
-// ─── Click Spark Effect ───────────────────────────────────────────────────────
-export function addClickSpark(buttonSelector: string): void {
-  if (prefersReducedMotion()) return;
-  document.querySelectorAll<HTMLElement>(buttonSelector).forEach(btn => {
-    btn.addEventListener('click', (e: MouseEvent) => {
-      const rect = btn.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      for (let i = 0; i < 12; i++) {
-        const spark = document.createElement('div');
-        spark.className = 'click-spark-particle';
-        const angle = (i / 12) * Math.PI * 2;
-        const distance = 40 + Math.random() * 40;
-        const tx = Math.cos(angle) * distance;
-        const ty = Math.sin(angle) * distance;
-        const hue = 200 + Math.random() * 60;
-
-        spark.style.cssText = `
-          position: absolute;
-          left: ${x}px;
-          top: ${y}px;
-          width: 6px;
-          height: 6px;
-          border-radius: 50%;
-          background: hsl(${hue}, 100%, 70%);
-          pointer-events: none;
-          z-index: 9999;
-          transform: translate(-50%, -50%);
-        `;
-        btn.style.position = 'relative';
-        btn.style.overflow = 'visible';
-        btn.appendChild(spark);
-
-        motionAnimate(
-          spark,
-          {
-            x: [0, tx],
-            y: [0, ty],
-            opacity: [1, 0],
-            scale: [1, 0]
-          },
-          { duration: 0.6, ease: 'easeOut' }
-        ).then(() => spark.remove());
-      }
-    });
-  });
-}
-
-// ─── Typewriter Cycler ────────────────────────────────────────────────────────
-export function initTypewriterCycler(
-  elementId: string,
-  phrases: string[],
-  typingSpeed = 60,
-  deleteSpeed = 35,
-  pauseDuration = 2200
-): void {
-  const el = document.getElementById(elementId);
-  if (!el) return;
   if (prefersReducedMotion()) {
-    el.textContent = phrases[0] ?? '';
+    sheets.forEach((s) => {
+      s.style.transform = '';
+      s.style.filter = '';
+    });
     return;
   }
 
-  let phraseIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
+  let ticking = false;
+  const update = (): void => {
+    ticking = false;
+    const isMobile = window.innerWidth <= 1024;
 
-  function tick() {
-    const currentPhrase = phrases[phraseIndex];
-
-    if (!isDeleting) {
-      if (el) el.textContent = currentPhrase.substring(0, charIndex + 1);
-      charIndex++;
-      if (charIndex === currentPhrase.length) {
-        isDeleting = true;
-        setTimeout(tick, pauseDuration);
+    sheets.forEach((sheet, i) => {
+      const next = sheets[i + 1];
+      if (isMobile || !next) {
+        sheet.style.transform = '';
+        sheet.style.filter = '';
         return;
       }
-    } else {
-      if (el) el.textContent = currentPhrase.substring(0, charIndex - 1);
-      charIndex--;
-      if (charIndex === 0) {
-        isDeleting = false;
-        phraseIndex = (phraseIndex + 1) % phrases.length;
-      }
+
+      const nextTop = next.getBoundingClientRect().top;
+      const vh = window.innerHeight;
+      // Start receding as next sheet approaches from bottom 92% of viewport to top 12%
+      const progress = clamp((vh * 0.92 - nextTop) / (vh * 0.80));
+      const eased = 1 - Math.pow(1 - progress, 2.2);
+
+      const scale = (1 - eased * 0.08).toFixed(4);
+      const rx = (-eased * 3).toFixed(2);
+      const ty = (-eased * 18).toFixed(1);
+      const bright = (1 - eased * 0.34).toFixed(3);
+
+      sheet.style.transform = `perspective(1400px) translate3d(0, ${ty}px, 0) rotateX(${rx}deg) scale(${scale})`;
+      sheet.style.filter = `brightness(${bright})`;
+    });
+  };
+
+  const onScroll = (): void => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
     }
-
-    setTimeout(tick, isDeleting ? deleteSpeed : typingSpeed);
-  }
-
-  tick();
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
 }
 
-// ─── Text Scramble on Hover ───────────────────────────────────────────────────
-const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&';
+// ─── Focal Moment 3: Scroll-Illuminated Apple Keynote Typography ─────────────
+export function initScrollLitWords(): void {
+  const block = document.getElementById('keynote-statement');
+  if (!block) return;
 
-export function addTextScramble(selector: string): void {
-  if (prefersReducedMotion()) return;
-  document.querySelectorAll<HTMLElement>(selector).forEach(el => {
-    const original = el.textContent || '';
-    let frame = 0;
-    let rafId: number;
+  const words = Array.from(block.querySelectorAll<HTMLElement>('.kn-word'));
+  if (!words.length) return;
 
-    el.addEventListener('mouseenter', () => {
-      cancelAnimationFrame(rafId);
-      frame = 0;
-
-      function scramble() {
-        const progress = frame / 20;
-        el.textContent = original
-          .split('')
-          .map((char, i) => {
-            if (char === ' ') return ' ';
-            if (i < Math.floor(progress * original.length)) return original[i];
-            return CHARS[Math.floor(Math.random() * CHARS.length)];
-          })
-          .join('');
-        frame++;
-        if (frame <= 20) rafId = requestAnimationFrame(scramble);
-        else el.textContent = original;
-      }
-
-      rafId = requestAnimationFrame(scramble);
-    });
-  });
-}
-
-// ─── Spotlight Cursor on Cards ────────────────────────────────────────────────
-export function initSpotlightCards(selector: string): void {
-  document.querySelectorAll<HTMLElement>(selector).forEach(card => {
-    card.addEventListener('mousemove', (e: MouseEvent) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty('--spotlight-x', `${x}px`);
-      card.style.setProperty('--spotlight-y', `${y}px`);
-      card.style.setProperty('--spotlight-opacity', '1');
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.setProperty('--spotlight-opacity', '0');
-    });
-  });
-}
-
-// ─── Custom Cursor Glow + Dot ─────────────────────────────────────────────────
-export function initCustomCursor(): void {
-  // Only apply custom cursor on non-touch devices with fine pointer
-  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
-  if (!isFinePointer || prefersReducedMotion()) return;
-
-  const glow = document.createElement('div');
-  glow.className = 'cursor-glow';
-  glow.id = 'cursor-glow';
-
-  const dot = document.createElement('div');
-  dot.className = 'cursor-dot';
-  dot.id = 'cursor-dot';
-
-  document.body.appendChild(glow);
-  document.body.appendChild(dot);
-
-  let mx = -100, my = -100;
-  let glowX = -100, glowY = -100;
-
-  document.addEventListener('mousemove', (e: MouseEvent) => {
-    mx = e.clientX;
-    my = e.clientY;
-    dot.style.left = `${mx}px`;
-    dot.style.top = `${my}px`;
-  });
-
-  // Smooth lerp for glow
-  function animGlow() {
-    glowX += (mx - glowX) * 0.1;
-    glowY += (my - glowY) * 0.1;
-    glow.style.left = `${glowX}px`;
-    glow.style.top = `${glowY}px`;
-    requestAnimationFrame(animGlow);
-  }
-  animGlow();
-
-  // Hover detection for interactive elements using delegation
-  document.addEventListener('mouseover', (e) => {
-    const target = e.target as HTMLElement | null;
-    if (target?.closest('a, button, .bento-card, .project-card, .skill-card, .dock-item, .nav-link, .hero-tech-pill, .modal-tab, .interactive-skill')) {
-      glow.classList.add('cursor-hover');
-    }
-  });
-
-  document.addEventListener('mouseout', (e) => {
-    const target = e.target as HTMLElement | null;
-    if (target?.closest('a, button, .bento-card, .project-card, .skill-card, .dock-item, .nav-link, .hero-tech-pill, .modal-tab, .interactive-skill')) {
-      glow.classList.remove('cursor-hover');
-    }
-  });
-}
-
-// ─── Particle Trail ───────────────────────────────────────────────────────────
-export function initParticleTrail(): void {
-  if (prefersReducedMotion()) return;
-  const canvas = document.createElement('canvas');
-  canvas.id = 'particle-trail-canvas';
-  canvas.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:9998;';
-  document.body.appendChild(canvas);
-
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-
-  window.addEventListener('resize', () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  });
-
-  const particles: { x: number; y: number; vx: number; vy: number; life: number; maxLife: number; r: number; hue: number; }[] = [];
-
-  document.addEventListener('mousemove', (e: MouseEvent) => {
-    for (let i = 0; i < 2; i++) {
-      particles.push({
-        x: e.clientX,
-        y: e.clientY,
-        vx: (Math.random() - 0.5) * 2,
-        vy: (Math.random() - 0.5) * 2 - 1,
-        life: 1,
-        maxLife: 1,
-        r: Math.random() * 2.5 + 1,
-        hue: 190 + Math.random() * 40,
-      });
-    }
-  });
-
-  function drawTrail() {
-    if (!ctx) return;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    for (let i = particles.length - 1; i >= 0; i--) {
-      const p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += 0.05;
-      p.life -= 0.025;
-
-      if (p.life <= 0) { particles.splice(i, 1); continue; }
-
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
-      ctx.fillStyle = `hsla(${p.hue}, 100%, 70%, ${p.life * 0.6})`;
-      ctx.fill();
-    }
-    requestAnimationFrame(drawTrail);
-  }
-
-  drawTrail();
-}
-
-// ─── Magnetic Button Effect ───────────────────────────────────────────────────
-export function initMagneticButtons(selector: string): void {
-  if (prefersReducedMotion()) return;
-  document.querySelectorAll<HTMLElement>(selector).forEach(btn => {
-    btn.addEventListener('mousemove', (e: MouseEvent) => {
-      const rect = btn.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = (e.clientX - cx) * 0.3;
-      const dy = (e.clientY - cy) * 0.3;
-      btn.style.transform = `translate(${dx}px, ${dy}px)`;
-    });
-    btn.addEventListener('mouseleave', () => {
-      btn.style.transform = '';
-    });
-  });
-}
-
-// ─── Tilt Card Effect ─────────────────────────────────────────────────────────
-export function initTiltCards(selector: string): void {
-  if (prefersReducedMotion()) return;
-  document.querySelectorAll<HTMLElement>(selector).forEach(card => {
-    card.addEventListener('mousemove', (e: MouseEvent) => {
-      const rect = card.getBoundingClientRect();
-      const cx = rect.width / 2;
-      const cy = rect.height / 2;
-      const x = e.clientX - rect.left - cx;
-      const y = e.clientY - rect.top - cy;
-      const maxTilt = 8;
-      const rx = (y / cy) * -maxTilt;
-      const ry = (x / cx) * maxTilt;
-      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(4px)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(900px) rotateX(0) rotateY(0) translateZ(0)';
-    });
-  });
-}
-
-// ─── Scroll-driven Timeline Spine ──────────────────────────────────────────────
-export function initTimelineScrollSpine(): void {
-  const container = document.getElementById('timeline-container');
-  const drawLine = document.getElementById('spine-draw-line') as SVGLineElement | null;
-  if (!container || !drawLine) return;
   if (prefersReducedMotion()) {
-    drawLine.style.strokeDasharray = 'none';
-    drawLine.style.strokeDashoffset = '0';
+    words.forEach((w) => {
+      w.style.opacity = '1';
+    });
     return;
   }
 
-  function updateSpine() {
-    if (!container || !drawLine) return;
-    const rect = container.getBoundingClientRect();
-    const windowHeight = window.innerHeight;
+  let ticking = false;
+  const update = (): void => {
+    ticking = false;
+    const rect = block.getBoundingClientRect();
+    const vh = window.innerHeight;
+    // Sweep smoothly as statement moves from lower 88% to upper 26% of viewport
+    const progress = clamp((vh * 0.88 - rect.top) / (vh * 0.62 + rect.height * 0.45));
+    const litCount = progress * (words.length + 1.5);
 
-    // Start drawing when section top enters 75% down screen, finish when section bottom reaches 30% down
-    const start = windowHeight * 0.75;
-    const end = windowHeight * 0.3;
-    const totalDist = rect.height + (start - end);
-    const current = start - rect.top;
+    words.forEach((word, i) => {
+      const local = clamp(litCount - i, 0, 1);
+      const opacity = (0.22 + local * 0.78).toFixed(3);
+      word.style.opacity = opacity;
+    });
+  };
 
-    const progress = Math.min(Math.max(current / totalDist, 0), 1);
-    const pathLength = rect.height;
+  const onScroll = (): void => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+}
 
-    drawLine.style.strokeDasharray = `${pathLength}`;
-    drawLine.style.strokeDashoffset = `${pathLength * (1 - progress)}`;
+// ─── Header Nav-Spy (with bottom-of-page Contact detection) ──────────────────
+export function initAdaptiveChapterHeader(): void {
+  const sections = Array.from(
+    document.querySelectorAll<HTMLElement>('#hero, #work-stack, #projects-gallery, #keynote, #skills, #experience, #contributions, #contact')
+  );
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.ah-link, .am-item'));
+  if (!navLinks.length) return;
+
+  let ticking = false;
+  const update = (): void => {
+    ticking = false;
+    const atBottom =
+      document.documentElement.scrollHeight - (window.scrollY + window.innerHeight) <= 56;
+
+    let currentSection = '';
+    if (atBottom) {
+      currentSection = 'contact';
+    } else {
+      const probeY = Math.min(window.innerHeight * 0.28, 220);
+      for (const sec of sections) {
+        const r = sec.getBoundingClientRect();
+        if (r.top <= probeY && r.bottom > probeY) {
+          currentSection = sec.id;
+          break;
+        }
+      }
+    }
+
+    let navKey = currentSection;
+    if (currentSection === 'work-stack' || currentSection === 'projects-gallery' || currentSection === 'keynote') {
+      navKey = 'work';
+    }
+    if (currentSection === 'contributions' || currentSection === 'experience') {
+      navKey = 'background';
+    }
+
+    navLinks.forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('data-section') === navKey);
+    });
+    syncLiquidNavIndicator(navKey);
+  };
+
+  const onScroll = (): void => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+}
+
+// ─── Gentle Scroll Entrances ─────────────────────────────────────────────────
+export function initScrollEntrances(): void {
+  const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-enter]'));
+  if (!nodes.length) return;
+
+  if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+    nodes.forEach((el) => el.setAttribute('data-entered', 'true'));
+    return;
   }
 
-  window.addEventListener('scroll', updateSpine, { passive: true });
-  window.addEventListener('resize', updateSpine, { passive: true });
-  updateSpine();
+  const vh = window.innerHeight;
+  nodes.forEach((el) => {
+    if (el.getBoundingClientRect().top < vh * 0.96) el.setAttribute('data-entered', 'true');
+  });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          (entry.target as HTMLElement).setAttribute('data-entered', 'true');
+          observer.unobserve(entry.target);
+        }
+      }
+    },
+    { rootMargin: '0px 0px -6% 0px', threshold: 0.05 }
+  );
+
+  nodes.forEach((el) => {
+    if (el.getAttribute('data-entered') !== 'true') observer.observe(el);
+  });
+}
+
+// ─── Tabular Count-Ups ───────────────────────────────────────────────────────
+export function initCountUps(): void {
+  document.querySelectorAll<HTMLElement>('[data-count-up]').forEach((el) => {
+    const target = parseInt(el.getAttribute('data-count-up') || '0', 10);
+    const suffix = el.getAttribute('data-suffix') ?? (el.textContent?.replace(/^[0-9,\s]+/, '') || '');
+    const fmt = (val: number) => (val >= 1000 ? val.toLocaleString() : String(val));
+
+    if (prefersReducedMotion()) {
+      el.textContent = `${fmt(target)}${suffix}`;
+      return;
+    }
+
+    let triggered = false;
+    inView(
+      el,
+      () => {
+        if (triggered) return;
+        triggered = true;
+        const duration = 1200;
+        const start = performance.now();
+        function step(now: number) {
+          const progress = Math.min(Math.max(0, now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = `${fmt(Math.round(eased * target))}${suffix}`;
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      },
+      { margin: '-10% 0px' }
+    );
+  });
+}
+
+// ─── Live Cairo Clock (for Contact chapter) ──────────────────────────────────
+export function initLiveCairoClock(): void {
+  const el = document.getElementById('live-cairo-clock');
+  if (!el) return;
+
+  const fmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Africa/Cairo',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  });
+
+  const tick = () => {
+    el.textContent = fmt.format(new Date());
+  };
+  tick();
+  window.setInterval(tick, 1000);
 }

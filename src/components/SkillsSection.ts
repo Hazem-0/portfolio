@@ -1,5 +1,4 @@
-// Skills Section — SVG Vector Icon Cards (Display-Only)
-import { iconSvg } from '../utils/icons';
+// Skills Section — Open White 2x2 Hairline Grid (All 25 Custom Colorful SVG Icons)
 
 export function renderSkillsSection(): string {
   const categories = [
@@ -189,44 +188,31 @@ export function renderSkillsSection(): string {
 
 
   return `
-    <section id="skills" class="section-wrapper container">
-      <div class="section-header">
-        <div class="section-header-top">
-          <span class="pill-badge blue">
-            ${iconSvg('wrench', { size: 13, className: 'badge-icon' })}
-            TECHNICAL STACK
-          </span>
-          <div class="section-header-rule" aria-hidden="true"></div>
+    <section id="skills" class="skills-band" data-chapter-theme="light">
+      <div class="studio-wrap">
+        <div class="skills-head" data-enter>
+          <h2>Engineering stack.</h2>
+          <p>Languages, frameworks, and architectural tools used to ship reliable software across mobile, desktop, and AI.</p>
         </div>
-        <h2 class="section-title">Tech Stack &amp; Capabilities</h2>
-        <p class="section-subtitle">Languages, frameworks, and architectural tools I use to engineer reliable software.</p>
-      </div>
 
-      <!-- Skills Grid -->
-      <div class="skills-categorized-grid" id="skills-grid">
-        ${categories.map(cat => `
-          <div class="skill-category-card spotlight-card">
-            <div class="spotlight-overlay"></div>
-            <div class="category-card-header">
-              <div style="display:flex; align-items:center; gap:10px;">
-                <span class="pill-badge ${cat.badgeColor}">${cat.badge}</span>
-                <h3 class="category-card-title">${cat.title}</h3>
-              </div>
-              <span class="category-skill-count">${cat.skills.length} modules</span>
-            </div>
-            <div class="category-skills-list">
-              ${cat.skills.map(s => `
-                <div class="skill-item-row" style="--accent: ${s.color};">
-                  <div class="skill-item-icon">${s.svg}</div>
-                  <div class="skill-item-text">
-                    <div class="skill-item-name">${s.name}</div>
-                    <div class="skill-item-desc">${s.desc}</div>
+        <div class="skills-ledger" id="skills-grid" data-enter>
+          ${categories.map((cat) => `
+            <div class="sk-group">
+              <h3>${cat.title}</h3>
+              <div class="sk-items">
+                ${cat.skills.map((s) => `
+                  <div class="sk-item">
+                    <span class="sk-icon">${s.svg}</span>
+                    <span class="sk-text">
+                      <strong>${s.name}</strong>
+                      <small>${s.desc}</small>
+                    </span>
                   </div>
-                </div>
-              `).join('')}
+                `).join('')}
+              </div>
             </div>
-          </div>
-        `).join('')}
+          `).join('')}
+        </div>
       </div>
     </section>
   `;

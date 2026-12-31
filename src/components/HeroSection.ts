@@ -1,119 +1,278 @@
+// Chapter 1 — Dual-Theme Studio Hero + Interactive Multi-Project 3D Showcase
+// + Chapter 3 — Scroll-Illuminated Apple Keynote Typography Band
 import { iconSvg } from '../utils/icons';
+import githubData from '../data/githubData.json';
 
-// Hero Section — Stable, Clean & Balanced Centered Layout
+interface HeroShowcaseApp {
+  id: string;
+  img: string;
+  alt: string;
+  title: string;
+  sub: string;
+  stack: string;
+}
+
+interface HeroShowcaseSet {
+  key: string;
+  label: string;
+  defaultTitle: string;
+  defaultStack: string;
+  slots: [HeroShowcaseApp, HeroShowcaseApp, HeroShowcaseApp];
+}
+
+const HERO_SHOWCASE_SETS: HeroShowcaseSet[] = [
+  {
+    key: 'featured',
+    label: 'Featured Builds',
+    defaultTitle: 'Selected Mobile Builds',
+    defaultStack: 'Kotlin · Compose · Flutter · AI',
+    slots: [
+      {
+        id: 'dukkan',
+        img: '/assets/dukkan/screens/01-home-storefront.png',
+        alt: 'Dukkan latest Android e-commerce storefront with AI chat assistant',
+        title: 'Dukkan',
+        sub: 'Shopify E-Commerce',
+        stack: 'Kotlin · GraphQL',
+      },
+      {
+        id: 'career-pilot',
+        img: '/assets/career-pilot/screens/01-home-dark.png',
+        alt: 'CareerPilot AI interview coaching dashboard',
+        title: 'CareerPilot',
+        sub: 'AI Interview Coach',
+        stack: 'Kotlin · Compose · MediaPipe',
+      },
+      {
+        id: 'summaquest',
+        img: '/assets/summaquest/screens/01-home-light.png',
+        alt: 'SummaQuest AI study dashboard and quick summarizer actions',
+        title: 'SummaQuest AI',
+        sub: 'AI Study Assistant',
+        stack: 'Flutter · LLM · Firebase',
+      },
+    ],
+  },
+  {
+    key: 'more-mobile',
+    label: 'More Mobile',
+    defaultTitle: 'Android & KMP Builds',
+    defaultStack: 'Android · Kotlin · KMP · Room',
+    slots: [
+      {
+        id: 'piatto',
+        img: '/assets/piatto/screens/04-home-meal-of-day.png',
+        alt: 'Piatto recipe and meal planner home dashboard',
+        title: 'Piatto',
+        sub: 'Meal of the Day',
+        stack: 'Android · Room · RxJava',
+      },
+      {
+        id: 'tempsphere',
+        img: '/assets/tempsphere/tempsphere-1.png',
+        alt: 'TempSphere live weather forecast app',
+        title: 'TempSphere',
+        sub: 'Live Weather',
+        stack: 'Kotlin · WorkManager',
+      },
+      {
+        id: 'newspulse',
+        img: '/assets/newspulse/newspulse-1.png',
+        alt: 'NewsPulse Kotlin Multiplatform news feed',
+        title: 'NewsPulse',
+        sub: 'KMP News Reader',
+        stack: 'KMP · Compose · Ktor',
+      },
+    ],
+  },
+];
+
+function renderHeroSlot(app: HeroShowcaseApp, position: 'left' | 'main' | 'right'): string {
+  return `
+    <button
+      type="button"
+      class="h3d-slot h3d-slot-${position}"
+      data-open-modal="${app.id}"
+      data-app-title="${app.title}"
+      data-app-sub="${app.sub}"
+      data-app-stack="${app.stack}"
+      aria-label="Inspect ${app.title} case study"
+    >
+      <div class="h3d-phone">
+        <img src="${app.img}" alt="${app.alt}" />
+      </div>
+      <span class="h3d-chip">
+        <strong>${app.title}</strong>
+        <small>${app.sub}</small>
+      </span>
+    </button>
+  `;
+}
+
 export function renderHeroSection(): string {
-  const name1 = 'Hazem';
-  const name2 = 'Abdelraouf';
-  const renderChars = (word: string, offset = 0) =>
-    word.split('').map((ch, i) =>
-      `<span class="hero-char" style="animation-delay:${(i + offset) * 35}ms">${ch}</span>`
-    ).join('');
+  const initialSet = HERO_SHOWCASE_SETS[0];
 
   return `
-    <header id="hero" class="hero-section">
+    <header id="hero" class="ap-hero">
+      <div class="ap-hero-light" aria-hidden="true"></div>
 
-      <!-- Scroll Progress Bar -->
-      <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
-
-      <!-- Layered frosted glass top fade -->
-      <div class="hero-top-blur" aria-hidden="true">
-        <div class="blur-layer-1"></div>
-        <div class="blur-layer-2"></div>
-      </div>
-
-      <!-- Ambient Radial Glow -->
-      <div class="hero-ambient-spotlight" aria-hidden="true"></div>
-
-      <!-- Animated Beam Background SVG -->
-      <svg class="hero-beams-bg" viewBox="-380 -650 1470 1530" preserveAspectRatio="none" fill="none" aria-hidden="true">
-        ${Array.from({length: 10}, (_, i) => {
-          const offset = i * 36;
-          return `<path class="beam-static" d="M${-380 + offset} ${-189 - offset}C${-380 + offset} ${-189 - offset} ${-312 + offset} ${216 - offset} ${152 + offset} ${343 - offset}C${616 + offset} ${470 - offset} ${684 + offset} ${875 - offset} ${684 + offset} ${875 - offset}" stroke="url(#beams-radial)" stroke-opacity="0.14" stroke-width="0.8"/>`;
-        }).join('\n        ')}
-
-        ${[0, 1, 2, 3, 4].map((i) => {
-          const offset = i * 72;
-          return `<path class="beam-path beam-${i + 1}" d="M${-352 + offset} ${-221 - offset}C${-352 + offset} ${-221 - offset} ${-284 + offset} ${184 - offset} ${180 + offset} ${311 - offset}C${644 + offset} ${438 - offset} ${712 + offset} ${843 - offset} ${712 + offset} ${843 - offset}" stroke="url(#beam-gradient)" stroke-width="2" stroke-dasharray="90 3000" stroke-dashoffset="3200"/>`;
-        }).join('\n        ')}
-
-        <defs>
-          <radialGradient id="beams-radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(355 115) rotate(90) scale(765 735)">
-            <stop offset="0%" stop-color="var(--accent-blue)"/>
-            <stop offset="40%" stop-color="var(--accent-blue)"/>
-            <stop offset="100%" stop-color="var(--accent-blue)" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="beam-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
-            <stop offset="25%" stop-color="#22D3EE"/>
-            <stop offset="65%" stop-color="#3B82F6"/>
-            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-      </svg>
-
-      <!-- Hero Content -->
-      <div class="hero-main-box container">
-
-        <!-- Live Status Pill -->
-        <div class="hero-status-pill">
-          <span class="hero-status-text">Available for Software Engineering Roles &amp; Projects · Cairo, EG</span>
-        </div>
-
-        <h1 class="hero-name-title" aria-label="Hazem Abdelraouf">
-          <span class="hero-name-line">
-            ${renderChars(name1, 0)}
-          </span>
-          <span class="hero-name-line hero-name-line-2">
-            ${renderChars(name2, name1.length)}
-          </span>
-        </h1>
-
-        <div class="hero-tagline-wrapper" aria-live="polite">
-          <span class="hero-tagline-prefix">— </span>
-          <span id="hero-typewriter" class="hero-tagline-text">Software Engineer</span>
-          <span class="hero-typewriter-cursor" aria-hidden="true">|</span>
-        </div>
-
-        <p class="hero-summary-lead">
-          Software developer <strong>crafting apps</strong>, <strong>solving problems</strong>, and <strong>learning new skills</strong>.
+      <div class="ap-hero-inner studio-wrap">
+        <h1 class="ap-hero-title">Hazem Abdelraouf</h1>
+        <p class="ap-hero-sub">
+          Software Engineer, Crafting Apps, Solving Problems, and Learning New Skills.
         </p>
 
-        <div class="hero-cta-row">
-          <a href="#projects" class="hero-cta-btn primary shimmer-btn" id="cta-projects">
-            <span class="btn-text">View My Work</span>
-            <span class="btn-arrow">${iconSvg('arrow-right', { size: 15 })}</span>
-          </a>
-          <a href="#emulator" class="hero-cta-btn emulator-btn" id="cta-emulator">
-            ${iconSvg('smartphone', { size: 15 })}
-            <span class="btn-text">Interactive Lab</span>
-          </a>
-          <a href="/cv.pdf" download class="hero-cta-btn secondary" id="cta-cv" title="Download Official CV (PDF)">
-            ${iconSvg('download', { size: 15 })}
-            <span class="btn-text">Download CV</span>
-          </a>
+        <div class="ap-hero-ctas">
+          <a href="#work-stack" class="ap-btn ap-btn-primary">Explore Work</a>
+          <a href="/cv.pdf" download class="ap-btn ap-btn-outline">Download CV</a>
         </div>
 
-        <!-- Clean Social Links Row -->
-        <div class="hero-socials-row" aria-label="Social Links">
-          <a href="https://github.com/Hazem-0" target="_blank" rel="noopener" class="hero-social-pill" aria-label="GitHub">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            <span>GitHub</span>
-          </a>
-          <a href="https://linkedin.com/in/hazem-abdelraouf" target="_blank" rel="noopener" class="hero-social-pill" aria-label="LinkedIn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-            <span>LinkedIn</span>
-          </a>
-          <a href="mailto:hazemabdelraouf6@gmail.com" class="hero-social-pill" aria-label="Email">
-            ${iconSvg('mail', { size: 15 })}
-            <span>Email Me</span>
-          </a>
+        <div class="ap-hero-links" aria-label="External profiles">
+          <a href="https://github.com/Hazem-0" target="_blank" rel="noopener" class="ap-link">GitHub ${iconSvg('arrow-up-right', { size: 14 })}</a>
+          <a href="https://linkedin.com/in/hazem-abdelraouf" target="_blank" rel="noopener" class="ap-link">LinkedIn ${iconSvg('arrow-up-right', { size: 14 })}</a>
+          <a href="mailto:hazemabdelraouf6@gmail.com" class="ap-link">Email</a>
         </div>
 
+        <!-- Focal Moment 1: Interactive Multi-Project 3D Showcase -->
+        <div class="hero-3d-wrap">
+          <div class="hero-3d-stage" id="hero-3d-stage">
+            <div class="h3d-bar" aria-hidden="true">
+              <div class="h3d-dots"><span></span><span></span><span></span></div>
+              <span class="h3d-label" id="h3d-active-label">${initialSet.defaultTitle}</span>
+              <span class="h3d-right" id="h3d-active-stack">${initialSet.defaultStack}</span>
+            </div>
+            <div class="h3d-trio" id="h3d-trio">
+              ${renderHeroSlot(initialSet.slots[0], 'left')}
+              ${renderHeroSlot(initialSet.slots[1], 'main')}
+              ${renderHeroSlot(initialSet.slots[2], 'right')}
+            </div>
+            <div class="h3d-footer">
+              <div class="h3d-set-tabs" role="group" aria-label="Switch showcased mobile apps">
+                ${HERO_SHOWCASE_SETS.map(
+                  (set, idx) => `
+                  <button
+                    type="button"
+                    class="h3d-set-btn${idx === 0 ? ' active' : ''}"
+                    data-set-index="${idx}"
+                    aria-pressed="${idx === 0}"
+                  >${set.label}</button>
+                `
+                ).join('')}
+              </div>
+              <span class="h3d-hint">Click any app to inspect</span>
+            </div>
+          </div>
+        </div>
       </div>
     </header>
   `;
 }
 
-export function initHeroEvents(): void {
-  // Clean and stable
+export function initHeroShowcaseEvents(): void {
+  const trio = document.getElementById('h3d-trio');
+  const labelEl = document.getElementById('h3d-active-label');
+  const stackEl = document.getElementById('h3d-active-stack');
+  const tabBtns = document.querySelectorAll<HTMLButtonElement>('.h3d-set-btn');
+  const slots = Array.from(document.querySelectorAll<HTMLButtonElement>('.h3d-slot'));
+
+  if (!trio || !labelEl || !stackEl || slots.length === 0) return;
+
+  let activeSetIndex = 0;
+
+  const restoreDefaultLabel = () => {
+    const current = HERO_SHOWCASE_SETS[activeSetIndex];
+    labelEl.textContent = current.defaultTitle;
+    stackEl.textContent = current.defaultStack;
+  };
+
+  const applySlotHover = (slot: HTMLButtonElement) => {
+    const title = slot.getAttribute('data-app-title') || '';
+    const sub = slot.getAttribute('data-app-sub') || '';
+    const stack = slot.getAttribute('data-app-stack') || '';
+    labelEl.textContent = `${title} · ${sub}`;
+    stackEl.textContent = stack;
+  };
+
+  slots.forEach((slot) => {
+    slot.addEventListener('mouseenter', () => applySlotHover(slot));
+    slot.addEventListener('focus', () => applySlotHover(slot));
+  });
+
+  trio.addEventListener('mouseleave', restoreDefaultLabel);
+  trio.addEventListener('focusout', (e) => {
+    const nextFocus = (e as FocusEvent).relatedTarget as HTMLElement | null;
+    if (!nextFocus || !trio.contains(nextFocus)) restoreDefaultLabel();
+  });
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.getAttribute('data-set-index') || '0');
+      const nextSet = HERO_SHOWCASE_SETS[idx];
+      if (!nextSet || idx === activeSetIndex) return;
+
+      activeSetIndex = idx;
+      tabBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+
+      trio.classList.add('is-switching');
+      window.setTimeout(() => {
+        nextSet.slots.forEach((app, slotIdx) => {
+          const slot = slots[slotIdx];
+          if (!slot) return;
+          slot.setAttribute('data-open-modal', app.id);
+          slot.setAttribute('data-app-title', app.title);
+          slot.setAttribute('data-app-sub', app.sub);
+          slot.setAttribute('data-app-stack', app.stack);
+          slot.setAttribute('aria-label', `Inspect ${app.title} case study`);
+          const img = slot.querySelector('img');
+          if (img) {
+            img.src = app.img;
+            img.alt = app.alt;
+          }
+          const strong = slot.querySelector('.h3d-chip strong');
+          const small = slot.querySelector('.h3d-chip small');
+          if (strong) strong.textContent = app.title;
+          if (small) small.textContent = app.sub;
+        });
+        restoreDefaultLabel();
+        trio.classList.remove('is-switching');
+      }, 140);
+    });
+  });
+}
+
+export function renderKeynoteStatement(): string {
+  const sentence =
+    'Built for native speed, offline resilience, and clean architecture — across Android, iOS, Flutter, .NET 10, and local AI.';
+  const words = sentence
+    .split(' ')
+    .map((w) => `<span class="kn-word">${w}</span>`)
+    .join(' ');
+  const totalContribs = githubData.totalContributionsLastYear || 1424;
+
+  return `
+    <section id="keynote" class="kn-band" aria-label="Engineering focus">
+      <div class="studio-wrap">
+        <p class="kn-statement" id="keynote-statement">${words}</p>
+
+        <div class="kn-metrics">
+          <div class="kn-metric">
+            <strong data-count-up="12" data-suffix="+">12+</strong>
+            <span>Shipped Builds</span>
+          </div>
+          <div class="kn-metric">
+            <strong data-count-up="5">5</strong>
+            <span>Target Platforms</span>
+          </div>
+          <div class="kn-metric">
+            <strong data-count-up="${totalContribs}">${totalContribs.toLocaleString()}</strong>
+            <span>GitHub Contributions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
 }

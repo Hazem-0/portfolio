@@ -1,15 +1,41 @@
 import projectsData from '../content/projects.json';
 import { playTapSound } from '../utils/audio';
 import { iconSvg, getProjectAppIcon } from '../utils/icons';
+import { pauseSmoothScroll, resumeSmoothScroll } from '../utils/animations';
 
-const EMULATOR_APP_IDS = new Set(['newspulse', 'tempsphere', 'piatto', 'summaquest', 'nile', 'weatherlens']);
+type ScreenshotItem = { src: string; caption: string; kind?: 'mockup' | 'screen' };
+
+interface GalleryState {
+  projectTitle: string;
+  isDesktop: boolean;
+  hasGroups: boolean;
+  allShots: ScreenshotItem[];
+  mockups: ScreenshotItem[];
+  screens: ScreenshotItem[];
+  activeGroup: 'mockup' | 'screen' | 'all';
+  activeIndex: number;
+  videoUrl: string;
+  isVideoActive: boolean;
+}
 
 let projectModalReturnFocus: HTMLElement | null = null;
+let lightboxReturnFocus: HTMLElement | null = null;
+let galleryState: GalleryState | null = null;
 
 function getFocusableElements(container: HTMLElement): HTMLElement[] {
-  return Array.from(container.querySelectorAll<HTMLElement>(
-    'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
-  )).filter(element => !element.hasAttribute('hidden'));
+  return Array.from(
+    container.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )
+  ).filter((element) => !element.hasAttribute('hidden'));
+}
+
+function getActiveShots(state: GalleryState | null): ScreenshotItem[] {
+  if (!state) return [];
+  if (state.hasGroups) {
+    return state.activeGroup === 'mockup' ? state.mockups : state.screens;
+  }
+  return state.allShots;
 }
 
 function stopGalleryVideo(): void {
@@ -23,6 +49,245 @@ function stopGalleryVideo(): void {
   }
 }
 
+function isLightboxOpen(): boolean {
+  const lb = document.getElementById('modal-lightbox');
+  return Boolean(lb?.classList.contains('visible'));
+}
+
+function syncLightboxView(): void {
+  const lbImg = document.getElementById('modal-lightbox-img') as HTMLImageElement | null;
+  const lbCaption = document.getElementById('modal-lightbox-caption');
+  const lbCounter = document.getElementById('modal-lightbox-counter');
+  const lbPrev = document.getElementById('modal-lightbox-prev') as HTMLButtonElement | null;
+  const lbNext = document.getElementById('modal-lightbox-next') as HTMLButtonElement | null;
+
+  if (!galleryState || !lbImg || !lbCaption || !lbCounter) return;
+  const shots = getActiveShots(galleryState);
+  const current = shots[galleryState.activeIndex];
+  if (!current) return;
+
+  lbImg.src = current.src;
+  lbImg.alt = `${galleryState.projectTitle} — ${current.caption}`;
+  lbCaption.textContent = current.caption;
+  lbCounter.textContent = `${galleryState.activeIndex + 1} / ${shots.length}`;
+
+  const showNav = shots.length > 1;
+  if (lbPrev) lbPrev.hidden = !showNav;
+  if (lbNext) lbNext.hidden = !showNav;
+}
+
+function openLightbox(): void {
+  const lb = document.getElementById('modal-lightbox');
+  if (!lb || !galleryState || galleryState.isVideoActive) return;
+  const shots = getActiveShots(galleryState);
+  if (!shots[galleryState.activeIndex]) return;
+
+  lightboxReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  syncLightboxView();
+  lb.removeAttribute('inert');
+  lb.classList.add('visible');
+  lb.setAttribute('aria-hidden', 'false');
+  requestAnimationFrame(() => document.getElementById('modal-lightbox-close')?.focus());
+}
+
+function closeLightbox(): void {
+  const lb = document.getElementById('modal-lightbox');
+  if (!lb || !lb.classList.contains('visible')) return;
+  lb.classList.remove('visible');
+  lb.setAttribute('aria-hidden', 'true');
+  lb.setAttribute('inert', '');
+  lightboxReturnFocus?.focus();
+  lightboxReturnFocus = null;
+}
+
+function renderGalleryView(): void {
+  if (!galleryState) return;
+
+  const gallerySection = document.getElementById('modal-gallery-section');
+  const groupsBar = document.getElementById('modal-gallery-groups');
+  const galleryStage = gallerySection?.querySelector<HTMLElement>('.modal-gallery-stage') ?? null;
+  const galleryMain = document.getElementById('modal-gallery-main') as HTMLImageElement | null;
+  const portraitSpread = document.getElementById('modal-portrait-spread');
+  const portraitPrevBtn = document.getElementById('modal-portrait-prev') as HTMLButtonElement | null;
+  const portraitPrevImg = document.getElementById('modal-portrait-prev-img') as HTMLImageElement | null;
+  const portraitActiveBtn = document.getElementById('modal-portrait-active') as HTMLButtonElement | null;
+  const portraitActiveImg = document.getElementById('modal-portrait-active-img') as HTMLImageElement | null;
+  const portraitNextBtn = document.getElementById('modal-portrait-next') as HTMLButtonElement | null;
+  const portraitNextImg = document.getElementById('modal-portrait-next-img') as HTMLImageElement | null;
+  const galleryVideo = document.getElementById('modal-gallery-video') as HTMLVideoElement | null;
+  const galleryMeta = document.getElementById('modal-gallery-meta');
+  const galleryCaption = document.getElementById('modal-gallery-caption');
+  const galleryCounter = document.getElementById('modal-gallery-counter');
+  const galleryThumbs = document.getElementById('modal-gallery-thumbs');
+  const prevBtn = document.getElementById('modal-gallery-prev') as HTMLButtonElement | null;
+  const nextBtn = document.getElementById('modal-gallery-next') as HTMLButtonElement | null;
+  const expandBtn = document.getElementById('modal-expand-btn') as HTMLButtonElement | null;
+  const videoToggle = document.getElementById('modal-video-toggle') as HTMLButtonElement | null;
+  const videoBackBtn = document.getElementById('modal-video-back-btn') as HTMLButtonElement | null;
+
+  if (!gallerySection || !galleryStage || !galleryMain || !galleryCaption || !galleryCounter || !galleryThumbs) return;
+
+  const activeShots = getActiveShots(galleryState);
+  const total = activeShots.length;
+
+  if (groupsBar) {
+    groupsBar.hidden = !galleryState.hasGroups;
+    if (galleryState.hasGroups) {
+      groupsBar.innerHTML = `
+        <button type="button" class="mg-group-btn${galleryState.activeGroup === 'mockup' ? ' active' : ''}" data-group="mockup" aria-pressed="${galleryState.activeGroup === 'mockup'}">
+          Campaign Mockups <span>${galleryState.mockups.length}</span>
+        </button>
+        <button type="button" class="mg-group-btn${galleryState.activeGroup === 'screen' ? ' active' : ''}" data-group="screen" aria-pressed="${galleryState.activeGroup === 'screen'}">
+          App Screens <span>${galleryState.screens.length}</span>
+        </button>
+      `;
+      groupsBar.querySelectorAll<HTMLButtonElement>('.mg-group-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!galleryState) return;
+          const nextGroup = btn.getAttribute('data-group') === 'screen' ? 'screen' : 'mockup';
+          if (galleryState.activeGroup === nextGroup && !galleryState.isVideoActive) return;
+          galleryState.activeGroup = nextGroup;
+          galleryState.activeIndex = 0;
+          galleryState.isVideoActive = false;
+          stopGalleryVideo();
+          renderGalleryView();
+          playTapSound(640, 0.03);
+        });
+      });
+    } else {
+      groupsBar.innerHTML = '';
+    }
+  }
+
+  if (galleryState.isVideoActive && galleryState.videoUrl && galleryVideo) {
+    galleryStage.classList.remove('is-portrait-carousel');
+    galleryStage.classList.add('is-landscape');
+    galleryMain.hidden = true;
+    if (portraitSpread) portraitSpread.hidden = true;
+    if (prevBtn) prevBtn.hidden = true;
+    if (nextBtn) nextBtn.hidden = true;
+    if (galleryMeta) galleryMeta.hidden = true;
+    if (expandBtn) expandBtn.hidden = true;
+    if (videoBackBtn) videoBackBtn.hidden = false;
+    galleryVideo.hidden = false;
+    galleryThumbs.querySelectorAll('.modal-gallery-thumb').forEach((el) => el.classList.remove('active'));
+    return;
+  }
+
+  stopGalleryVideo();
+  if (galleryVideo) galleryVideo.hidden = true;
+  if (videoBackBtn) videoBackBtn.hidden = true;
+  if (galleryMeta) galleryMeta.hidden = false;
+  if (expandBtn) expandBtn.hidden = total === 0;
+  if (videoToggle) videoToggle.hidden = !galleryState.videoUrl;
+
+  if (total === 0) {
+    gallerySection.hidden = true;
+    return;
+  }
+
+  galleryState.activeIndex = ((galleryState.activeIndex % total) + total) % total;
+  const idx = galleryState.activeIndex;
+  const current = activeShots[idx];
+  const isPortraitMode = !galleryState.isDesktop && !(galleryState.hasGroups && galleryState.activeGroup === 'mockup') && current.kind !== 'mockup';
+
+  galleryStage.classList.toggle('is-portrait-carousel', isPortraitMode);
+  galleryStage.classList.toggle('is-landscape', !isPortraitMode);
+
+  if (isPortraitMode && portraitSpread && portraitActiveImg && portraitPrevBtn && portraitPrevImg && portraitNextBtn && portraitNextImg && portraitActiveBtn) {
+    galleryMain.hidden = true;
+    portraitSpread.hidden = false;
+    portraitActiveImg.src = current.src;
+    portraitActiveImg.alt = `${galleryState.projectTitle} — ${current.caption}`;
+    portraitActiveBtn.setAttribute('aria-label', `Expand screenshot: ${current.caption}`);
+
+    const showPeeks = total > 1;
+    portraitPrevBtn.hidden = !showPeeks;
+    portraitNextBtn.hidden = !showPeeks;
+    if (showPeeks) {
+      const prevIdx = (idx - 1 + total) % total;
+      const nextIdx = (idx + 1) % total;
+      portraitPrevImg.src = activeShots[prevIdx].src;
+      portraitPrevImg.alt = `Previous: ${activeShots[prevIdx].caption}`;
+      portraitPrevBtn.setAttribute('aria-label', `View previous screenshot: ${activeShots[prevIdx].caption}`);
+      portraitNextImg.src = activeShots[nextIdx].src;
+      portraitNextImg.alt = `Next: ${activeShots[nextIdx].caption}`;
+      portraitNextBtn.setAttribute('aria-label', `View next screenshot: ${activeShots[nextIdx].caption}`);
+    }
+  } else {
+    if (portraitSpread) portraitSpread.hidden = true;
+    galleryMain.hidden = false;
+    galleryMain.src = current.src;
+    galleryMain.alt = `${galleryState.projectTitle} — ${current.caption}`;
+  }
+
+  if (prevBtn) prevBtn.hidden = total <= 1;
+  if (nextBtn) nextBtn.hidden = total <= 1;
+  galleryCounter.textContent = `${idx + 1} / ${total}`;
+  galleryCaption.textContent = current.caption;
+
+  galleryThumbs.hidden = total <= 1;
+  galleryThumbs.classList.toggle('is-portrait-thumbs', isPortraitMode);
+  galleryThumbs.classList.toggle('is-landscape-thumbs', !isPortraitMode);
+
+  const renderedCount = galleryThumbs.querySelectorAll('.modal-gallery-thumb').length;
+  const renderedMode = galleryThumbs.getAttribute('data-thumb-mode') || '';
+  const desiredMode = isPortraitMode ? `p-${galleryState.activeGroup}` : `l-${galleryState.activeGroup}`;
+
+  if (total > 1 && (renderedCount !== total || renderedMode !== desiredMode)) {
+    galleryThumbs.setAttribute('data-thumb-mode', desiredMode);
+    galleryThumbs.innerHTML = activeShots
+      .map(
+        (shot, i) => `
+        <button
+          type="button"
+          class="modal-gallery-thumb${i === idx ? ' active' : ''}"
+          data-shot-idx="${i}"
+          aria-label="View screenshot ${i + 1}: ${shot.caption}"
+        >
+          <img src="${shot.src}" alt="${shot.caption}" loading="lazy" />
+        </button>
+      `
+      )
+      .join('');
+
+    galleryThumbs.querySelectorAll<HTMLButtonElement>('.modal-gallery-thumb').forEach((thumb) => {
+      thumb.addEventListener('click', () => {
+        if (!galleryState) return;
+        const shotIdx = Number(thumb.getAttribute('data-shot-idx') || '0');
+        galleryState.activeIndex = shotIdx;
+        galleryState.isVideoActive = false;
+        renderGalleryView();
+        playTapSound(640, 0.03);
+      });
+    });
+  } else {
+    galleryThumbs.querySelectorAll('.modal-gallery-thumb').forEach((el, i) => {
+      el.classList.toggle('active', i === idx);
+    });
+  }
+
+  const activeThumb = galleryThumbs.querySelector<HTMLElement>('.modal-gallery-thumb.active');
+  if (activeThumb) {
+    const targetLeft =
+      activeThumb.offsetLeft - galleryThumbs.clientWidth / 2 + activeThumb.offsetWidth / 2;
+    galleryThumbs.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+  }
+
+  if (isLightboxOpen()) {
+    syncLightboxView();
+  }
+}
+
+function stepGallery(delta: number): void {
+  if (!galleryState || galleryState.isVideoActive) return;
+  const shots = getActiveShots(galleryState);
+  if (shots.length <= 1) return;
+  galleryState.activeIndex = (galleryState.activeIndex + delta + shots.length) % shots.length;
+  renderGalleryView();
+  playTapSound(640, 0.03);
+}
+
 export function renderProjectModal(): string {
   return `
     <div id="project-modal" class="project-modal-overlay" aria-hidden="true" aria-labelledby="modal-title" role="dialog" aria-modal="true" inert>
@@ -32,7 +297,7 @@ export function renderProjectModal(): string {
         <!-- Modal Header -->
         <div class="modal-header">
           <div class="modal-title-group">
-            <div class="modal-icon-badge" id="modal-icon-badge" style="display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:11px; background:var(--bg-surface-subtle); border:1px solid var(--border-light);">
+            <div class="modal-icon-badge" id="modal-icon-badge">
               ${iconSvg('sparkles', { size: 20, color: 'var(--accent-blue)' })}
             </div>
             <div>
@@ -40,29 +305,65 @@ export function renderProjectModal(): string {
               <span class="modal-category" id="modal-category">Category</span>
             </div>
           </div>
-          <button class="modal-close-btn" id="modal-close-btn" title="Close Modal" aria-label="Close modal" style="display:flex; align-items:center; justify-content:center;">
+          <button type="button" class="modal-close-btn" id="modal-close-btn" title="Close Modal" aria-label="Close modal">
             ${iconSvg('x', { size: 18 })}
           </button>
         </div>
 
         <!-- Modal Body: Overview & Specs -->
-        <div class="modal-body">
+        <div class="modal-body" data-lenis-prevent>
           <div class="modal-tab-page active" id="tab-page-overview">
             <div class="modal-gallery" id="modal-gallery-section" hidden>
-              <div class="modal-gallery-stage">
-                <img id="modal-gallery-main" class="modal-gallery-img" src="" alt="" />
-                <video id="modal-gallery-video" class="modal-gallery-video" controls playsinline preload="metadata" hidden></video>
-                <button type="button" id="modal-video-back-btn" class="modal-video-back-btn" hidden>
-                  ${iconSvg('arrow-left', { size: 13 })} Screenshots
+              <div class="modal-gallery-groups" id="modal-gallery-groups" role="group" aria-label="Gallery view mode" hidden></div>
+
+              <div class="modal-gallery-viewport">
+                <button type="button" id="modal-gallery-prev" class="modal-stage-arrow" aria-label="Previous image">
+                  ${iconSvg('chevron-left', { size: 20 })}
                 </button>
-                <div class="modal-gallery-bar" id="modal-gallery-bar">
+
+                <div class="modal-gallery-stage">
+                  <img id="modal-gallery-main" class="modal-gallery-img" src="" alt="" />
+
+                  <div class="modal-portrait-spread" id="modal-portrait-spread" hidden>
+                    <button type="button" class="mp-phone mp-phone-peek" id="modal-portrait-prev" aria-label="Previous screenshot">
+                      <img id="modal-portrait-prev-img" src="" alt="" />
+                    </button>
+                    <button type="button" class="mp-phone mp-phone-active" id="modal-portrait-active" aria-label="Expand active screenshot">
+                      <img id="modal-portrait-active-img" src="" alt="" />
+                    </button>
+                    <button type="button" class="mp-phone mp-phone-peek" id="modal-portrait-next" aria-label="Next screenshot">
+                      <img id="modal-portrait-next-img" src="" alt="" />
+                    </button>
+                  </div>
+
+                  <video id="modal-gallery-video" class="modal-gallery-video" controls playsinline preload="metadata" hidden></video>
+
+                  <button type="button" id="modal-video-back-btn" class="modal-video-back-btn" hidden>
+                    ${iconSvg('arrow-left', { size: 13 })} Screenshots
+                  </button>
+                </div>
+
+                <button type="button" id="modal-gallery-next" class="modal-stage-arrow" aria-label="Next image">
+                  ${iconSvg('chevron-right', { size: 20 })}
+                </button>
+              </div>
+
+              <div class="modal-gallery-meta" id="modal-gallery-meta">
+                <div class="mg-meta-left">
+                  <span id="modal-gallery-counter" class="mg-counter">1 / 1</span>
                   <span id="modal-gallery-caption" class="modal-gallery-caption"></span>
+                </div>
+                <div class="mg-meta-actions">
                   <button type="button" id="modal-video-toggle" class="modal-video-pill" hidden>
                     ${iconSvg('play', { size: 12 })} Watch Gameplay
                   </button>
+                  <button type="button" id="modal-expand-btn" class="modal-expand-btn" aria-label="Open full view">
+                    ${iconSvg('maximize-2', { size: 13 })} Full View
+                  </button>
                 </div>
               </div>
-              <div class="modal-gallery-thumbs" id="modal-gallery-thumbs" role="group" aria-label="Project screenshots"></div>
+
+              <div class="modal-gallery-thumbs" id="modal-gallery-thumbs" data-lenis-prevent role="group" aria-label="Project screenshots"></div>
             </div>
 
             <p class="modal-desc-full" id="modal-desc">Detailed description goes here...</p>
@@ -86,15 +387,13 @@ export function renderProjectModal(): string {
               </div>
             </div>
 
-            <div class="modal-tags-container" id="modal-tags">
-              <!-- Tags injected dynamically -->
-            </div>
+            <div class="modal-tags-container" id="modal-tags"></div>
           </div>
         </div>
 
         <!-- Modal Footer Actions -->
         <div class="modal-footer">
-          <button class="modal-action-btn launch" id="modal-launch-emulator-btn">
+          <button type="button" class="modal-action-btn launch" id="modal-launch-emulator-btn" hidden style="display:none;">
             <span style="display:inline-flex; align-items:center; gap:6px;">${iconSvg('smartphone', { size: 16 })} Run Live in Android 14 Lab</span>
           </button>
           <a href="#" target="_blank" rel="noopener" class="modal-action-btn github" id="modal-gh-link">
@@ -103,21 +402,47 @@ export function renderProjectModal(): string {
         </div>
       </div>
     </div>
+
+    <!-- Fullscreen Lightbox Overlay -->
+    <div id="modal-lightbox" class="modal-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Fullscreen screenshot viewer" inert>
+      <button type="button" class="modal-lightbox-close" id="modal-lightbox-close" aria-label="Close full view">
+        ${iconSvg('x', { size: 22 })}
+      </button>
+      <button type="button" class="modal-nav-arrow modal-lightbox-arrow modal-lightbox-prev" id="modal-lightbox-prev" aria-label="Previous image">
+        ${iconSvg('chevron-left', { size: 24 })}
+      </button>
+      <div class="modal-lightbox-stage">
+        <img id="modal-lightbox-img" class="modal-lightbox-img" src="" alt="" />
+        <div class="modal-lightbox-bar">
+          <span id="modal-lightbox-counter" class="mg-counter">1 / 1</span>
+          <span id="modal-lightbox-caption" class="modal-lightbox-caption"></span>
+        </div>
+      </div>
+      <button type="button" class="modal-nav-arrow modal-lightbox-arrow modal-lightbox-next" id="modal-lightbox-next" aria-label="Next image">
+        ${iconSvg('chevron-right', { size: 24 })}
+      </button>
+    </div>
   `;
 }
 
 export function initProjectModalEvents(): void {
   const modal = document.getElementById('project-modal');
   const closeBtn = document.getElementById('modal-close-btn');
+  const lightbox = document.getElementById('modal-lightbox');
+  const lightboxClose = document.getElementById('modal-lightbox-close');
+  const lightboxPrev = document.getElementById('modal-lightbox-prev');
+  const lightboxNext = document.getElementById('modal-lightbox-next');
 
   if (!modal) return;
 
   function closeModal() {
+    closeLightbox();
     stopGalleryVideo();
     modal?.classList.remove('visible');
     modal?.setAttribute('aria-hidden', 'true');
     modal?.setAttribute('inert', '');
     document.body.classList.remove('modal-open');
+    resumeSmoothScroll();
     projectModalReturnFocus?.focus();
     projectModalReturnFocus = null;
   }
@@ -127,16 +452,45 @@ export function initProjectModalEvents(): void {
     if (e.target === modal) closeModal();
   });
 
+  document.getElementById('modal-gallery-prev')?.addEventListener('click', () => stepGallery(-1));
+  document.getElementById('modal-gallery-next')?.addEventListener('click', () => stepGallery(1));
+  document.getElementById('modal-portrait-prev')?.addEventListener('click', () => stepGallery(-1));
+  document.getElementById('modal-portrait-next')?.addEventListener('click', () => stepGallery(1));
+  document.getElementById('modal-portrait-active')?.addEventListener('click', openLightbox);
+  document.getElementById('modal-gallery-main')?.addEventListener('click', openLightbox);
+  document.getElementById('modal-expand-btn')?.addEventListener('click', openLightbox);
+
+  lightboxClose?.addEventListener('click', closeLightbox);
+  lightboxPrev?.addEventListener('click', () => stepGallery(-1));
+  lightboxNext?.addEventListener('click', () => stepGallery(1));
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
   window.addEventListener('keydown', (e) => {
     if (!modal.classList.contains('visible')) return;
 
     if (e.key === 'Escape') {
-      closeModal();
+      if (isLightboxOpen()) {
+        closeLightbox();
+      } else {
+        closeModal();
+      }
+      return;
+    }
+
+    if (e.key === 'ArrowLeft') {
+      stepGallery(-1);
+      return;
+    }
+    if (e.key === 'ArrowRight') {
+      stepGallery(1);
       return;
     }
 
     if (e.key === 'Tab') {
-      const focusable = getFocusableElements(modal);
+      const container = isLightboxOpen() && lightbox ? lightbox : modal;
+      const focusable = getFocusableElements(container);
       if (focusable.length === 0) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -150,32 +504,23 @@ export function initProjectModalEvents(): void {
     }
   });
 
-  // Launch in emulator action
-  document.getElementById('modal-launch-emulator-btn')?.addEventListener('click', () => {
-    const currentAppId = modal.getAttribute('data-active-project');
-    closeModal();
-
-    const emulatorSec = document.getElementById('emulator');
-    if (emulatorSec) {
-      emulatorSec.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    setTimeout(() => {
-      const appIcon = document.querySelector(`.android-app-icon-item[data-app-id="${currentAppId}"], .lab-app-btn[data-lab-app="${currentAppId}"]`) as HTMLElement | null;
-      if (appIcon) appIcon.click();
-    }, 500);
-  });
+  document.getElementById('modal-launch-emulator-btn')?.setAttribute('hidden', '');
 }
 
-export function openProjectModal(projectId: string, options?: { autoplayVideo?: boolean }): void {
+export function openProjectModal(
+  projectId: string,
+  options?: { autoplayVideo?: boolean; initialIndex?: number }
+): void {
   const modal = document.getElementById('project-modal');
-  const project = projectsData.find(p => p.id === projectId);
+  const project = projectsData.find((p) => p.id === projectId);
   if (!modal || !project) return;
 
+  closeLightbox();
   projectModalReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   modal.setAttribute('data-active-project', projectId);
   modal.removeAttribute('inert');
   document.body.classList.add('modal-open');
+  pauseSmoothScroll();
 
   const iconBadge = document.getElementById('modal-icon-badge');
   if (iconBadge) {
@@ -221,14 +566,18 @@ export function openProjectModal(projectId: string, options?: { autoplayVideo?: 
         return {
           platform: project.tags.includes('iOS')
             ? 'iOS Native'
-            : project.tags.some(t => t.includes('Multiplatform') || t.includes('KMP'))
+            : project.tags.some((t) => t.includes('Multiplatform') || t.includes('KMP'))
               ? 'Android & iOS (KMP Shared)'
               : project.tags.includes('Flutter')
                 ? 'Flutter Cross-Platform'
                 : 'Android Native (Kotlin)',
           language: project.tags[0],
           ui: project.tags[1] || 'Declarative UI',
-          arch: project.tags.includes('MVI') ? 'MVI Clean Architecture' : project.tags.includes('MVP') ? 'MVP Architecture' : 'Clean Architecture + MVVM',
+          arch: project.tags.includes('MVI')
+            ? 'MVI Clean Architecture'
+            : project.tags.includes('MVP')
+              ? 'MVP Architecture'
+              : 'Clean Architecture + MVVM',
         };
     }
   })();
@@ -239,119 +588,108 @@ export function openProjectModal(projectId: string, options?: { autoplayVideo?: 
   (document.getElementById('modal-arch') as HTMLElement).textContent = specs.arch;
 
   const launchEmulatorBtn = document.getElementById('modal-launch-emulator-btn') as HTMLElement | null;
-  if (launchEmulatorBtn) {
-    launchEmulatorBtn.style.display = EMULATOR_APP_IDS.has(project.id) ? 'inline-flex' : 'none';
-  }
+  if (launchEmulatorBtn) launchEmulatorBtn.style.display = 'none';
 
-  // Optional Screenshot Gallery & Inline Gameplay Video Player
-  type ScreenshotItem = { src: string; caption: string };
   const projectMedia = project as { screenshots?: ScreenshotItem[]; videoUrl?: string };
   const gallerySection = document.getElementById('modal-gallery-section');
-  const galleryStage = gallerySection?.querySelector<HTMLElement>('.modal-gallery-stage') ?? null;
-  const galleryMain = document.getElementById('modal-gallery-main') as HTMLImageElement | null;
   const galleryVideo = document.getElementById('modal-gallery-video') as HTMLVideoElement | null;
-  const galleryBar = document.getElementById('modal-gallery-bar');
-  const galleryCaption = document.getElementById('modal-gallery-caption');
   const galleryThumbs = document.getElementById('modal-gallery-thumbs');
   const videoToggle = document.getElementById('modal-video-toggle') as HTMLButtonElement | null;
   const videoBackBtn = document.getElementById('modal-video-back-btn') as HTMLButtonElement | null;
 
   stopGalleryVideo();
 
-  if (gallerySection && galleryMain && galleryCaption && galleryThumbs) {
-    const shots = projectMedia.screenshots || [];
-    const videoUrl = projectMedia.videoUrl || '';
+  const modalBody = modal.querySelector<HTMLElement>('.modal-body');
+  if (modalBody) modalBody.scrollTop = 0;
 
-    const showGalleryImage = (idx: number) => {
-      const selected = shots[idx];
-      if (!selected) return;
-      stopGalleryVideo();
-      if (galleryVideo) galleryVideo.hidden = true;
-      if (videoBackBtn) videoBackBtn.hidden = true;
-      galleryMain.hidden = false;
-      if (galleryBar) galleryBar.hidden = false;
-      galleryMain.src = selected.src;
-      galleryMain.alt = `${project.title} — ${selected.caption}`;
-      galleryCaption.textContent = selected.caption;
-      galleryThumbs.querySelectorAll('.modal-gallery-thumb').forEach((el, i) => {
-        el.classList.toggle('active', i === idx);
-      });
-    };
+  if (galleryThumbs) {
+    galleryThumbs.scrollLeft = 0;
+    galleryThumbs.innerHTML = '';
+    galleryThumbs.removeAttribute('data-thumb-mode');
+  }
 
-    const showGalleryVideo = (autoplay: boolean) => {
-      if (!galleryVideo || !videoUrl) return;
-      const desiredSrc = new URL(videoUrl, window.location.origin).href;
-      if (galleryVideo.src !== desiredSrc || galleryVideo.error || galleryVideo.readyState === 0) {
-        galleryVideo.src = videoUrl;
-        galleryVideo.load();
-      }
-      galleryVideo.poster = shots[1]?.src || shots[0]?.src || '';
-      galleryMain.hidden = true;
-      if (galleryBar) galleryBar.hidden = true;
-      galleryVideo.hidden = false;
-      if (videoBackBtn) videoBackBtn.hidden = false;
-      galleryThumbs.querySelectorAll('.modal-gallery-thumb').forEach(el => el.classList.remove('active'));
-      if (autoplay) {
-        galleryVideo.play().catch(() => {});
-      }
-    };
+  const allShots = projectMedia.screenshots || [];
+  const mockups = allShots.filter((s) => s.kind === 'mockup');
+  const screens = allShots.filter((s) => s.kind === 'screen');
+  const hasGroups = mockups.length > 0 && screens.length > 0;
+  const videoUrl = projectMedia.videoUrl || '';
 
-    if (shots.length > 0 || videoUrl) {
-      gallerySection.hidden = false;
-      const isPortrait = !isDesktop;
-      galleryStage?.classList.toggle('is-portrait', isPortrait);
-      galleryThumbs.classList.toggle('is-portrait', isPortrait);
+  let initialGroup: 'mockup' | 'screen' | 'all' = hasGroups ? 'mockup' : 'all';
+  let initialIndex = 0;
 
-      if (videoToggle) {
-        videoToggle.hidden = !videoUrl;
-        videoToggle.onclick = () => {
-          showGalleryVideo(true);
-          playTapSound(700, 0.04);
-        };
-      }
-
-      if (videoBackBtn) {
-        videoBackBtn.onclick = () => {
-          showGalleryImage(0);
-          playTapSound(600, 0.03);
-        };
-      }
-
-      galleryThumbs.hidden = shots.length <= 1;
-      galleryThumbs.innerHTML = shots.length > 1 ? shots.map((shot, idx) => `
-        <button type="button" class="modal-gallery-thumb${idx === 0 ? ' active' : ''}" data-shot-idx="${idx}" aria-label="View screenshot: ${shot.caption}">
-          <img src="${shot.src}" alt="${shot.caption}" loading="lazy" />
-        </button>
-      `).join('') : '';
-
-      galleryThumbs.querySelectorAll<HTMLButtonElement>('.modal-gallery-thumb').forEach(thumb => {
-        thumb.addEventListener('click', () => {
-          const idx = Number(thumb.getAttribute('data-shot-idx') || '0');
-          showGalleryImage(idx);
-          playTapSound(640, 0.03);
-        });
-      });
-
-      if (options?.autoplayVideo && videoUrl) {
-        showGalleryVideo(true);
-      } else if (shots.length > 0) {
-        showGalleryImage(0);
+  if (options?.initialIndex !== undefined && options.initialIndex >= 0 && options.initialIndex < allShots.length) {
+    if (hasGroups) {
+      const target = allShots[options.initialIndex];
+      if (target.kind === 'screen') {
+        initialGroup = 'screen';
+        initialIndex = Math.max(0, screens.indexOf(target));
+      } else {
+        initialGroup = 'mockup';
+        initialIndex = Math.max(0, mockups.indexOf(target));
       }
     } else {
-      gallerySection.hidden = true;
-      galleryThumbs.innerHTML = '';
-      if (galleryVideo) {
-        galleryVideo.hidden = true;
-        galleryVideo.removeAttribute('src');
+      initialIndex = options.initialIndex;
+    }
+  }
+
+  galleryState = {
+    projectTitle: project.title,
+    isDesktop,
+    hasGroups,
+    allShots,
+    mockups,
+    screens,
+    activeGroup: initialGroup,
+    activeIndex: initialIndex,
+    videoUrl,
+    isVideoActive: Boolean(options?.autoplayVideo && videoUrl),
+  };
+
+  if (videoToggle) {
+    videoToggle.onclick = () => {
+      if (!galleryState || !galleryState.videoUrl || !galleryVideo) return;
+      const desiredSrc = new URL(galleryState.videoUrl, window.location.origin).href;
+      if (galleryVideo.src !== desiredSrc || galleryVideo.error || galleryVideo.readyState === 0) {
+        galleryVideo.src = galleryState.videoUrl;
+        galleryVideo.load();
       }
-      if (videoToggle) videoToggle.hidden = true;
-      if (videoBackBtn) videoBackBtn.hidden = true;
+      galleryVideo.poster = allShots[1]?.src || allShots[0]?.src || '';
+      galleryState.isVideoActive = true;
+      renderGalleryView();
+      galleryVideo.play().catch(() => {});
+      playTapSound(700, 0.04);
+    };
+  }
+
+  if (videoBackBtn) {
+    videoBackBtn.onclick = () => {
+      if (!galleryState) return;
+      galleryState.isVideoActive = false;
+      renderGalleryView();
+      playTapSound(600, 0.03);
+    };
+  }
+
+  if (allShots.length > 0 || videoUrl) {
+    if (gallerySection) gallerySection.hidden = false;
+    if (galleryState.isVideoActive && galleryVideo && videoUrl) {
+      galleryVideo.src = videoUrl;
+      galleryVideo.load();
+      galleryVideo.poster = allShots[1]?.src || allShots[0]?.src || '';
+      galleryVideo.play().catch(() => {});
+    }
+    renderGalleryView();
+  } else {
+    if (gallerySection) gallerySection.hidden = true;
+    if (galleryVideo) {
+      galleryVideo.hidden = true;
+      galleryVideo.removeAttribute('src');
     }
   }
 
   const tagsContainer = document.getElementById('modal-tags');
   if (tagsContainer) {
-    tagsContainer.innerHTML = project.tags.map(t => `<span class="modal-tag-pill">${t}</span>`).join('');
+    tagsContainer.innerHTML = project.tags.map((t) => `<span class="modal-tag-pill">${t}</span>`).join('');
   }
 
   const ghLink = document.getElementById('modal-gh-link') as HTMLAnchorElement | null;
