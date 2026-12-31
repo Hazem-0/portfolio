@@ -117,20 +117,22 @@ export function renderHeroSection(): string {
       <div class="ap-hero-light" aria-hidden="true"></div>
 
       <div class="ap-hero-inner studio-wrap">
-        <h1 class="ap-hero-title">Hazem Abdelraouf</h1>
-        <p class="ap-hero-sub">
-          Software Engineer, Crafting Apps, Solving Problems, and Learning New Skills.
-        </p>
+        <div class="ap-hero-intro">
+          <h1 class="ap-hero-title">Hazem Abdelraouf</h1>
+          <p class="ap-hero-sub">
+            Software Engineer, Crafting Apps, Solving Problems, and Learning New Skills.
+          </p>
 
-        <div class="ap-hero-ctas">
-          <a href="#work-stack" class="ap-btn ap-btn-primary">Explore Work</a>
-          <a href="/cv.pdf" download class="ap-btn ap-btn-outline">Download CV</a>
-        </div>
+          <div class="ap-hero-ctas">
+            <a href="#work-stack" class="ap-btn ap-btn-primary">Explore Work</a>
+            <a href="/cv.pdf" download class="ap-btn ap-btn-outline">Download CV</a>
+          </div>
 
-        <div class="ap-hero-links" aria-label="External profiles">
-          <a href="https://github.com/Hazem-0" target="_blank" rel="noopener" class="ap-link">GitHub ${iconSvg('arrow-up-right', { size: 14 })}</a>
-          <a href="https://linkedin.com/in/hazem-abdelraouf" target="_blank" rel="noopener" class="ap-link">LinkedIn ${iconSvg('arrow-up-right', { size: 14 })}</a>
-          <a href="mailto:hazemabdelraouf6@gmail.com" class="ap-link">Email</a>
+          <div class="ap-hero-links" aria-label="External profiles">
+            <a href="https://github.com/Hazem-0" target="_blank" rel="noopener" class="ap-link">GitHub ${iconSvg('arrow-up-right', { size: 14 })}</a>
+            <a href="https://linkedin.com/in/hazem-abdelraouf" target="_blank" rel="noopener" class="ap-link">LinkedIn ${iconSvg('arrow-up-right', { size: 14 })}</a>
+            <a href="mailto:hazemabdelraouf6@gmail.com" class="ap-link">Email</a>
+          </div>
         </div>
 
         <!-- Focal Moment 1: Interactive Multi-Project 3D Showcase -->

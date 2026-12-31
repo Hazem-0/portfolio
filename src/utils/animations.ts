@@ -75,6 +75,7 @@ export function initHero3DStage(): void {
 
   if (prefersReducedMotion()) {
     stage.style.transform = 'none';
+    stage.style.opacity = '1';
     return;
   }
 
@@ -83,15 +84,19 @@ export function initHero3DStage(): void {
     ticking = false;
     if (window.innerWidth <= 820) {
       stage.style.transform = 'none';
+      stage.style.opacity = '1';
       return;
     }
-    const progress = clamp(window.scrollY / 440);
+    const progress = clamp(window.scrollY / 580);
     const eased = 1 - Math.pow(1 - progress, 3);
     const inv = 1 - eased;
-    const rx = (inv * 18).toFixed(2);
-    const scale = (0.90 + eased * 0.10).toFixed(4);
-    const ty = (inv * 30).toFixed(1);
-    stage.style.transform = `perspective(1400px) translate3d(0, ${ty}px, 0) rotateX(${rx}deg) scale(${scale})`;
+    const rx = (inv * 28).toFixed(2);
+    const scale = (0.84 + eased * 0.16).toFixed(4);
+    const ty = (inv * 58).toFixed(1);
+    const tz = (-inv * 90).toFixed(1);
+    const opacity = (0.86 + eased * 0.14).toFixed(3);
+    stage.style.transform = `perspective(1200px) translate3d(0, ${ty}px, ${tz}px) rotateX(${rx}deg) scale(${scale})`;
+    stage.style.opacity = opacity;
   };
 
   const onScroll = (): void => {
