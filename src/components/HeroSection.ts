@@ -29,7 +29,7 @@ const HERO_SHOWCASE_SETS: HeroShowcaseSet[] = [
     slots: [
       {
         id: 'dukkan',
-        img: '/assets/dukkan/screens/01-home-storefront.png',
+        img: '/assets/dukkan/screens/01-home-storefront.webp',
         alt: 'Dukkan latest Android e-commerce storefront with AI chat assistant',
         title: 'Dukkan',
         sub: 'Shopify E-Commerce',
@@ -37,7 +37,7 @@ const HERO_SHOWCASE_SETS: HeroShowcaseSet[] = [
       },
       {
         id: 'career-pilot',
-        img: '/assets/career-pilot/screens/01-home-dark.png',
+        img: '/assets/career-pilot/screens/01-home-dark.webp',
         alt: 'CareerPilot AI interview coaching dashboard',
         title: 'CareerPilot',
         sub: 'AI Interview Coach',
@@ -45,7 +45,7 @@ const HERO_SHOWCASE_SETS: HeroShowcaseSet[] = [
       },
       {
         id: 'summaquest',
-        img: '/assets/summaquest/screens/01-home-light.png',
+        img: '/assets/summaquest/screens/01-home-light.webp',
         alt: 'SummaQuest AI study dashboard and quick summarizer actions',
         title: 'SummaQuest AI',
         sub: 'AI Study Assistant',
@@ -61,7 +61,7 @@ const HERO_SHOWCASE_SETS: HeroShowcaseSet[] = [
     slots: [
       {
         id: 'piatto',
-        img: '/assets/piatto/screens/04-home-meal-of-day.png',
+        img: '/assets/piatto/screens/04-home-meal-of-day.webp',
         alt: 'Piatto recipe and meal planner home dashboard',
         title: 'Piatto',
         sub: 'Meal of the Day',
@@ -69,7 +69,7 @@ const HERO_SHOWCASE_SETS: HeroShowcaseSet[] = [
       },
       {
         id: 'tempsphere',
-        img: '/assets/tempsphere/tempsphere-1.png',
+        img: '/assets/tempsphere/tempsphere-1.webp',
         alt: 'TempSphere live weather forecast app',
         title: 'TempSphere',
         sub: 'Live Weather',
@@ -77,7 +77,7 @@ const HERO_SHOWCASE_SETS: HeroShowcaseSet[] = [
       },
       {
         id: 'newspulse',
-        img: '/assets/newspulse/newspulse-1.png',
+        img: '/assets/newspulse/newspulse-1.webp',
         alt: 'NewsPulse Kotlin Multiplatform news feed',
         title: 'NewsPulse',
         sub: 'KMP News Reader',
@@ -99,7 +99,7 @@ function renderHeroSlot(app: HeroShowcaseApp, position: 'left' | 'main' | 'right
       aria-label="Inspect ${app.title} case study"
     >
       <div class="h3d-phone">
-        <img src="${app.img}" alt="${app.alt}" />
+        <img src="${app.img}" alt="${app.alt}" decoding="async" />
       </div>
       <span class="h3d-chip">
         <strong>${app.title}</strong>

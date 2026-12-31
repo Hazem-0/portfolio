@@ -37,7 +37,7 @@ export function renderContributionsSection(): string {
         <div class="gh-strip-card" id="heatmap-card" data-enter>
         <div class="gh-strip-top">
           <div class="contrib-user">
-            <img src="${realGithubData.avatarUrl}" alt="${realGithubData.name}" class="contrib-avatar-img" />
+            <img src="${realGithubData.avatarUrl}" alt="${realGithubData.name}" class="contrib-avatar-img" loading="lazy" decoding="async" />
             <div>
               <div class="contrib-user-name">GitHub Activity · ${realGithubData.name}</div>
               <a href="${realGithubData.profileUrl}" target="_blank" rel="noopener" class="contrib-user-handle">

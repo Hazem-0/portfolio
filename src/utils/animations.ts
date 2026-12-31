@@ -9,6 +9,10 @@ const prefersReducedMotion = (): boolean =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const isTouchOrCompact = (): boolean =>
+  typeof window !== 'undefined' &&
+  (window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 900);
+
 const clamp = (v: number, min = 0, max = 1): number => Math.min(Math.max(v, min), max);
 
 let lenisInstance: Lenis | null = null;
@@ -33,9 +37,22 @@ export function scrollToTarget(target: string | HTMLElement, offset = -56): void
   }
 }
 
-// ─── Lenis Damped Smooth Scroll ──────────────────────────────────────────────
+// ─── Lenis Damped Smooth Scroll (Desktop pointer only; native 120Hz scroll on mobile/touch) ───
 export function initSmoothScroll(): void {
-  if (prefersReducedMotion() || lenisInstance) return;
+  if (prefersReducedMotion()) return;
+
+  document.addEventListener('click', (e) => {
+    const link = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector<HTMLElement>(href);
+    if (!target) return;
+    e.preventDefault();
+    scrollToTarget(target, href === '#hero' ? 0 : -56);
+  });
+
+  if (isTouchOrCompact() || lenisInstance) return;
 
   lenisInstance = new Lenis({
     lerp: 0.085,
@@ -49,17 +66,6 @@ export function initSmoothScroll(): void {
     rafId = requestAnimationFrame(raf);
   }
   rafId = requestAnimationFrame(raf);
-
-  document.addEventListener('click', (e) => {
-    const link = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
-    if (!link) return;
-    const href = link.getAttribute('href');
-    if (!href || href === '#') return;
-    const target = document.querySelector<HTMLElement>(href);
-    if (!target) return;
-    e.preventDefault();
-    scrollToTarget(target, href === '#hero' ? 0 : -56);
-  });
 
   window.addEventListener('beforeunload', () => {
     if (rafId !== null) cancelAnimationFrame(rafId);
@@ -100,13 +106,19 @@ export function initHero3DStage(): void {
   };
 
   const onScroll = (): void => {
+    if (window.innerWidth <= 820) return;
     if (!ticking) {
       ticking = true;
       requestAnimationFrame(update);
     }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
   update();
 }
 
@@ -153,13 +165,19 @@ export function initSticky3DStack(): void {
   };
 
   const onScroll = (): void => {
+    if (window.innerWidth <= 1024) return;
     if (!ticking) {
       ticking = true;
       requestAnimationFrame(update);
     }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
   update();
 }
 
@@ -175,6 +193,28 @@ export function initScrollLitWords(): void {
     words.forEach((w) => {
       w.style.opacity = '1';
     });
+    return;
+  }
+
+  if (isTouchOrCompact()) {
+    if (!('IntersectionObserver' in window)) {
+      words.forEach((w) => {
+        w.style.opacity = '1';
+      });
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          words.forEach((w) => {
+            w.style.opacity = '1';
+          });
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    obs.observe(block);
     return;
   }
 
@@ -214,8 +254,11 @@ export function initAdaptiveChapterHeader(): void {
   if (!navLinks.length) return;
 
   let ticking = false;
+  let lastSpyRun = 0;
+  let spyTimer: number | null = null;
   const update = (): void => {
     ticking = false;
+    lastSpyRun = performance.now();
     const atBottom =
       document.documentElement.scrollHeight - (window.scrollY + window.innerHeight) <= 56;
 
@@ -248,6 +291,25 @@ export function initAdaptiveChapterHeader(): void {
   };
 
   const onScroll = (): void => {
+    if (window.innerWidth <= 820) {
+      const now = performance.now();
+      const elapsed = now - lastSpyRun;
+      if (elapsed >= 120) {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      } else if (spyTimer === null) {
+        spyTimer = window.setTimeout(() => {
+          spyTimer = null;
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        }, 120 - elapsed);
+      }
+      return;
+    }
     if (!ticking) {
       ticking = true;
       requestAnimationFrame(update);

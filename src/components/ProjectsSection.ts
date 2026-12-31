@@ -28,11 +28,11 @@ export function renderProjectsSection(): string {
 
   const flagshipIds = new Set(['career-pilot', 'local-file-agent', 'dooms-countdown']);
   const careerPilotMockups = [
-    { idx: 0, label: 'Hero', src: '/assets/career-pilot/mockups/mockup-01-hero-showcase.png', alt: 'CareerPilot Hero Campaign — 3-phone studio showcase' },
-    { idx: 1, label: 'AI Interview', src: '/assets/career-pilot/mockups/mockup-02-interview-coaching.png', alt: 'CareerPilot AI Interview & Speech Radar mockup' },
-    { idx: 2, label: 'ATS & Arena', src: '/assets/career-pilot/mockups/mockup-03-ats-arena.png', alt: 'CareerPilot ATS Resume Studio & Coding Arena mockup' },
-    { idx: 3, label: 'Full Suite', src: '/assets/career-pilot/mockups/mockup-04-complete-suite.png', alt: 'CareerPilot Dual-Theme Complete Feature Suite mockup' },
-    { idx: 4, label: 'Video & QR', src: '/assets/career-pilot/mockups/mockup-05-video-qr-suite.png', alt: 'CareerPilot Video Body Language AI & Instant QR Sharing mockup' },
+    { idx: 0, label: 'Hero', src: '/assets/career-pilot/mockups/mockup-01-hero-showcase.webp', alt: 'CareerPilot Hero Campaign — 3-phone studio showcase' },
+    { idx: 1, label: 'AI Interview', src: '/assets/career-pilot/mockups/mockup-02-interview-coaching.webp', alt: 'CareerPilot AI Interview & Speech Radar mockup' },
+    { idx: 2, label: 'ATS & Arena', src: '/assets/career-pilot/mockups/mockup-03-ats-arena.webp', alt: 'CareerPilot ATS Resume Studio & Coding Arena mockup' },
+    { idx: 3, label: 'Full Suite', src: '/assets/career-pilot/mockups/mockup-04-complete-suite.webp', alt: 'CareerPilot Dual-Theme Complete Feature Suite mockup' },
+    { idx: 4, label: 'Video & QR', src: '/assets/career-pilot/mockups/mockup-05-video-qr-suite.webp', alt: 'CareerPilot Video Body Language AI & Instant QR Sharing mockup' },
   ];
 
   return `
@@ -70,7 +70,8 @@ export function renderProjectsSection(): string {
                 id="cp-sheet-mockup-img"
                 src="${careerPilotMockups[0].src}"
                 alt="${careerPilotMockups[0].alt}"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
               />
               <span class="sheet-mockup-badge" aria-hidden="true">
                 Inspect all 35 screens &amp; mockups ${iconSvg('arrow-up-right', { size: 13 })}
@@ -109,13 +110,13 @@ export function renderProjectsSection(): string {
           </div>
 
           <div class="sheet-media sheet-media-desktop" data-open-modal="local-file-agent" role="button" tabindex="0" aria-label="Open Local File Agent screenshots">
-            <img src="/assets/local-file-agent/agent-search.png" alt="Local File Agent hybrid RAG desktop interface" style="object-position: center top;" loading="lazy" />
+            <img src="/assets/local-file-agent/agent-search.webp" alt="Local File Agent hybrid RAG desktop interface" style="object-position: center top;" loading="lazy" decoding="async" />
           </div>
         </article>
 
         <!-- Sheet 3: Doom's Countdown (Cinematic Full-Bleed Gameplay) -->
         <article class="stack-sheet sheet-game">
-          <img class="sheet-game-bg" src="/assets/dooms-countdown/gameplay-3.jpg" alt="Doom's Countdown third-person combat scene" loading="lazy" />
+          <img class="sheet-game-bg" src="/assets/dooms-countdown/gameplay-3.jpg" alt="Doom's Countdown third-person combat scene" loading="lazy" decoding="async" />
           <div class="sheet-game-scrim"></div>
           <div class="sheet-copy sheet-copy-over">
             <h3>Doom’s Countdown</h3>

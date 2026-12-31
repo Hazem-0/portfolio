@@ -170,17 +170,19 @@ function createWaterDropController(
     const leadScaleY = gap > 1 ? 1 - clamp(gap * 0.0008, 0, 0.09) : 1;
     const tailScaleY = gap > 1 ? 1 - clamp(gap * 0.0014, 0, 0.16) : 1;
 
-    if (leadEl) {
-      leadEl.style.width = `${safeLeadW.toFixed(2)}px`;
-      leadEl.style.transform = `translate3d(${leadX.toFixed(2)}px, 0, 0) scaleY(${leadScaleY.toFixed(4)})`;
-    }
-    if (tailEl) {
-      tailEl.style.width = `${safeTailW.toFixed(2)}px`;
-      tailEl.style.transform = `translate3d(${tailX.toFixed(2)}px, 0, 0) scaleY(${tailScaleY.toFixed(4)})`;
-    }
-    if (bridgeEl) {
-      bridgeEl.style.width = `${bridgeW.toFixed(2)}px`;
-      bridgeEl.style.transform = `translate3d(${bridgeX.toFixed(2)}px, 0, 0) scaleY(${bridgeScaleY.toFixed(4)})`;
+    if (prefix === 'ah') {
+      if (leadEl) {
+        leadEl.style.width = `${safeLeadW.toFixed(2)}px`;
+        leadEl.style.transform = `translate3d(${leadX.toFixed(2)}px, 0, 0) scaleY(${leadScaleY.toFixed(4)})`;
+      }
+      if (tailEl) {
+        tailEl.style.width = `${safeTailW.toFixed(2)}px`;
+        tailEl.style.transform = `translate3d(${tailX.toFixed(2)}px, 0, 0) scaleY(${tailScaleY.toFixed(4)})`;
+      }
+      if (bridgeEl) {
+        bridgeEl.style.width = `${bridgeW.toFixed(2)}px`;
+        bridgeEl.style.transform = `translate3d(${bridgeX.toFixed(2)}px, 0, 0) scaleY(${bridgeScaleY.toFixed(4)})`;
+      }
     }
 
     if (crestEl) {

@@ -245,7 +245,7 @@ function renderGalleryView(): void {
           data-shot-idx="${i}"
           aria-label="View screenshot ${i + 1}: ${shot.caption}"
         >
-          <img src="${shot.src}" alt="${shot.caption}" loading="lazy" />
+          <img src="${shot.src}" alt="${shot.caption}" loading="lazy" decoding="async" />
         </button>
       `
       )
@@ -322,21 +322,21 @@ export function renderProjectModal(): string {
                 </button>
 
                 <div class="modal-gallery-stage">
-                  <img id="modal-gallery-main" class="modal-gallery-img" src="" alt="" />
+                  <img id="modal-gallery-main" class="modal-gallery-img" src="" alt="" decoding="async" />
 
                   <div class="modal-portrait-spread" id="modal-portrait-spread" hidden>
                     <button type="button" class="mp-phone mp-phone-peek" id="modal-portrait-prev" aria-label="Previous screenshot">
-                      <img id="modal-portrait-prev-img" src="" alt="" />
+                      <img id="modal-portrait-prev-img" src="" alt="" decoding="async" />
                     </button>
                     <button type="button" class="mp-phone mp-phone-active" id="modal-portrait-active" aria-label="Expand active screenshot">
-                      <img id="modal-portrait-active-img" src="" alt="" />
+                      <img id="modal-portrait-active-img" src="" alt="" decoding="async" />
                     </button>
                     <button type="button" class="mp-phone mp-phone-peek" id="modal-portrait-next" aria-label="Next screenshot">
-                      <img id="modal-portrait-next-img" src="" alt="" />
+                      <img id="modal-portrait-next-img" src="" alt="" decoding="async" />
                     </button>
                   </div>
 
-                  <video id="modal-gallery-video" class="modal-gallery-video" controls playsinline preload="metadata" hidden></video>
+                  <video id="modal-gallery-video" class="modal-gallery-video" controls playsinline preload="none" hidden></video>
 
                   <button type="button" id="modal-video-back-btn" class="modal-video-back-btn" hidden>
                     ${iconSvg('arrow-left', { size: 13 })} Screenshots

@@ -202,3 +202,14 @@ a:focus:not(:focus-visible) {
     transition-duration: 0.05s !important;
   }
 }
+
+@media (max-width: 820px) {
+  .gallery-section,
+  .skills-band,
+  .bg-band,
+  .gh-strip-section,
+  .studio-contact {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 680px;
+  }
+}

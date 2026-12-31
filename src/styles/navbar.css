@@ -205,6 +205,8 @@
     min-width: 0;
     height: 50px;
     padding: 0 10px 0 14px;
+    backdrop-filter: saturate(150%) blur(12px);
+    -webkit-backdrop-filter: saturate(150%) blur(12px);
   }
   .apple-header .ah-inner {
     gap: 12px;
@@ -226,8 +228,8 @@
     border-radius: 20px;
     background-color: var(--bg-mobile-nav);
     background-image: var(--header-glass-sheen);
-    backdrop-filter: saturate(220%) blur(26px);
-    -webkit-backdrop-filter: saturate(220%) blur(26px);
+    backdrop-filter: saturate(150%) blur(12px);
+    -webkit-backdrop-filter: saturate(150%) blur(12px);
     box-shadow: var(--header-shadow);
     z-index: 950;
     transition: background-color 220ms ease, box-shadow 220ms ease;
@@ -238,28 +240,11 @@
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    overflow: visible;
+    overflow: hidden;
   }
 
   .am-water-goo {
-    position: absolute;
-    inset: -14px -18px;
-    padding: 14px 18px;
-    filter: url(#liquid-goo) var(--water-goo-outline);
-    opacity: var(--water-goo-opacity);
-    transition: opacity 220ms ease;
-    will-change: contents;
-  }
-
-  .am-drop {
-    position: absolute;
-    top: 21px;
-    left: 18px;
-    height: 46px;
-    border-radius: 16px;
-    background: var(--water-drop-fill);
-    transform-origin: center center;
-    will-change: transform, width;
+    display: none;
   }
 
   .am-water-crest {
@@ -268,6 +253,7 @@
     left: 0;
     height: 46px;
     border-radius: 16px;
+    background-color: var(--header-pill-bg);
     background-image: var(--water-crest-sheen);
     box-shadow: var(--water-crest-shadow);
     transform-origin: center center;

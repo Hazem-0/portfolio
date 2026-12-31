@@ -384,6 +384,17 @@
   .ap-hero {
     padding: 68px 0 56px;
   }
+  .ap-hero-light {
+    width: 100vw;
+    height: 420px;
+  }
+  .ap-hero-light::before,
+  .ap-hero-light::after {
+    filter: none;
+  }
+  .hero-3d-stage {
+    will-change: auto;
+  }
   .ap-hero-intro {
     min-height: clamp(320px, 50vh, 440px);
     padding: 20px 0 18px;
