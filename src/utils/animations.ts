@@ -390,6 +390,130 @@ export function initCountUps(): void {
   });
 }
 
+// ─── Scroll-Animated Experience / Education Full-Rail Tracker ───────────────
+export function initTimelineTracker(): void {
+  const timelines = Array.from(document.querySelectorAll<HTMLElement>('#experience .bg-timeline'));
+  if (!timelines.length) return;
+
+  interface TrackState {
+    timeline: HTMLElement;
+    fillEl: HTMLElement;
+    dotEl: HTMLElement;
+    nodes: HTMLElement[];
+    cards: Array<HTMLElement | null>;
+    railHeight: number;
+    nodeRatios: number[];
+    lastActiveIdx: number;
+  }
+
+  const states: TrackState[] = [];
+
+  for (const timeline of timelines) {
+    const fillEl = timeline.querySelector<HTMLElement>('.bg-rail-fill');
+    const dotEl = timeline.querySelector<HTMLElement>('.bg-tracker-dot');
+    const nodes = Array.from(timeline.querySelectorAll<HTMLElement>('.bg-node'));
+    if (!fillEl || !dotEl || nodes.length < 1) continue;
+
+    states.push({
+      timeline,
+      fillEl,
+      dotEl,
+      nodes,
+      cards: nodes.map((n) => n.closest<HTMLElement>('.bg-card')),
+      railHeight: 1,
+      nodeRatios: nodes.map(() => 0),
+      lastActiveIdx: -1,
+    });
+  }
+
+  if (!states.length) return;
+
+  const RAIL_INSET = 24;
+
+  const measure = (): void => {
+    for (const s of states) {
+      const tRect = s.timeline.getBoundingClientRect();
+      const railHeight = Math.max(tRect.height - RAIL_INSET * 2, 1);
+      s.railHeight = railHeight;
+      s.nodeRatios = s.nodes.map((node) => {
+        const r = node.getBoundingClientRect();
+        const centerY = r.top - tRect.top + r.height / 2;
+        return clamp((centerY - RAIL_INSET) / railHeight, 0, 1);
+      });
+    }
+  };
+
+  if (prefersReducedMotion()) {
+    measure();
+    for (const s of states) {
+      s.fillEl.style.transform = 'scaleY(1)';
+      s.dotEl.style.opacity = '0';
+      s.nodes.forEach((n) => n.classList.add('is-reached'));
+    }
+    window.addEventListener('resize', measure, { passive: true });
+    return;
+  }
+
+  let ticking = false;
+
+  const update = (): void => {
+    ticking = false;
+    const vh = window.innerHeight;
+    const atBottom =
+      document.documentElement.scrollHeight - (window.scrollY + vh) <= 40;
+    const startTrigger = vh * 0.76;
+    const endTrigger = vh * 0.54;
+
+    for (const s of states) {
+      const tRect = s.timeline.getBoundingClientRect();
+      const railTop = tRect.top + RAIL_INSET;
+      const raw = (startTrigger - railTop) / (s.railHeight + (startTrigger - endTrigger));
+      const progress = atBottom ? 1 : clamp(raw, 0, 1);
+
+      s.fillEl.style.transform = `scaleY(${progress.toFixed(4)})`;
+      s.dotEl.style.transform = `translate3d(0, ${(progress * s.railHeight).toFixed(1)}px, 0)`;
+      s.dotEl.style.opacity = progress > 0.02 && progress < 0.98 ? '1' : '0';
+
+      let activeIdx = -1;
+      s.nodes.forEach((node, i) => {
+        const reached = progress >= s.nodeRatios[i] - 0.02;
+        node.classList.toggle('is-reached', reached);
+        node.classList.remove('is-primary');
+        if (reached) activeIdx = i;
+      });
+
+      if (activeIdx !== s.lastActiveIdx) {
+        s.lastActiveIdx = activeIdx;
+        s.nodes.forEach((node, i) => {
+          const isActive = i === activeIdx;
+          node.classList.toggle('is-active', isActive);
+          s.cards[i]?.classList.toggle('is-tracked', isActive);
+        });
+      }
+    }
+  };
+
+  const onScroll = (): void => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  };
+
+  measure();
+  update();
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    measure();
+    onScroll();
+  }, { passive: true });
+  document.fonts?.ready.then(() => {
+    measure();
+    onScroll();
+  });
+}
+
 // ─── Live Cairo Clock (for Contact chapter) ──────────────────────────────────
 export function initLiveCairoClock(): void {
   const el = document.getElementById('live-cairo-clock');

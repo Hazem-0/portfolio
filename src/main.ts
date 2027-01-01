@@ -31,6 +31,7 @@ import {
   initAdaptiveChapterHeader,
   initScrollEntrances,
   initCountUps,
+  initTimelineTracker,
   initLiveCairoClock,
 } from './utils/animations';
 
@@ -97,6 +98,7 @@ function mountApp(): void {
   initAdaptiveChapterHeader();
   initScrollEntrances();
   initCountUps();
+  initTimelineTracker();
   initLiveCairoClock();
 }
 

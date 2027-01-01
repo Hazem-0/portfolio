@@ -128,11 +128,53 @@
 .bg-timeline::before {
   content: '';
   position: absolute;
-  left: 5px;
+  left: 6px;
   top: 24px;
   bottom: 24px;
-  width: 1px;
+  width: 2px;
+  border-radius: 999px;
   background: var(--line-strong);
+}
+
+.bg-rail-fill {
+  position: absolute;
+  left: 6px;
+  top: 24px;
+  bottom: 24px;
+  width: 2px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent-link) 0%, #60A5FA 100%);
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bg-tracker-dot {
+  position: absolute;
+  left: 2px;
+  top: 24px;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--accent-link);
+  box-shadow:
+    0 0 10px var(--accent-link),
+    0 0 18px rgba(41, 151, 255, 0.75);
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+  z-index: 3;
+}
+
+[data-theme="light"] .bg-tracker-dot {
+  box-shadow:
+    0 0 8px rgba(0, 102, 204, 0.65),
+    0 0 16px rgba(0, 102, 204, 0.35);
 }
 
 .bg-card {
@@ -144,27 +186,51 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: border-color 180ms ease, background-color 220ms ease;
+  transition: border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
 }
 
 .bg-card:hover {
   border-color: var(--line-strong);
 }
 
+.bg-card.is-tracked {
+  border-color: rgba(41, 151, 255, 0.32);
+}
+
+[data-theme="light"] .bg-card.is-tracked {
+  border-color: rgba(0, 102, 204, 0.26);
+}
+
 .bg-node {
   position: absolute;
   left: -21px;
   top: 28px;
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: var(--bg-band-alt);
   border: 2px solid var(--ink-muted);
+  z-index: 2;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    transform 240ms var(--ease-apple),
+    box-shadow 240ms ease;
 }
 
-.bg-node.is-primary {
+.bg-node.is-primary,
+.bg-node.is-reached {
   background: var(--accent-link);
   border-color: var(--accent-link);
+}
+
+.bg-node.is-active {
+  transform: scale(1.25);
+  box-shadow: 0 0 0 5px rgba(41, 151, 255, 0.24);
+}
+
+[data-theme="light"] .bg-node.is-active {
+  box-shadow: 0 0 0 5px rgba(0, 102, 204, 0.16);
 }
 
 .bg-card-top {
@@ -335,5 +401,14 @@
   }
   .bg-card {
     padding: 18px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-tracker-dot {
+    display: none;
+  }
+  .bg-rail-fill {
+    transform: scaleY(1) !important;
   }
 }

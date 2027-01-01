@@ -45,6 +45,8 @@ export function renderExperienceTimeline(): string {
             </div>
 
             <div class="bg-timeline">
+              <span class="bg-rail-fill" aria-hidden="true"></span>
+              <span class="bg-tracker-dot" aria-hidden="true"></span>
               <article class="bg-card">
                 <span class="bg-node is-primary" aria-hidden="true"></span>
                 <div class="bg-card-top">
@@ -93,6 +95,8 @@ export function renderExperienceTimeline(): string {
             </div>
 
             <div class="bg-timeline">
+              <span class="bg-rail-fill" aria-hidden="true"></span>
+              <span class="bg-tracker-dot" aria-hidden="true"></span>
               <article class="bg-card">
                 <span class="bg-node is-primary" aria-hidden="true"></span>
                 <div class="bg-card-top">
