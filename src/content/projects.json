@@ -99,7 +99,7 @@
     "title": "TempSphere Weather",
     "category": "Android Native · Kotlin",
     "timeframe": "2026",
-    "description": "Live weather companion app delivering hyper-local hourly & 7-day forecasts, interactive GPS city tracking, severe weather push alerts, and smooth animated sky conditions.",
+    "description": "Live weather companion app delivering hyper-local hourly & 5-day forecasts, adaptive Morning/Afternoon/Night sky themes, saved cities worldwide, scheduled WorkManager weather alarms, Room offline persistence, and full bilingual EN/AR RTL support.",
     "mockupBg": "linear-gradient(160deg, #0F2044 0%, #1A3A6B 60%, #0284C7 100%)",
     "previewColor": "#0284C7",
     "accentColor": "#0284C7",
@@ -110,12 +110,23 @@
     "tags": ["Android", "Kotlin", "Jetpack Compose", "Live GPS Alerts", "WorkManager", "Room DB"],
     "github": "https://github.com/Hazem-0/TempSphere",
     "formFactor": "mobile",
-    "coverImage": "/assets/tempsphere/tempsphere-1.webp",
+    "coverImage": "/assets/tempsphere/mockups/mockup-01-hero-showcase.webp",
     "screenshots": [
-      { "src": "/assets/tempsphere/tempsphere-1.webp", "caption": "Live Cairo Weather & Hourly Forecast" },
-      { "src": "/assets/tempsphere/tempsphere-2.webp", "caption": "7-Day Forecast & Temperature Range Bars" },
-      { "src": "/assets/tempsphere/tempsphere-3.webp", "caption": "Scheduled Weather Alerts & Alarm Modal" },
-      { "src": "/assets/tempsphere/tempsphere-4.webp", "caption": "Units, GPS, Language & Refresh Rate Settings" }
+      { "src": "/assets/tempsphere/mockups/mockup-01-hero-showcase.webp", "caption": "Showcase — Meet TempSphere (Hero Campaign)", "kind": "mockup" },
+      { "src": "/assets/tempsphere/mockups/mockup-02-dynamic-skies.webp", "caption": "Showcase — Adaptive Day-to-Night Atmospheric Skies", "kind": "mockup" },
+      { "src": "/assets/tempsphere/mockups/mockup-03-places-alerts.webp", "caption": "Showcase — Global Saved Places & Smart Alerts", "kind": "mockup" },
+      { "src": "/assets/tempsphere/mockups/mockup-04-complete-suite.webp", "caption": "Showcase — Offline-First & Bilingual Weather Suite", "kind": "mockup" },
+      { "src": "/assets/tempsphere/screens/01-home-morning-hourly.webp", "caption": "Morning Sky Theme — Live Hourly Forecast (Cairo)", "kind": "screen" },
+      { "src": "/assets/tempsphere/screens/02-home-afternoon-days.webp", "caption": "Golden Sunset Theme — 5-Day Outlook & Range Bars", "kind": "screen" },
+      { "src": "/assets/tempsphere/screens/03-home-night-conditions.webp", "caption": "Starry Night Theme — Full Atmospheric Conditions Grid", "kind": "screen" },
+      { "src": "/assets/tempsphere/screens/04-home-storm-rain.webp", "caption": "Storm & Heavy Rain Forecast (London)", "kind": "screen" },
+      { "src": "/assets/tempsphere/screens/05-saved-places.webp", "caption": "My Places — Saved Cities with Current Badge & Search", "kind": "screen" },
+      { "src": "/assets/tempsphere/screens/06-place-detail.webp", "caption": "Saved City Forecast Detail (Tokyo, Japan)", "kind": "screen" },
+      { "src": "/assets/tempsphere/screens/07-weather-alerts-list.webp", "caption": "Scheduled Weather Alerts & Alarm Toggles", "kind": "screen" },
+      { "src": "/assets/tempsphere/screens/08-new-alert-modal.webp", "caption": "New Weather Alert Modal (High-Contrast Frosted Glass)", "kind": "screen" },
+      { "src": "/assets/tempsphere/screens/09-settings-preferences.webp", "caption": "Settings — GPS, Units, Language & Refresh Rate", "kind": "screen" },
+      { "src": "/assets/tempsphere/screens/10-settings-units-picker.webp", "caption": "Expanded Temperature Unit Picker (Celsius / Fahrenheit / Kelvin)", "kind": "screen" },
+      { "src": "/assets/tempsphere/screens/11-home-arabic-rtl.webp", "caption": "Full Arabic RTL Localization (Cairo)", "kind": "screen" }
     ]
   },
   {
@@ -350,6 +361,41 @@
       { "src": "/assets/cognorise/cognorise-2.webp", "caption": "BMI Result & Healthy Weight Range Analysis" },
       { "src": "/assets/cognorise/cognorise-3.webp", "caption": "Color-Coded Daily Task & Habit Organizer" },
       { "src": "/assets/cognorise/cognorise-4.webp", "caption": "Task Detail View with Color Picker & Edit Tools" }
+    ]
+  },
+  {
+    "id": "tic-tac-toe",
+    "indexBadge": "13",
+    "title": "Tic-Tac-Toe Neon Arena",
+    "category": "Desktop & Sockets · JavaFX",
+    "timeframe": "2026",
+    "description": "Client-server desktop arena built with Java, JavaFX, TCP Sockets, and Apache Derby. Features an unbeatable Minimax AI (3 difficulties), real-time online matchmaking & leaderboard, binary match replay recordings, 3 neon themes, and a live Server Admin Dashboard.",
+    "mockupBg": "linear-gradient(160deg, #070B1E 0%, #151C47 55%, #06B6D4 100%)",
+    "previewColor": "#06B6D4",
+    "accentColor": "#06B6D4",
+    "icon": "gamepad-2",
+    "glyph": "gamepad-2",
+    "emoji": "gamepad-2",
+    "label": "Tic-Tac-Toe",
+    "tags": ["Java", "JavaFX", "TCP Sockets", "Minimax AI", "Derby DB", "Client-Server"],
+    "github": "https://github.com/Hazem-0/TicTacToe-Client",
+    "formFactor": "desktop",
+    "coverImage": "/assets/tic-tac-toe/mockups/mockup-01-hero-showcase.webp",
+    "screenshots": [
+      { "src": "/assets/tic-tac-toe/mockups/mockup-01-hero-showcase.webp", "caption": "Showcase — Meet Tic-Tac-Toe Neon (Hero Campaign)", "kind": "mockup" },
+      { "src": "/assets/tic-tac-toe/mockups/mockup-02-ai-multiplayer.webp", "caption": "Showcase — Minimax AI & Real-Time Online Arena", "kind": "mockup" },
+      { "src": "/assets/tic-tac-toe/mockups/mockup-03-themes-server.webp", "caption": "Showcase — Multi-Theme Engine, Replays & Server Ops", "kind": "mockup" },
+      { "src": "/assets/tic-tac-toe/screens/01-splash-screen.webp", "caption": "Neon Splash Screen & Loader", "kind": "screen" },
+      { "src": "/assets/tic-tac-toe/screens/02-game-mode-selection.webp", "caption": "Main Menu — Offline, Online & Match History", "kind": "screen" },
+      { "src": "/assets/tic-tac-toe/screens/03-offline-mode-selection.webp", "caption": "Offline Mode — Player vs Player / Player vs CPU", "kind": "screen" },
+      { "src": "/assets/tic-tac-toe/screens/04-ai-difficulty-selection.webp", "caption": "AI Opponent Tiers — Rookie, Strategist & Grandmaster", "kind": "screen" },
+      { "src": "/assets/tic-tac-toe/screens/05-gameplay-ai-match.webp", "caption": "Active Match vs Minimax Hard AI", "kind": "screen" },
+      { "src": "/assets/tic-tac-toe/screens/06-online-auth.webp", "caption": "Online Arena Login & Registration", "kind": "screen" },
+      { "src": "/assets/tic-tac-toe/screens/07-online-lobby-leaderboard.webp", "caption": "XO Online Lobby & Live Player Challenges", "kind": "screen" },
+      { "src": "/assets/tic-tac-toe/screens/08-recordings-replay.webp", "caption": "Match History & Saved .dat Replays", "kind": "screen" },
+      { "src": "/assets/tic-tac-toe/screens/09-settings-cyber-pink.webp", "caption": "Settings — Cyber Pink Theme Variant", "kind": "screen" },
+      { "src": "/assets/tic-tac-toe/screens/10-game-mode-toxic-green.webp", "caption": "Main Menu — Toxic Green Theme Variant", "kind": "screen" },
+      { "src": "/assets/tic-tac-toe/screens/11-server-admin-dashboard.webp", "caption": "XO Server Admin Dashboard & Live LineChart Telemetry", "kind": "screen" }
     ]
   }
 ]

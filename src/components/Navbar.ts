@@ -21,8 +21,8 @@ export function renderNavbar(): string {
     <svg class="liquid-goo-defs" width="0" height="0" aria-hidden="true">
       <defs>
         <filter id="liquid-goo" x="-30%" y="-80%" width="160%" height="260%">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="6.5" result="blur" />
-          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo" />
+          <feGaussianBlur in="SourceGraphic" stdDeviation="5.2" result="blur" />
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" result="goo" />
           <feComposite in="SourceGraphic" in2="goo" operator="atop" />
         </filter>
       </defs>
@@ -138,13 +138,29 @@ function createWaterDropController(
   let previewKey: string | null = null;
   let lockUntil = 0;
 
+  // Cache item offsets relative to navEl so scroll never triggers layout reflow
+  const geomCache = new Map<string, { x: number; w: number }>();
+  let lastCrestW = -1;
+  let lastSheenPct = -1;
+
+  const rebuildCache = (): void => {
+    const navRect = navEl.getBoundingClientRect();
+    if (navRect.width <= 0) return;
+    geomCache.clear();
+    items.forEach((el) => {
+      const k = el.getAttribute('data-section');
+      if (!k) return;
+      const r = el.getBoundingClientRect();
+      if (r.width > 0) {
+        geomCache.set(k, { x: r.left - navRect.left, w: r.width });
+      }
+    });
+  };
+
   const normalizeKey = (raw: string): string => {
     if (!raw || raw === 'hero') return 'work';
     return items.some((el) => el.getAttribute('data-section') === raw) ? raw : 'work';
   };
-
-  const findItem = (key: string): HTMLAnchorElement | undefined =>
-    items.find((el) => el.getAttribute('data-section') === key);
 
   const applyWaterGeometry = (): void => {
     const safeLeadW = Math.max(leadW, 8);
@@ -165,32 +181,37 @@ function createWaterDropController(
     );
     const bridgeCenter = (leadCenter + tailCenter) / 2;
     const bridgeX = bridgeCenter - bridgeW / 2;
-    const bridgeScaleY = gap > 1 ? clamp(1 - gap / 260, 0.54, 0.96) : 1;
+    const bridgeScaleY = gap > 1 ? clamp(1 - gap / 260, 0.56, 0.96) : 1;
 
-    const leadScaleY = gap > 1 ? 1 - clamp(gap * 0.0008, 0, 0.09) : 1;
-    const tailScaleY = gap > 1 ? 1 - clamp(gap * 0.0014, 0, 0.16) : 1;
+    const leadScaleY = gap > 1 ? 1 - clamp(gap * 0.0007, 0, 0.08) : 1;
+    const tailScaleY = gap > 1 ? 1 - clamp(gap * 0.0012, 0, 0.14) : 1;
 
+    // Pure GPU transform-only updates (100px CSS base width with transform-origin: left center)
     if (prefix === 'ah') {
       if (leadEl) {
-        leadEl.style.width = `${safeLeadW.toFixed(2)}px`;
-        leadEl.style.transform = `translate3d(${leadX.toFixed(2)}px, 0, 0) scaleY(${leadScaleY.toFixed(4)})`;
+        leadEl.style.transform = `translate3d(${leadX.toFixed(1)}px, 0, 0) scaleX(${(safeLeadW / 100).toFixed(4)}) scaleY(${leadScaleY.toFixed(4)})`;
       }
       if (tailEl) {
-        tailEl.style.width = `${safeTailW.toFixed(2)}px`;
-        tailEl.style.transform = `translate3d(${tailX.toFixed(2)}px, 0, 0) scaleY(${tailScaleY.toFixed(4)})`;
+        tailEl.style.transform = `translate3d(${tailX.toFixed(1)}px, 0, 0) scaleX(${(safeTailW / 100).toFixed(4)}) scaleY(${tailScaleY.toFixed(4)})`;
       }
       if (bridgeEl) {
-        bridgeEl.style.width = `${bridgeW.toFixed(2)}px`;
-        bridgeEl.style.transform = `translate3d(${bridgeX.toFixed(2)}px, 0, 0) scaleY(${bridgeScaleY.toFixed(4)})`;
+        bridgeEl.style.transform = `translate3d(${bridgeX.toFixed(1)}px, 0, 0) scaleX(${(bridgeW / 100).toFixed(4)}) scaleY(${bridgeScaleY.toFixed(4)})`;
       }
     }
 
     if (crestEl) {
-      const crestScaleY = gap > 1 ? clamp(1 - gap / 620, 0.84, 1) : 1;
-      const sheenX = clamp(50 + vLeadX * 0.032, 20, 80);
-      crestEl.style.width = `${envSpan.toFixed(2)}px`;
-      crestEl.style.transform = `translate3d(${envLeft.toFixed(2)}px, 0, 0) scaleY(${crestScaleY.toFixed(4)})`;
-      crestEl.style.setProperty('--sheen-x', `${sheenX.toFixed(1)}%`);
+      const crestScaleY = gap > 1 ? clamp(1 - gap / 620, 0.86, 1) : 1;
+      const roundedW = Math.round(envSpan * 2) / 2;
+      if (roundedW !== lastCrestW) {
+        lastCrestW = roundedW;
+        crestEl.style.width = `${roundedW}px`;
+      }
+      crestEl.style.transform = `translate3d(${envLeft.toFixed(1)}px, 0, 0) scaleY(${crestScaleY.toFixed(4)})`;
+      const sheenPct = Math.round(clamp(50 + vLeadX * 0.022, 20, 80));
+      if (sheenPct !== lastSheenPct) {
+        lastSheenPct = sheenPct;
+        crestEl.style.setProperty('--sheen-x', `${sheenPct}%`);
+      }
     }
   };
 
@@ -198,35 +219,35 @@ function createWaterDropController(
     const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.032) : 0.016;
     lastTime = now;
 
-    // Lead droplet — nimble front pull
-    const aLeadX = 140 * (targetX - leadX) - 17.5 * vLeadX;
+    // Lead droplet — crisp, snappy pull
+    const aLeadX = 380 * (targetX - leadX) - 28 * vLeadX;
     vLeadX += aLeadX * dt;
     leadX += vLeadX * dt;
 
-    const aLeadW = 165 * (targetW - leadW) - 19 * vLeadW;
+    const aLeadW = 400 * (targetW - leadW) - 29 * vLeadW;
     vLeadW += aLeadW * dt;
     leadW += vLeadW * dt;
 
-    // Tail droplet — viscous trailing anchor that stretches a continuous water neck
-    const aTailX = 56 * (targetX - tailX) - 12.2 * vTailX;
+    // Tail droplet — viscous trailing bridge that catches up cleanly (~260ms)
+    const aTailX = 185 * (targetX - tailX) - 21 * vTailX;
     vTailX += aTailX * dt;
     tailX += vTailX * dt;
 
-    const aTailW = 68 * (targetW - tailW) - 13 * vTailW;
+    const aTailW = 200 * (targetW - tailW) - 22 * vTailW;
     vTailW += aTailW * dt;
     tailW += vTailW * dt;
 
     applyWaterGeometry();
 
     const settled =
-      Math.abs(targetX - leadX) < 0.15 &&
-      Math.abs(vLeadX) < 1 &&
-      Math.abs(targetW - leadW) < 0.15 &&
-      Math.abs(vLeadW) < 1 &&
-      Math.abs(targetX - tailX) < 0.15 &&
-      Math.abs(vTailX) < 1 &&
-      Math.abs(targetW - tailW) < 0.15 &&
-      Math.abs(vTailW) < 1;
+      Math.abs(targetX - leadX) < 0.25 &&
+      Math.abs(vLeadX) < 2.5 &&
+      Math.abs(targetW - leadW) < 0.25 &&
+      Math.abs(vLeadW) < 2.5 &&
+      Math.abs(targetX - tailX) < 0.25 &&
+      Math.abs(vTailX) < 2.5 &&
+      Math.abs(targetW - tailW) < 0.25 &&
+      Math.abs(vTailW) < 2.5;
 
     if (settled) {
       leadX = targetX;
@@ -248,15 +269,15 @@ function createWaterDropController(
 
   const moveToKey = (rawKey: string, instant = false): void => {
     const key = normalizeKey(rawKey);
-    const item = findItem(key);
-    if (!item) return;
+    let geom = geomCache.get(key);
+    if (!geom) {
+      rebuildCache();
+      geom = geomCache.get(key);
+    }
+    if (!geom) return;
 
-    const navRect = navEl.getBoundingClientRect();
-    const itemRect = item.getBoundingClientRect();
-    if (navRect.width <= 0 || itemRect.width <= 0) return;
-
-    targetX = itemRect.left - navRect.left;
-    targetW = itemRect.width;
+    targetX = geom.x;
+    targetW = geom.w;
 
     const shouldSnap = instant || !hasPositioned || prefersReducedMotion();
     if (shouldSnap) {
@@ -334,10 +355,12 @@ function createWaterDropController(
   };
 
   const measure = (): void => {
+    rebuildCache();
     moveToKey(displayKey(), true);
   };
 
-  // Position visibly on 'work' immediately upon mount
+  // Cache geometry and position visibly on 'work' immediately upon mount
+  rebuildCache();
   moveToKey(activeKey, true);
 
   return { syncActiveKey, measure };

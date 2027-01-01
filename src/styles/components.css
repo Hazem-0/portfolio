@@ -254,7 +254,8 @@
 .modal-gallery-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  background: var(--modal-stage-bg);
   display: block;
   cursor: zoom-in;
 }

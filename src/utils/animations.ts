@@ -96,9 +96,9 @@ export function initHero3DStage(): void {
     const progress = clamp(window.scrollY / 580);
     const eased = 1 - Math.pow(1 - progress, 3);
     const inv = 1 - eased;
-    const rx = (inv * 28).toFixed(2);
-    const scale = (0.84 + eased * 0.16).toFixed(4);
-    const ty = (inv * 58).toFixed(1);
+    const rx = (inv * 24).toFixed(2);
+    const scale = (0.87 + eased * 0.13).toFixed(4);
+    const ty = (inv * 30).toFixed(1);
     const tz = (-inv * 90).toFixed(1);
     const opacity = (0.86 + eased * 0.14).toFixed(3);
     stage.style.transform = `perspective(1200px) translate3d(0, ${ty}px, ${tz}px) rotateX(${rx}deg) scale(${scale})`;
@@ -256,6 +256,7 @@ export function initAdaptiveChapterHeader(): void {
   let ticking = false;
   let lastSpyRun = 0;
   let spyTimer: number | null = null;
+  let lastNavKey = '';
   const update = (): void => {
     ticking = false;
     lastSpyRun = performance.now();
@@ -283,6 +284,10 @@ export function initAdaptiveChapterHeader(): void {
     if (currentSection === 'contributions' || currentSection === 'experience') {
       navKey = 'background';
     }
+
+    // Skip DOM writes when the active section has not changed (fast scrollbar drags)
+    if (navKey === lastNavKey) return;
+    lastNavKey = navKey;
 
     navLinks.forEach((link) => {
       link.classList.toggle('active', link.getAttribute('data-section') === navKey);

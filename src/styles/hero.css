@@ -3,18 +3,16 @@
   position: relative;
   background: var(--hero-bg);
   color: var(--ink-primary);
-  padding: clamp(56px, 7vh, 84px) 0 clamp(68px, 8vw, 112px);
+  padding: clamp(68px, 8vh, 100px) 0 clamp(64px, 7vw, 112px);
   overflow-x: clip;
   transition: background-color 220ms ease, color 220ms ease;
 }
 
 .ap-hero-light {
   position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(1680px, 140vw);
-  height: clamp(560px, 78vh, 840px);
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: clamp(600px, 82vh, 960px);
   background: var(--hero-light);
   pointer-events: none;
   overflow: hidden;
@@ -51,18 +49,18 @@
 
 .ap-hero-intro {
   width: 100%;
-  min-height: clamp(430px, 64vh, 620px);
+  min-height: clamp(230px, 32vh, 340px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: clamp(28px, 4vh, 52px) 0 clamp(24px, 3.5vh, 44px);
+  padding: clamp(24px, 3.5vh, 44px) 0 clamp(14px, 2vh, 26px);
 }
 
 .ap-hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 7vw, 5.3rem);
+  font-size: clamp(2.8rem, 6.2vw, 5.8rem);
   font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.04em;
@@ -101,8 +99,8 @@
 /* Focal Moment 1: Interactive Multi-Project 3D Showcase */
 .hero-3d-wrap {
   width: 100%;
-  max-width: min(1160px, 100%);
-  margin-top: clamp(18px, 4vh, 48px);
+  max-width: min(1360px, 100%);
+  margin-top: clamp(8px, 2vh, 24px);
   perspective: 1400px;
 }
 
@@ -160,8 +158,8 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: clamp(12px, 3.4vw, 52px);
-  padding: clamp(16px, 2.2vw, 26px) clamp(14px, 3vw, 36px) clamp(14px, 1.8vw, 20px);
+  gap: clamp(14px, 3.8vw, 72px);
+  padding: clamp(18px, 2.4vw, 32px) clamp(16px, 3vw, 44px) clamp(16px, 2vw, 24px);
   background: var(--hero-canvas-bg);
   transition: opacity 150ms ease, transform 180ms ease;
 }
@@ -218,12 +216,12 @@
 }
 
 .h3d-slot-main .h3d-phone {
-  width: clamp(104px, 14.5vw, 192px);
+  width: clamp(106px, 14.5vw, 224px);
 }
 
 .h3d-slot-left .h3d-phone,
 .h3d-slot-right .h3d-phone {
-  width: clamp(82px, 11.8vw, 158px);
+  width: clamp(84px, 11.8vw, 184px);
 }
 
 .h3d-slot-left .h3d-phone {

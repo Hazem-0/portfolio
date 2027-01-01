@@ -79,18 +79,20 @@
   filter: url(#liquid-goo) var(--water-goo-outline);
   opacity: var(--water-goo-opacity);
   transition: opacity 220ms ease;
-  will-change: contents;
+  contain: layout style;
+  transform: translateZ(0);
 }
 
 .ah-drop {
   position: absolute;
   top: 16px;
   left: 24px;
+  width: 100px;
   height: 36px;
   border-radius: 9999px;
   background: var(--water-drop-fill);
-  transform-origin: center center;
-  will-change: transform, width;
+  transform-origin: left center;
+  will-change: transform;
 }
 
 .ah-water-crest {
@@ -103,7 +105,7 @@
   box-shadow: var(--water-crest-shadow);
   transform-origin: center center;
   pointer-events: none;
-  will-change: transform, width;
+  will-change: transform;
 }
 
 .ah-water-crest::after {
@@ -258,7 +260,7 @@
     box-shadow: var(--water-crest-shadow);
     transform-origin: center center;
     pointer-events: none;
-    will-change: transform, width;
+    will-change: transform;
   }
 
   .am-water-crest::after {

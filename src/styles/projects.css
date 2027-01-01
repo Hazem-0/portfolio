@@ -37,7 +37,7 @@
 .stack-sheet {
   position: sticky;
   top: 80px;
-  min-height: clamp(460px, 72vh, 660px);
+  min-height: clamp(460px, 68vh, 720px);
   border-radius: 28px;
   overflow: hidden;
   display: grid;
@@ -60,6 +60,10 @@
 .sheet-light {
   background: var(--sheet-2-bg);
   color: var(--ink-primary);
+}
+
+.sheet-neon .sheet-mockup-frame {
+  background: #060918;
 }
 
 .sheet-game {

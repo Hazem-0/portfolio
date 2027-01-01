@@ -69,7 +69,7 @@ const HERO_SHOWCASE_SETS: HeroShowcaseSet[] = [
       },
       {
         id: 'tempsphere',
-        img: '/assets/tempsphere/tempsphere-1.webp',
+        img: '/assets/tempsphere/screens/01-home-morning-hourly.webp',
         alt: 'TempSphere live weather forecast app',
         title: 'TempSphere',
         sub: 'Live Weather',

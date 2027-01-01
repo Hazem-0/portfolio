@@ -562,6 +562,20 @@ export function openProjectModal(
           ui: 'Unity Engine',
           arch: 'Component & State Machine',
         };
+      case 'tempsphere':
+        return {
+          platform: 'Android Native (API 24–35)',
+          language: 'Kotlin',
+          ui: 'Jetpack Compose (M3)',
+          arch: 'Clean MVVM · Room + WorkManager',
+        };
+      case 'tic-tac-toe':
+        return {
+          platform: 'Desktop (JVM / Cross-Platform)',
+          language: 'Java 21',
+          ui: 'JavaFX + Custom CSS Themes',
+          arch: 'Client-Server · TCP Sockets + Derby',
+        };
       default:
         return {
           platform: project.tags.includes('iOS')

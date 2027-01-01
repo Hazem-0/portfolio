@@ -26,7 +26,7 @@ export function renderProjectsSection(): string {
     { label: 'AI & Data', filter: 'ai', count: projectsData.filter((p) => matchesFilter(p, 'ai')).length },
   ];
 
-  const flagshipIds = new Set(['career-pilot', 'local-file-agent', 'dooms-countdown']);
+  const flagshipIds = new Set(['career-pilot', 'local-file-agent', 'dooms-countdown', 'tic-tac-toe']);
   const careerPilotMockups = [
     { idx: 0, label: 'Hero', src: '/assets/career-pilot/mockups/mockup-01-hero-showcase.webp', alt: 'CareerPilot Hero Campaign — 3-phone studio showcase' },
     { idx: 1, label: 'AI Interview', src: '/assets/career-pilot/mockups/mockup-02-interview-coaching.webp', alt: 'CareerPilot AI Interview & Speech Radar mockup' },
@@ -34,13 +34,18 @@ export function renderProjectsSection(): string {
     { idx: 3, label: 'Full Suite', src: '/assets/career-pilot/mockups/mockup-04-complete-suite.webp', alt: 'CareerPilot Dual-Theme Complete Feature Suite mockup' },
     { idx: 4, label: 'Video & QR', src: '/assets/career-pilot/mockups/mockup-05-video-qr-suite.webp', alt: 'CareerPilot Video Body Language AI & Instant QR Sharing mockup' },
   ];
+  const ticTacToeMockups = [
+    { idx: 0, label: 'Hero', src: '/assets/tic-tac-toe/mockups/mockup-01-hero-showcase.webp', alt: 'Tic-Tac-Toe Neon Hero Campaign — Client & Server Showcase' },
+    { idx: 1, label: 'AI & Arena', src: '/assets/tic-tac-toe/mockups/mockup-02-ai-multiplayer.webp', alt: 'Tic-Tac-Toe Minimax AI & Real-Time Online Arena mockup' },
+    { idx: 2, label: 'Server Ops', src: '/assets/tic-tac-toe/mockups/mockup-03-themes-server.webp', alt: 'Tic-Tac-Toe Live Server Telemetry, Replays & Neon Themes mockup' },
+  ];
 
   return `
     <!-- Part A: Sticky 3D Stacking Flagship Chapters -->
     <section id="work-stack" class="stack-section" aria-label="Flagship projects">
       <div class="studio-wrap stack-head" data-enter>
         <h2 class="stack-heading">Selected work.</h2>
-        <p class="stack-lead">Three flagship builds across native mobile, offline desktop AI, and real-time 3D.</p>
+        <p class="stack-lead">Four flagship builds across native mobile, offline desktop AI, real-time 3D, and multiplayer sockets.</p>
       </div>
 
       <div class="studio-wrap stack-deck">
@@ -56,7 +61,7 @@ export function renderProjectsSection(): string {
             </div>
           </div>
 
-          <div class="sheet-media sheet-media-mockup">
+          <div class="sheet-media sheet-media-mockup" data-mockup-switcher>
             <div
               class="sheet-mockup-frame"
               id="cp-sheet-mockup-frame"
@@ -67,6 +72,7 @@ export function renderProjectsSection(): string {
               aria-label="Inspect CareerPilot showcase mockups"
             >
               <img
+                class="sheet-mockup-img"
                 id="cp-sheet-mockup-img"
                 src="${careerPilotMockups[0].src}"
                 alt="${careerPilotMockups[0].alt}"
@@ -114,9 +120,9 @@ export function renderProjectsSection(): string {
           </div>
         </article>
 
-        <!-- Sheet 3: Doom's Countdown (Cinematic Full-Bleed Gameplay) -->
+        <!-- Sheet 3: Doom's Countdown (Cinematic Full-Bleed Menu Art) -->
         <article class="stack-sheet sheet-game">
-          <img class="sheet-game-bg" src="/assets/dooms-countdown/gameplay-3.jpg" alt="Doom's Countdown third-person combat scene" loading="lazy" decoding="async" />
+          <img class="sheet-game-bg" src="/assets/dooms-countdown/main-menu.jpg" alt="Doom's Countdown main menu" style="object-position: center 28%;" loading="lazy" decoding="async" />
           <div class="sheet-game-scrim"></div>
           <div class="sheet-copy sheet-copy-over">
             <h3>Doom’s Countdown</h3>
@@ -126,6 +132,60 @@ export function renderProjectsSection(): string {
               <button type="button" class="ap-btn ap-btn-primary" data-open-video="dooms-countdown">${iconSvg('play', { size: 14 })} Watch Gameplay</button>
               <button type="button" class="ap-btn ap-btn-outline-dark" data-open-modal="dooms-countdown">Screenshots</button>
               <a href="https://github.com/Hazem-0/Dooms-Countdown" target="_blank" rel="noopener" class="ap-link">GitHub ${iconSvg('arrow-up-right', { size: 15 })}</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sheet 4: Tic-Tac-Toe Neon Arena (Desktop & Sockets) -->
+        <article class="stack-sheet sheet-dark sheet-neon">
+          <div class="sheet-copy">
+            <h3>Tic-Tac-Toe Neon Arena</h3>
+            <p class="sheet-cat">Desktop &amp; Sockets · Java · JavaFX · Apache Derby</p>
+            <p class="sheet-desc">Client-server desktop arena featuring an unbeatable Minimax AI across 3 tiers, live TCP matchmaking &amp; leaderboard, binary match replay recordings, 3 neon themes, and a real-time Server Admin Dashboard.</p>
+            <div class="sheet-actions">
+              <button type="button" class="ap-btn ap-btn-primary" data-open-modal="tic-tac-toe">View Case Study</button>
+              <a href="https://github.com/Hazem-0/TicTacToe-Client" target="_blank" rel="noopener" class="ap-link">GitHub ${iconSvg('arrow-up-right', { size: 15 })}</a>
+            </div>
+          </div>
+
+          <div class="sheet-media sheet-media-mockup" data-mockup-switcher>
+            <div
+              class="sheet-mockup-frame"
+              id="ttt-sheet-mockup-frame"
+              data-open-modal="tic-tac-toe"
+              data-initial-index="0"
+              role="button"
+              tabindex="0"
+              aria-label="Inspect Tic-Tac-Toe Neon Arena showcase mockups"
+            >
+              <img
+                class="sheet-mockup-img"
+                id="ttt-sheet-mockup-img"
+                src="${ticTacToeMockups[0].src}"
+                alt="${ticTacToeMockups[0].alt}"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="sheet-mockup-badge" aria-hidden="true">
+                Inspect all 14 screens &amp; mockups ${iconSvg('arrow-up-right', { size: 13 })}
+              </span>
+            </div>
+            <div class="sheet-mockup-tabs" role="tablist" aria-label="Tic-Tac-Toe showcase mockups">
+              ${ticTacToeMockups
+                .map(
+                  (m, i) => `
+                  <button
+                    type="button"
+                    role="tab"
+                    class="sheet-mockup-tab${i === 0 ? ' active' : ''}"
+                    aria-selected="${i === 0}"
+                    data-mockup-idx="${m.idx}"
+                    data-mockup-src="${m.src}"
+                    data-mockup-alt="${m.alt}"
+                  >${m.label}</button>
+                `
+                )
+                .join('')}
             </div>
           </div>
         </article>
@@ -227,27 +287,29 @@ export function initProjectsEvents(): void {
     });
   });
 
-  const mockupTabs = document.querySelectorAll<HTMLButtonElement>('.sheet-mockup-tab');
-  const mockupFrame = document.getElementById('cp-sheet-mockup-frame');
-  const mockupImg = document.getElementById('cp-sheet-mockup-img') as HTMLImageElement | null;
+  document.querySelectorAll<HTMLElement>('[data-mockup-switcher]').forEach((switcher) => {
+    const mockupTabs = switcher.querySelectorAll<HTMLButtonElement>('.sheet-mockup-tab');
+    const mockupFrame = switcher.querySelector<HTMLElement>('.sheet-mockup-frame');
+    const mockupImg = switcher.querySelector<HTMLImageElement>('.sheet-mockup-img');
 
-  mockupTabs.forEach((tab) => {
-    tab.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const idx = tab.getAttribute('data-mockup-idx') || '0';
-      const src = tab.getAttribute('data-mockup-src') || '';
-      const alt = tab.getAttribute('data-mockup-alt') || '';
-      if (mockupImg && src) {
-        mockupImg.src = src;
-        mockupImg.alt = alt;
-      }
-      if (mockupFrame) {
-        mockupFrame.setAttribute('data-initial-index', idx);
-      }
-      mockupTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('active', active);
-        t.setAttribute('aria-selected', String(active));
+    mockupTabs.forEach((tab) => {
+      tab.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = tab.getAttribute('data-mockup-idx') || '0';
+        const src = tab.getAttribute('data-mockup-src') || '';
+        const alt = tab.getAttribute('data-mockup-alt') || '';
+        if (mockupImg && src) {
+          mockupImg.src = src;
+          mockupImg.alt = alt;
+        }
+        if (mockupFrame) {
+          mockupFrame.setAttribute('data-initial-index', idx);
+        }
+        mockupTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
       });
     });
   });

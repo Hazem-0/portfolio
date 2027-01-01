@@ -127,6 +127,7 @@ const ALIASES: Record<string, string> = {
   'summaquest': 'brain',
   'nile': 'shopping-cart',
   'cognorise': 'zap',
+  'tic-tac-toe': 'gamepad-2',
   'settings-app': 'settings',
   'arcade-app': 'gamepad-2',
   'dock-phone': 'phone',
