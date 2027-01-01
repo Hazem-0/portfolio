@@ -3,6 +3,19 @@ import projectsData from '../content/projects.json';
 import { openProjectModal } from './ProjectModal';
 import { iconSvg, getProjectAppIcon } from '../utils/icons';
 
+const LIGHT_LOGO_IDS = new Set(['dukkan', 'nile', 'summaquest', 'dooms-countdown', 'cognorise-bmi', 'cognorise-todo', 'cognorise-calculator', 'cargo-driver']);
+const DARK_LOGO_IDS = new Set(['career-pilot', 'tic-tac-toe', 'sportix', 'local-file-agent']);
+
+function renderProjectLogo(projectId: string, logoSrc: string | undefined, title: string, cls: string): string {
+  if (!logoSrc) return getProjectAppIcon(projectId, 20, 'currentColor');
+  const plateClass = LIGHT_LOGO_IDS.has(projectId)
+    ? ' is-light-plate'
+    : DARK_LOGO_IDS.has(projectId)
+      ? ' is-dark-plate'
+      : '';
+  return `<span class="${cls}${plateClass}"><img src="${logoSrc}" alt="${title} logo" loading="lazy" decoding="async" /></span>`;
+}
+
 export function renderProjectsSection(): string {
   const isDesktopItem = (p: (typeof projectsData)[number]) =>
     (p as { formFactor?: string }).formFactor === 'desktop';
@@ -10,29 +23,31 @@ export function renderProjectsSection(): string {
   const matchesFilter = (p: (typeof projectsData)[number], filter: string) => {
     const cat = p.category.toLowerCase();
     const tags = p.tags.join(' ').toLowerCase();
-    if (filter === 'all') return true;
     if (filter === 'systems') return isDesktopItem(p) || cat.includes('desktop') || cat.includes('game');
-    if (filter === 'ai') return cat.includes('ai') || tags.includes('ai') || tags.includes('llm') || tags.includes('rag') || tags.includes('ollama');
     if (filter === 'android') return cat.includes('android') || cat.includes('kmp') || tags.includes('android') || tags.includes('multiplatform');
-    if (filter === 'ios-flutter') return cat.includes('ios') || cat.includes('flutter') || tags.includes('ios') || tags.includes('swift') || tags.includes('flutter');
+    if (filter === 'ios-flutter') {
+      const isKmp = cat.includes('kmp') || tags.includes('multiplatform');
+      return !isKmp && (cat.includes('ios') || cat.includes('flutter') || tags.includes('ios') || tags.includes('swift') || tags.includes('flutter'));
+    }
     return false;
   };
 
   const filters = [
-    { label: 'All', filter: 'all', count: projectsData.length },
     { label: 'Android & KMP', filter: 'android', count: projectsData.filter((p) => matchesFilter(p, 'android')).length },
     { label: 'iOS & Flutter', filter: 'ios-flutter', count: projectsData.filter((p) => matchesFilter(p, 'ios-flutter')).length },
     { label: 'Desktop & 3D', filter: 'systems', count: projectsData.filter((p) => matchesFilter(p, 'systems')).length },
-    { label: 'AI & Data', filter: 'ai', count: projectsData.filter((p) => matchesFilter(p, 'ai')).length },
   ];
-
-  const flagshipIds = new Set(['career-pilot', 'local-file-agent', 'dooms-countdown', 'tic-tac-toe']);
+  const defaultFilter = filters[0].filter;
   const careerPilotMockups = [
     { idx: 0, label: 'Hero', src: '/assets/career-pilot/mockups/mockup-01-hero-showcase.webp', alt: 'CareerPilot Hero Campaign — 3-phone studio showcase' },
     { idx: 1, label: 'AI Interview', src: '/assets/career-pilot/mockups/mockup-02-interview-coaching.webp', alt: 'CareerPilot AI Interview & Speech Radar mockup' },
     { idx: 2, label: 'ATS & Arena', src: '/assets/career-pilot/mockups/mockup-03-ats-arena.webp', alt: 'CareerPilot ATS Resume Studio & Coding Arena mockup' },
     { idx: 3, label: 'Full Suite', src: '/assets/career-pilot/mockups/mockup-04-complete-suite.webp', alt: 'CareerPilot Dual-Theme Complete Feature Suite mockup' },
     { idx: 4, label: 'Video & QR', src: '/assets/career-pilot/mockups/mockup-05-video-qr-suite.webp', alt: 'CareerPilot Video Body Language AI & Instant QR Sharing mockup' },
+  ];
+  const localFileAgentMockups = [
+    { idx: 0, label: 'Hero', src: '/assets/local-file-agent/mockups/mockup-01-hero-showcase.webp', alt: 'Local File Agent Hero Campaign — Windows Desktop AI Search' },
+    { idx: 1, label: 'RAG & OCR', src: '/assets/local-file-agent/mockups/mockup-02-rag-ocr-workspace.webp', alt: 'Local File Agent Hybrid Semantic Search & RTL Workspace mockup' },
   ];
   const ticTacToeMockups = [
     { idx: 0, label: 'Hero', src: '/assets/tic-tac-toe/mockups/mockup-01-hero-showcase.webp', alt: 'Tic-Tac-Toe Neon Hero Campaign — Client & Server Showcase' },
@@ -52,7 +67,10 @@ export function renderProjectsSection(): string {
         <!-- Sheet 1: CareerPilot (Deep Obsidian) -->
         <article class="stack-sheet sheet-dark">
           <div class="sheet-copy">
-            <h3>CareerPilot</h3>
+            <div class="sheet-title-row">
+              ${renderProjectLogo('career-pilot', '/assets/logos/projects/career-pilot.webp', 'CareerPilot', 'sheet-logo')}
+              <h3>CareerPilot</h3>
+            </div>
             <p class="sheet-cat">Android Native · Kotlin · Jetpack Compose · MediaPipe AI</p>
             <p class="sheet-desc">On-device video body language coaching, Gemini Flash mock interviews, ATS resume optimization, and multiplayer coding arenas in a multi-module MVI architecture.</p>
             <div class="sheet-actions">
@@ -106,7 +124,10 @@ export function renderProjectsSection(): string {
         <!-- Sheet 2: Local File Agent (Soft Titanium Light) -->
         <article class="stack-sheet sheet-light">
           <div class="sheet-copy">
-            <h3>Local File Agent</h3>
+            <div class="sheet-title-row">
+              ${renderProjectLogo('local-file-agent', '/assets/logos/projects/local-file-agent.svg', 'Local File Agent', 'sheet-logo')}
+              <h3>Local File Agent</h3>
+            </div>
             <p class="sheet-cat">Windows Desktop · C# / .NET 10 · WPF · Ollama</p>
             <p class="sheet-desc">Air-gapped, Arabic-first semantic and visual OCR search agent over local PDFs, DOCX files, and scanned archives — powered by hybrid RAG with zero cloud dependency.</p>
             <div class="sheet-actions">
@@ -115,8 +136,45 @@ export function renderProjectsSection(): string {
             </div>
           </div>
 
-          <div class="sheet-media sheet-media-desktop" data-open-modal="local-file-agent" role="button" tabindex="0" aria-label="Open Local File Agent screenshots">
-            <img src="/assets/local-file-agent/agent-search.webp" alt="Local File Agent hybrid RAG desktop interface" style="object-position: center top;" loading="lazy" decoding="async" />
+          <div class="sheet-media sheet-media-mockup" data-mockup-switcher>
+            <div
+              class="sheet-mockup-frame"
+              id="lfa-sheet-mockup-frame"
+              data-open-modal="local-file-agent"
+              data-initial-index="0"
+              role="button"
+              tabindex="0"
+              aria-label="Inspect Local File Agent showcase mockups"
+            >
+              <img
+                class="sheet-mockup-img"
+                id="lfa-sheet-mockup-img"
+                src="${localFileAgentMockups[0].src}"
+                alt="${localFileAgentMockups[0].alt}"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="sheet-mockup-badge" aria-hidden="true">
+                Inspect all 4 screens &amp; mockups ${iconSvg('arrow-up-right', { size: 13 })}
+              </span>
+            </div>
+            <div class="sheet-mockup-tabs" role="tablist" aria-label="Local File Agent showcase mockups">
+              ${localFileAgentMockups
+                .map(
+                  (m, i) => `
+                  <button
+                    type="button"
+                    role="tab"
+                    class="sheet-mockup-tab${i === 0 ? ' active' : ''}"
+                    aria-selected="${i === 0}"
+                    data-mockup-idx="${m.idx}"
+                    data-mockup-src="${m.src}"
+                    data-mockup-alt="${m.alt}"
+                  >${m.label}</button>
+                `
+                )
+                .join('')}
+            </div>
           </div>
         </article>
 
@@ -125,7 +183,10 @@ export function renderProjectsSection(): string {
           <img class="sheet-game-bg" src="/assets/dooms-countdown/main-menu.jpg" alt="Doom's Countdown main menu" style="object-position: center 28%;" loading="lazy" decoding="async" />
           <div class="sheet-game-scrim"></div>
           <div class="sheet-copy sheet-copy-over">
-            <h3>Doom’s Countdown</h3>
+            <div class="sheet-title-row">
+              ${renderProjectLogo('dooms-countdown', '/assets/logos/projects/dooms-countdown.webp', "Doom's Countdown", 'sheet-logo')}
+              <h3>Doom’s Countdown</h3>
+            </div>
             <p class="sheet-cat">3D Action Game · Unity · C# · Shader VFX</p>
             <p class="sheet-desc">Third-person combat game built with custom melee controllers, enemy wave AI state machines, cutscene sequencing, and real-time dungeon slash shaders.</p>
             <div class="sheet-actions">
@@ -139,7 +200,10 @@ export function renderProjectsSection(): string {
         <!-- Sheet 4: Tic-Tac-Toe Neon Arena (Desktop & Sockets) -->
         <article class="stack-sheet sheet-dark sheet-neon">
           <div class="sheet-copy">
-            <h3>Tic-Tac-Toe Neon Arena</h3>
+            <div class="sheet-title-row">
+              ${renderProjectLogo('tic-tac-toe', '/assets/logos/projects/tic-tac-toe.webp', 'Tic-Tac-Toe Neon Arena', 'sheet-logo')}
+              <h3>Tic-Tac-Toe Neon Arena</h3>
+            </div>
             <p class="sheet-cat">Desktop &amp; Sockets · Java · JavaFX · Apache Derby</p>
             <p class="sheet-desc">Client-server desktop arena featuring an unbeatable Minimax AI across 3 tiers, live TCP matchmaking &amp; leaderboard, binary match replay recordings, 3 neon themes, and a real-time Server Admin Dashboard.</p>
             <div class="sheet-actions">
@@ -216,12 +280,11 @@ export function renderProjectsSection(): string {
         <div class="gallery-grid" id="projects-grid" data-enter>
           ${projectsData
             .map((p) => {
-              const isDup = flagshipIds.has(p.id);
               const formFactor = (p as { formFactor?: string }).formFactor === 'desktop' ? 'desktop' : 'mobile';
 
               return `
                 <article
-                  class="gal-tile${isDup ? ' is-flagship-dup' : ''}"
+                  class="gal-tile"
                   data-project-id="${p.id}"
                   data-category="${p.category.toLowerCase()}"
                   data-tags="${p.tags.join(' ').toLowerCase()}"
@@ -229,10 +292,10 @@ export function renderProjectsSection(): string {
                   data-open-modal="${p.id}"
                   role="button"
                   tabindex="0"
-                  ${isDup ? 'hidden' : ''}
+                  ${!matchesFilter(p, defaultFilter) ? 'hidden' : ''}
                 >
                   <div class="gal-top">
-                    <span class="gal-icon">${getProjectAppIcon(p.id, 20, 'currentColor')}</span>
+                    ${renderProjectLogo(p.id, (p as { logo?: string }).logo, p.title, 'gal-logo')}
                     <span class="gal-year">${p.timeframe}</span>
                   </div>
                   <h3>${p.title}</h3>
@@ -261,26 +324,25 @@ export function initProjectsEvents(): void {
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const filter = (btn.getAttribute('data-filter') || 'all').toLowerCase();
+      const filter = (btn.getAttribute('data-filter') || 'android').toLowerCase();
       filterBtns.forEach((b) => {
         const active = b === btn;
         b.classList.toggle('active', active);
         b.setAttribute('aria-pressed', String(active));
       });
 
-      const isAll = filter === 'all';
       tiles.forEach((tile) => {
         const cat = tile.getAttribute('data-category') || '';
         const tags = tile.getAttribute('data-tags') || '';
         const formFactor = tile.getAttribute('data-form-factor') || 'mobile';
-        const isDup = tile.classList.contains('is-flagship-dup');
 
         let match = false;
-        if (isAll) match = !isDup;
-        else if (filter === 'systems') match = formFactor === 'desktop' || cat.includes('desktop') || cat.includes('game');
-        else if (filter === 'ai') match = cat.includes('ai') || tags.includes('ai') || tags.includes('llm') || tags.includes('rag') || tags.includes('ollama');
+        if (filter === 'systems') match = formFactor === 'desktop' || cat.includes('desktop') || cat.includes('game');
         else if (filter === 'android') match = cat.includes('android') || cat.includes('kmp') || tags.includes('android') || tags.includes('multiplatform');
-        else if (filter === 'ios-flutter') match = cat.includes('ios') || cat.includes('flutter') || tags.includes('ios') || tags.includes('swift') || tags.includes('flutter');
+        else if (filter === 'ios-flutter') {
+          const isKmp = cat.includes('kmp') || tags.includes('multiplatform');
+          match = !isKmp && (cat.includes('ios') || cat.includes('flutter') || tags.includes('ios') || tags.includes('swift') || tags.includes('flutter'));
+        }
 
         tile.hidden = !match;
       });

@@ -524,7 +524,17 @@ export function openProjectModal(
 
   const iconBadge = document.getElementById('modal-icon-badge');
   if (iconBadge) {
-    iconBadge.innerHTML = getProjectAppIcon(project.id, 22, project.accentColor);
+    const logoSrc = (project as { logo?: string }).logo;
+    const lightLogoIds = new Set(['dukkan', 'nile', 'summaquest', 'dooms-countdown', 'cognorise-bmi', 'cognorise-todo', 'cognorise-calculator', 'cargo-driver']);
+    const darkLogoIds = new Set(['career-pilot', 'tic-tac-toe', 'sportix', 'local-file-agent']);
+    iconBadge.classList.toggle('has-logo', Boolean(logoSrc));
+    iconBadge.classList.toggle('is-light-plate', Boolean(logoSrc && lightLogoIds.has(project.id)));
+    iconBadge.classList.toggle('is-dark-plate', Boolean(logoSrc && darkLogoIds.has(project.id)));
+    if (logoSrc) {
+      iconBadge.innerHTML = `<img class="modal-logo-img" src="${logoSrc}" alt="${project.title} logo" decoding="async" />`;
+    } else {
+      iconBadge.innerHTML = getProjectAppIcon(project.id, 22, project.accentColor);
+    }
   }
 
   (document.getElementById('modal-title') as HTMLElement).textContent = project.title;
@@ -534,6 +544,13 @@ export function openProjectModal(
   const isDesktop = (project as { formFactor?: string }).formFactor === 'desktop';
   const specs = (() => {
     switch (project.id) {
+      case 'cargo-driver':
+        return {
+          platform: 'Android & iOS (KMP Shared)',
+          language: 'Kotlin 2.3',
+          ui: 'Compose Multiplatform (M3)',
+          arch: 'Clean MVI · Ktor + Koin',
+        };
       case 'career-pilot':
         return {
           platform: 'Android Native (API 26–37)',
@@ -575,6 +592,27 @@ export function openProjectModal(
           language: 'Java 21',
           ui: 'JavaFX + Custom CSS Themes',
           arch: 'Client-Server · TCP Sockets + Derby',
+        };
+      case 'cognorise-bmi':
+        return {
+          platform: 'Flutter Cross-Platform',
+          language: 'Dart',
+          ui: 'Flutter Material UI',
+          arch: 'Provider State Management',
+        };
+      case 'cognorise-todo':
+        return {
+          platform: 'Flutter Cross-Platform',
+          language: 'Dart',
+          ui: 'Flutter Material 3',
+          arch: 'BLoC / Cubit · Sqflite Storage',
+        };
+      case 'cognorise-calculator':
+        return {
+          platform: 'Flutter Cross-Platform',
+          language: 'Dart',
+          ui: 'Flutter + ScreenUtil',
+          arch: 'Riverpod · SharedPreferences',
         };
       default:
         return {

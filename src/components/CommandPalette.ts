@@ -3,6 +3,7 @@ import { playTapSound, playTerminalBeep, playSuccessSound, toggleSound } from '.
 import { iconSvg } from '../utils/icons';
 import { pauseSmoothScroll, resumeSmoothScroll, scrollToTarget } from '../utils/animations';
 import { triggerMatrixRain, unlockEasterEgg } from '../utils/easterEggs';
+import realGithubData from '../data/githubData.json';
 
 export function renderCommandPalette(): string {
   return `
@@ -80,7 +81,7 @@ export function renderCommandPalette(): string {
             <span class="cmd-item-icon">${iconSvg('terminal', { size: 16 })}</span>
             <div class="cmd-item-info">
               <div class="cmd-item-title">GitHub Activity</div>
-              <div class="cmd-item-sub">1,424 contributions &amp; repositories</div>
+              <div class="cmd-item-sub">${realGithubData.totalContributionsLastYear.toLocaleString()} contributions &amp; repositories</div>
             </div>
             <kbd class="cmd-kbd">Jump</kbd>
           </button>
@@ -306,7 +307,6 @@ export function initCommandPaletteEvents(): void {
         • <strong>Local-File-Agent</strong> — C# / .NET 10 · WPF · Offline Hybrid RAG<br/>
         • <strong>Dooms-Countdown</strong> — Unity 3D · C#<br/>
         • <strong>Dukkan</strong> — Android · GraphQL / Apollo · AI<br/>
-        • <strong>NewsPulse</strong> — Kotlin Multiplatform · MVI<br/>
         • <strong>SummaQuest</strong> — Flutter · AI Document Summarization (Excellent)<br/>
         <a href="https://github.com/Hazem-0" target="_blank" rel="noopener" style="color:var(--apple-blue-dark);">github.com/Hazem-0 ↗</a>
       `;

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="lfa-bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#061A2B"/>
+      <stop offset="52%" stop-color="#0E3A5D"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <radialGradient id="lfa-glow" cx="82" cy="76" r="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lfa-lens" x1="60" y1="54" x2="96" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#lfa-bg)"/>
+  <rect width="128" height="128" rx="28" fill="url(#lfa-glow)"/>
+  <rect x="2" y="2" width="124" height="124" rx="26" stroke="#67E8F9" stroke-opacity="0.28" stroke-width="2"/>
+  <!-- Stylized Folder -->
+  <path d="M24 44C24 38.4772 28.4772 34 34 34H51.5C54.3 34 56.97 35.17 58.87 37.23L64.13 42.9C65.08 43.93 66.42 44.5 67.82 44.5H94C99.5228 44.5 104 48.9772 104 54.5V86C104 91.5228 99.5228 96 94 96H34C28.4772 96 24 91.5228 24 86V44Z" fill="#0A2740" fill-opacity="0.88" stroke="#67E8F9" stroke-opacity="0.65" stroke-width="3"/>
+  <!-- Subtle Document Lines -->
+  <rect x="35" y="57" width="24" height="4" rx="2" fill="#BAE6FD" fill-opacity="0.55"/>
+  <rect x="35" y="67" width="18" height="4" rx="2" fill="#BAE6FD" fill-opacity="0.4"/>
+  <rect x="35" y="77" width="22" height="4" rx="2" fill="#BAE6FD" fill-opacity="0.3"/>
+  <!-- Glowing AI Search Lens -->
+  <circle cx="77" cy="70" r="16" fill="#061A2B" fill-opacity="0.92" stroke="url(#lfa-lens)" stroke-width="5"/>
+  <line x1="88.5" y1="81.5" x2="100" y2="93" stroke="#67E8F9" stroke-width="6" stroke-linecap="round"/>
+  <!-- AI Sparkle Inside Lens -->
+  <path d="M77 61.5L78.8 66.7L84 68.5L78.8 70.3L77 75.5L75.2 70.3L70 68.5L75.2 66.7L77 61.5Z" fill="#E0F2FE"/>
+</svg>

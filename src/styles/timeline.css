@@ -57,12 +57,26 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
   background: var(--bg-surface-2);
   color: var(--accent-link);
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.bg-stat-icon.has-logo.is-light-plate {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 4px;
+}
+
+.bg-stat-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .bg-stat strong {
@@ -204,7 +218,7 @@
 .bg-node {
   position: absolute;
   left: -21px;
-  top: 28px;
+  top: 38px;
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -231,6 +245,47 @@
 
 [data-theme="light"] .bg-node.is-active {
   box-shadow: 0 0 0 5px rgba(0, 102, 204, 0.16);
+}
+
+.bg-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.bg-card-head-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bg-org-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--line-hairline);
+}
+
+.bg-org-logo.is-light-plate {
+  background: #FFFFFF;
+  border-color: rgba(0, 0, 0, 0.09);
+  padding: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.bg-org-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .bg-card-top {

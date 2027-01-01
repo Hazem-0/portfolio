@@ -2,34 +2,139 @@
 import { iconSvg } from '../utils/icons';
 import realGithubData from '../data/githubData.json';
 
-export function renderContributionsSection(): string {
-  const contributionsList = realGithubData.contributions || [];
+interface ContributionItem {
+  date: string;
+  count: number;
+  level: number;
+}
 
-  const squareData = contributionsList.map((sq: { date: string; count: number; level: number }) => {
-    const curDate = new Date(sq.date);
-    const dateStr = curDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    return { level: sq.level, count: sq.count, date: dateStr, isoDate: sq.date };
-  });
+interface SquareItem {
+  level: number;
+  count: number;
+  date: string;
+  isoDate: string;
+}
 
+interface CalendarView {
+  squares: SquareItem[];
+  monthLabels: { name: string; col: number }[];
+  weeksCount: number;
+  totalContributions: number;
+  longestStreakDays: number;
+}
+
+function parseIsoDate(iso: string): Date {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, (m || 1) - 1, d || 1);
+}
+
+function toIsoDate(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function buildCalendarView(rawItems: ContributionItem[]): CalendarView {
+  const byDate = new Map<string, ContributionItem>();
+  const todayIso = toIsoDate(new Date());
+
+  for (const item of rawItems) {
+    if (!item || typeof item.date !== 'string') continue;
+    if (item.date <= todayIso) {
+      byDate.set(item.date, {
+        date: item.date,
+        count: Number(item.count) || 0,
+        level: Number(item.level) || 0,
+      });
+    }
+  }
+
+  const sortedDates = Array.from(byDate.keys()).sort();
+  if (sortedDates.length === 0) {
+    return { squares: [], monthLabels: [], weeksCount: 0, totalContributions: 0, longestStreakDays: 0 };
+  }
+
+  const lastDate = parseIsoDate(sortedDates[sortedDates.length - 1]);
+  const lastSunday = new Date(lastDate.getFullYear(), lastDate.getMonth(), lastDate.getDate() - lastDate.getDay());
+  const startSunday = new Date(lastSunday.getFullYear(), lastSunday.getMonth(), lastSunday.getDate() - 52 * 7);
+
+  const squares: SquareItem[] = [];
+  let totalContributions = 0;
+  let curStreak = 0;
+  let longestStreakDays = 0;
+
+  const cursor = new Date(startSunday.getFullYear(), startSunday.getMonth(), startSunday.getDate());
+  while (cursor <= lastDate) {
+    const iso = toIsoDate(cursor);
+    const entry = byDate.get(iso);
+    const count = entry ? entry.count : 0;
+    const level = entry ? entry.level : 0;
+    const dateStr = cursor.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+    squares.push({ level, count, date: dateStr, isoDate: iso });
+    totalContributions += count;
+
+    if (count > 0) {
+      curStreak++;
+      if (curStreak > longestStreakDays) longestStreakDays = curStreak;
+    } else {
+      curStreak = 0;
+    }
+
+    cursor.setDate(cursor.getDate() + 1);
+  }
+
+  const weeksCount = Math.ceil(squares.length / 7);
   const monthLabels: { name: string; col: number }[] = [];
   let lastMonth = -1;
-  const weeksCount = Math.floor(squareData.length / 7);
 
   for (let w = 0; w < weeksCount; w++) {
-    const firstDay = new Date(squareData[w * 7]?.isoDate || '');
-    if (!isNaN(firstDay.getTime())) {
-      const m = firstDay.getMonth();
-      if (m !== lastMonth && (w === 0 || w - (monthLabels[monthLabels.length - 1]?.col || 0) >= 3)) {
-        monthLabels.push({ name: firstDay.toLocaleDateString('en-US', { month: 'short' }), col: w });
+    const weekItems = squares.slice(w * 7, w * 7 + 7);
+    if (weekItems.length === 0) continue;
+
+    // Prefer a week containing the 1st of a month, or column 0 for the starting month
+    const firstOfMonth = weekItems.find((sq) => sq.isoDate.endsWith('-01'));
+    const refDate = parseIsoDate(firstOfMonth ? firstOfMonth.isoDate : weekItems[0].isoDate);
+    const m = refDate.getMonth();
+
+    if (m !== lastMonth) {
+      const prevCol = monthLabels.length > 0 ? monthLabels[monthLabels.length - 1].col : -99;
+      if (w === 0 || w - prevCol >= 3) {
+        monthLabels.push({
+          name: refDate.toLocaleDateString('en-US', { month: 'short' }),
+          col: w,
+        });
         lastMonth = m;
       }
     }
   }
 
-  const totalContribs = realGithubData.totalContributionsLastYear || 1424;
-  const reposCount = realGithubData.publicRepos || 20;
-  const followersCount = realGithubData.followers || 41;
-  const streakDays = realGithubData.longestStreakDays || 26;
+  return { squares, monthLabels, weeksCount, totalContributions, longestStreakDays };
+}
+
+function renderMonthSpans(view: CalendarView): string {
+  return view.monthLabels
+    .map((m) => `<span style="grid-column: ${m.col + 1};">${m.name}</span>`)
+    .join('');
+}
+
+function renderSquareDivs(view: CalendarView): string {
+  return view.squares
+    .map(
+      (sq) =>
+        `<div class="heat-sq l-${sq.level}" data-count="${sq.count}" data-date="${sq.date}" data-iso="${sq.isoDate}" title="${sq.count === 0 ? 'No' : sq.count} contribution${sq.count === 1 ? '' : 's'} on ${sq.date}"></div>`
+    )
+    .join('');
+}
+
+export function renderContributionsSection(): string {
+  const initialView = buildCalendarView((realGithubData.contributions || []) as ContributionItem[]);
+  const totalContribs = realGithubData.totalContributionsLastYear || initialView.totalContributions;
+  const reposCount = realGithubData.publicRepos;
+  const followersCount = realGithubData.followers;
+  const streakDays = realGithubData.longestStreakDays || initialView.longestStreakDays;
+  const weeksStyle = `--weeks: ${initialView.weeksCount || 53};`;
 
   return `
     <section id="contributions" class="gh-strip-section">
@@ -68,8 +173,10 @@ export function renderContributionsSection(): string {
 
         <div class="heatmap-scroll" data-lenis-prevent>
           <div class="heatmap-months-labels">
-            <span style="width:26px; flex-shrink:0;"></span>
-            ${monthLabels.map((m) => `<span>${m.name}</span>`).join('')}
+            <span class="heatmap-months-spacer" aria-hidden="true"></span>
+            <div class="heatmap-months-grid" id="heatmap-months-grid" style="${weeksStyle}">
+              ${renderMonthSpans(initialView)}
+            </div>
           </div>
           <div class="heatmap-body">
             <div class="heatmap-day-labels">
@@ -77,13 +184,8 @@ export function renderContributionsSection(): string {
               <span>Wed</span>
               <span>Fri</span>
             </div>
-            <div class="heatmap-squares-grid" id="heatmap-squares-grid">
-              ${squareData
-                .map(
-                  (sq) =>
-                    `<div class="heat-sq l-${sq.level}" data-count="${sq.count}" data-date="${sq.date}" title="${sq.count === 0 ? 'No' : sq.count} contributions on ${sq.date}"></div>`
-                )
-                .join('')}
+            <div class="heatmap-squares-grid" id="heatmap-squares-grid" style="${weeksStyle}">
+              ${renderSquareDivs(initialView)}
             </div>
           </div>
         </div>
@@ -111,6 +213,7 @@ export function renderContributionsSection(): string {
 
 export function initContributionsEvents(): void {
   const grid = document.getElementById('heatmap-squares-grid');
+  const monthsGrid = document.getElementById('heatmap-months-grid');
   const statusEl = document.getElementById('heatmap-hover-status');
 
   if (grid && statusEl) {
@@ -142,26 +245,25 @@ export function initContributionsEvents(): void {
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
       if (data && Array.isArray(data.contributions)) {
-        const sorted = [...data.contributions].sort((a: { date: string }, b: { date: string }) =>
-          a.date.localeCompare(b.date)
-        );
-        const today = new Date();
-        const last364 = sorted.filter((x: { date: string }) => new Date(x.date) <= today).slice(-364);
-        const total = last364.reduce((acc: number, cur: { count?: number }) => acc + (cur.count || 0), 0);
-        const totalEl = document.getElementById('gh-total-contribs');
-        if (totalEl && total > 0) totalEl.textContent = total.toLocaleString();
+        const liveView = buildCalendarView(data.contributions as ContributionItem[]);
+        if (liveView.squares.length === 0) return;
 
-        if (grid && last364.length > 0) {
-          const squares = grid.querySelectorAll<HTMLElement>('.heat-sq');
-          last364.forEach((c: { level: number; count: number; date: string }, idx: number) => {
-            const sq = squares[idx];
-            if (!sq) return;
-            sq.className = `heat-sq l-${c.level}`;
-            sq.setAttribute('data-count', String(c.count));
-            const dateStr = new Date(c.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-            sq.setAttribute('data-date', dateStr);
-            sq.setAttribute('title', `${c.count === 0 ? 'No' : c.count} contributions on ${dateStr}`);
-          });
+        const totalEl = document.getElementById('gh-total-contribs');
+        const streakEl = document.getElementById('gh-longest-streak');
+        if (totalEl && liveView.totalContributions > 0) {
+          totalEl.textContent = liveView.totalContributions.toLocaleString();
+        }
+        if (streakEl && liveView.longestStreakDays > 0) {
+          streakEl.textContent = `${liveView.longestStreakDays}d`;
+        }
+
+        if (monthsGrid) {
+          monthsGrid.style.setProperty('--weeks', String(liveView.weeksCount));
+          monthsGrid.innerHTML = renderMonthSpans(liveView);
+        }
+        if (grid) {
+          grid.style.setProperty('--weeks', String(liveView.weeksCount));
+          grid.innerHTML = renderSquareDivs(liveView);
         }
       }
     })

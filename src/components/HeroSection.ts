@@ -56,8 +56,8 @@ const HERO_SHOWCASE_SETS: HeroShowcaseSet[] = [
   {
     key: 'more-mobile',
     label: 'More Mobile',
-    defaultTitle: 'Android & KMP Builds',
-    defaultStack: 'Android · Kotlin · KMP · Room',
+    defaultTitle: 'Android & Flutter Builds',
+    defaultStack: 'Kotlin · Compose · Room · Flutter',
     slots: [
       {
         id: 'piatto',
@@ -76,12 +76,12 @@ const HERO_SHOWCASE_SETS: HeroShowcaseSet[] = [
         stack: 'Kotlin · WorkManager',
       },
       {
-        id: 'newspulse',
-        img: '/assets/newspulse/newspulse-1.webp',
-        alt: 'NewsPulse Kotlin Multiplatform news feed',
-        title: 'NewsPulse',
-        sub: 'KMP News Reader',
-        stack: 'KMP · Compose · Ktor',
+        id: 'nile',
+        img: '/assets/nile/nile-1.webp',
+        alt: 'Nile Flutter e-commerce storefront home screen',
+        title: 'Nile',
+        sub: 'Flutter E-Commerce',
+        stack: 'Flutter · Firebase · BLoC',
       },
     ],
   },
@@ -262,7 +262,7 @@ export function renderKeynoteStatement(): string {
 
         <div class="kn-metrics">
           <div class="kn-metric">
-            <strong data-count-up="12" data-suffix="+">12+</strong>
+            <strong data-count-up="15">15</strong>
             <span>Shipped Builds</span>
           </div>
           <div class="kn-metric">
