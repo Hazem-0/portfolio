@@ -66,13 +66,19 @@ a {
   color: inherit;
 }
 
-/* Tabular Numerals for Measurements, Metrics, Dates & Clocks */
+/* Tabular Numerals for Measurements, Metrics, Dates, Phone Numbers & Clocks */
+.tabular,
 [data-count-up],
 .kn-metric strong,
 .gh-kpi strong,
 .sc-clock-digits,
 .bg-date {
   font-variant-numeric: tabular-nums;
+}
+
+.ap-link-phone,
+.sf-phone {
+  white-space: nowrap;
 }
 
 :focus-visible {

@@ -2,6 +2,7 @@
 // + Chapter 3 — Scroll-Illuminated Apple Keynote Typography Band
 import { iconSvg } from '../utils/icons';
 import githubData from '../data/githubData.json';
+import profile from '../content/profile.json';
 
 interface HeroShowcaseApp {
   id: string;
@@ -128,10 +129,11 @@ export function renderHeroSection(): string {
             <a href="/cv.pdf" download class="ap-btn ap-btn-outline">Download CV</a>
           </div>
 
-          <div class="ap-hero-links" aria-label="External profiles">
-            <a href="https://github.com/Hazem-0" target="_blank" rel="noopener" class="ap-link">GitHub ${iconSvg('arrow-up-right', { size: 14 })}</a>
-            <a href="https://linkedin.com/in/hazem-abdelraouf" target="_blank" rel="noopener" class="ap-link">LinkedIn ${iconSvg('arrow-up-right', { size: 14 })}</a>
-            <a href="mailto:hazemabdelraouf6@gmail.com" class="ap-link">Email</a>
+          <div class="ap-hero-links" aria-label="External profiles and direct contact">
+            <a href="${profile.github}" target="_blank" rel="noopener" class="ap-link">GitHub ${iconSvg('arrow-up-right', { size: 14 })}</a>
+            <a href="${profile.linkedin}" target="_blank" rel="noopener" class="ap-link">LinkedIn ${iconSvg('arrow-up-right', { size: 14 })}</a>
+            <a href="mailto:${profile.email}" class="ap-link">Email</a>
+            <a href="tel:${profile.phone.replace(/\s+/g, '')}" class="ap-link tabular ap-link-phone">${profile.phone}</a>
           </div>
         </div>
 

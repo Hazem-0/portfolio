@@ -1,9 +1,12 @@
 // Chapter 6 — Studio Black Contact Split (5-col Direct Info + Live Cairo Clock / 7-col Inquiry Form)
 import { playTapSound } from '../utils/audio';
 import { iconSvg } from '../utils/icons';
+import profile from '../content/profile.json';
 
 export function renderContactSection(): string {
-  const email = 'hazemabdelraouf6@gmail.com';
+  const email = profile.email;
+  const phone = profile.phone;
+  const phoneHref = `tel:${phone.replace(/\s+/g, '')}`;
   const inquiryTypes = [
     { label: 'Engineering Role', subject: 'Software Engineer Role Opportunity' },
     { label: 'Build a Product', subject: 'New Software / App Project Inquiry' },
@@ -34,16 +37,32 @@ export function renderContactSection(): string {
             </div>
 
             <div class="sc-actions">
-              <button type="button" class="sc-copy-pill" id="contact-copy-email-btn" aria-label="Copy email address">
-                <span class="sc-copy-text">${email}</span>
-                <span class="sc-copy-icon" id="contact-copy-icon">${iconSvg('copy', { size: 15 })}</span>
-              </button>
+              <div class="sc-direct-pills">
+                <button type="button" class="sc-copy-pill" id="contact-copy-email-btn" aria-label="Copy email address">
+                  <span class="sc-copy-lead">
+                    <span class="sc-lead-icon">${iconSvg('mail', { size: 15 })}</span>
+                    <span class="sc-copy-text">${email}</span>
+                  </span>
+                  <span class="sc-copy-icon" id="contact-copy-icon">${iconSvg('copy', { size: 15 })}</span>
+                </button>
+
+                <button type="button" class="sc-copy-pill" id="contact-copy-phone-btn" aria-label="Copy phone number">
+                  <span class="sc-copy-lead">
+                    <span class="sc-lead-icon">${iconSvg('phone', { size: 15 })}</span>
+                    <span class="sc-copy-text tabular">${phone}</span>
+                  </span>
+                  <span class="sc-copy-icon" id="contact-copy-phone-icon">${iconSvg('copy', { size: 15 })}</span>
+                </button>
+              </div>
 
               <div class="sc-links">
-                <a href="https://github.com/Hazem-0" target="_blank" rel="noopener" class="ap-link">
+                <a href="${phoneHref}" class="ap-link">
+                  Call ${iconSvg('phone', { size: 13 })}
+                </a>
+                <a href="${profile.github}" target="_blank" rel="noopener" class="ap-link">
                   GitHub ${iconSvg('arrow-up-right', { size: 14 })}
                 </a>
-                <a href="https://linkedin.com/in/hazem-abdelraouf" target="_blank" rel="noopener" class="ap-link">
+                <a href="${profile.linkedin}" target="_blank" rel="noopener" class="ap-link">
                   LinkedIn ${iconSvg('arrow-up-right', { size: 14 })}
                 </a>
                 <a href="/cv.pdf" download class="ap-link">
@@ -110,18 +129,26 @@ export function renderContactSection(): string {
 }
 
 export function initContactEvents(): void {
-  const copyBtn = document.getElementById('contact-copy-email-btn');
-  const copyIcon = document.getElementById('contact-copy-icon');
-  copyBtn?.addEventListener('click', () => {
-    navigator.clipboard.writeText('hazemabdelraouf6@gmail.com').catch(() => {});
-    playTapSound(820, 0.04);
-    if (copyIcon) {
-      copyIcon.innerHTML = iconSvg('check', { size: 15, color: 'var(--live-green)', strokeWidth: 2.5 });
-      window.setTimeout(() => {
-        copyIcon.innerHTML = iconSvg('copy', { size: 15 });
-      }, 1800);
-    }
-  });
+  const bindCopyPill = (btnId: string, iconId: string, value: string): void => {
+    const btn = document.getElementById(btnId);
+    const icon = document.getElementById(iconId);
+    let resetTimer: number | undefined;
+
+    btn?.addEventListener('click', () => {
+      navigator.clipboard.writeText(value).catch(() => {});
+      playTapSound(820, 0.04);
+      if (icon) {
+        window.clearTimeout(resetTimer);
+        icon.innerHTML = iconSvg('check', { size: 15, color: 'var(--live-green)', strokeWidth: 2.5 });
+        resetTimer = window.setTimeout(() => {
+          icon.innerHTML = iconSvg('copy', { size: 15 });
+        }, 1800);
+      }
+    });
+  };
+
+  bindCopyPill('contact-copy-email-btn', 'contact-copy-icon', profile.email);
+  bindCopyPill('contact-copy-phone-btn', 'contact-copy-phone-icon', profile.phone);
 
   const pills = document.querySelectorAll<HTMLButtonElement>('.sc-topic-pill');
   const subjectInput = document.getElementById('subject') as HTMLInputElement | null;
@@ -151,6 +178,6 @@ export function initContactEvents(): void {
 
     if (status) status.textContent = 'Opening your email app with a prepared draft.';
     playTapSound(700, 0.04);
-    window.location.href = `mailto:hazemabdelraouf6@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 }

@@ -4,6 +4,7 @@ import { iconSvg } from '../utils/icons';
 import { pauseSmoothScroll, resumeSmoothScroll, scrollToTarget } from '../utils/animations';
 import { triggerMatrixRain, unlockEasterEgg } from '../utils/easterEggs';
 import realGithubData from '../data/githubData.json';
+import profile from '../content/profile.json';
 
 export function renderCommandPalette(): string {
   return `
@@ -90,12 +91,21 @@ export function renderCommandPalette(): string {
             <span class="cmd-item-icon">${iconSvg('mail', { size: 16 })}</span>
             <div class="cmd-item-info">
               <div class="cmd-item-title">Contact</div>
-              <div class="cmd-item-sub">Direct email, live Cairo time &amp; inquiry form</div>
+              <div class="cmd-item-sub">Direct email, phone, live Cairo time &amp; inquiry form</div>
             </div>
             <kbd class="cmd-kbd">Jump</kbd>
           </button>
 
           <div class="cmd-group-label">Actions</div>
+
+          <button type="button" class="cmd-item" data-action="copy-phone">
+            <span class="cmd-item-icon">${iconSvg('phone', { size: 16 })}</span>
+            <div class="cmd-item-info">
+              <div class="cmd-item-title">Copy Phone Number</div>
+              <div class="cmd-item-sub">${profile.phone}</div>
+            </div>
+            <kbd class="cmd-kbd">Copy</kbd>
+          </button>
 
           <button type="button" class="cmd-item" data-action="download-cv">
             <span class="cmd-item-icon">${iconSvg('download', { size: 16 })}</span>
@@ -336,6 +346,8 @@ export function initCommandPaletteEvents(): void {
     if (action.startsWith('nav-')) {
       const targetId = action.replace('nav-', '');
       scrollToTarget(`#${targetId}`, targetId === 'hero' ? 0 : -48);
+    } else if (action === 'copy-phone') {
+      navigator.clipboard.writeText(profile.phone).catch(() => {});
     } else if (action === 'download-cv') {
       const a = document.createElement('a');
       a.href = '/cv.pdf';

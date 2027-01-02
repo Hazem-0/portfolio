@@ -23,6 +23,7 @@ import { renderProjectModal, initProjectModalEvents } from './components/Project
 import { initEasterEggs } from './utils/easterEggs';
 import { initTheme } from './utils/theme';
 import { iconSvg } from './utils/icons';
+import profile from './content/profile.json';
 import {
   initSmoothScroll,
   initHero3DStage,
@@ -36,14 +37,17 @@ import {
 } from './utils/animations';
 
 function renderFooter(): string {
+  const phoneHref = `tel:${profile.phone.replace(/\s+/g, '')}`;
   return `
     <footer class="studio-footer">
       <div class="studio-wrap">
         <div class="sf-inner">
-          <span class="sf-copy">© 2026 Hazem Abdelraouf Mohammed · Cairo, Egypt</span>
+          <span class="sf-copy">© 2026 ${profile.fullName} · ${profile.location}</span>
           <div class="sf-links">
-            <a href="https://github.com/Hazem-0" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://linkedin.com/in/hazem-abdelraouf" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="${phoneHref}" class="tabular sf-phone">${profile.phone}</a>
+            <a href="mailto:${profile.email}">Email</a>
+            <a href="${profile.github}" target="_blank" rel="noopener">GitHub</a>
+            <a href="${profile.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
             <a href="#hero" class="sf-top-btn" aria-label="Back to top" title="Back to top">${iconSvg('arrow-up', { size: 16 })}</a>
           </div>
         </div>

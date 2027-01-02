@@ -4,6 +4,7 @@ import { renderClockDial, initClockDial } from './ClockDial';
 import { initGlobe3D } from './Globe3D';
 import { playSuccessSound } from '../utils/audio';
 import { iconSvg } from '../utils/icons';
+import profile from '../content/profile.json';
 
 export function renderAboutBento(): string {
   return `
@@ -37,10 +38,14 @@ export function renderAboutBento(): string {
 
           <div class="profile-actions-row">
             <button type="button" class="copy-email-pill" id="bento-copy-email" title="Click to copy email">
-              <span>hazemabdelraouf6@gmail.com</span>
+              <span>${profile.email}</span>
               <span id="copy-email-icon">${iconSvg('copy', { size: 13 })}</span>
             </button>
-            <span class="location-tag">${iconSvg('map-pin', { size: 13 })} Cairo, Egypt</span>
+            <a href="tel:${profile.phone.replace(/\s+/g, '')}" class="copy-email-pill tabular" title="Call ${profile.phone}">
+              <span>${profile.phone}</span>
+              <span>${iconSvg('phone', { size: 13 })}</span>
+            </a>
+            <span class="location-tag">${iconSvg('map-pin', { size: 13 })} ${profile.location}</span>
           </div>
         </div>
 
@@ -81,7 +86,7 @@ export function initAboutBentoEvents(): void {
   const copyBtn = document.getElementById('bento-copy-email');
   const copyIcon = document.getElementById('copy-email-icon');
   copyBtn?.addEventListener('click', () => {
-    navigator.clipboard.writeText('hazemabdelraouf6@gmail.com').catch(() => {});
+    navigator.clipboard.writeText(profile.email).catch(() => {});
     playSuccessSound();
     if (copyIcon) copyIcon.innerHTML = iconSvg('check', { size: 13, color: 'var(--cat-emerald)', strokeWidth: 2.5 });
     window.setTimeout(() => {

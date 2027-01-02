@@ -91,6 +91,12 @@
   padding-top: 4px;
 }
 
+.sc-direct-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .sc-copy-pill {
   display: inline-flex;
   align-items: center;
@@ -99,7 +105,7 @@
   max-width: 340px;
   width: 100%;
   height: 46px;
-  padding: 0 8px 0 18px;
+  padding: 0 8px 0 16px;
   border: 1px solid var(--line-hairline);
   border-radius: var(--radius-pill);
   background: var(--tile-bg);
@@ -107,11 +113,27 @@
   font-family: var(--font-mono);
   font-size: 0.8rem;
   cursor: pointer;
-  transition: background-color 180ms var(--ease-control);
+  transition: background-color 180ms var(--ease-control), border-color 180ms var(--ease-control);
 }
 
 .sc-copy-pill:hover {
   background: var(--tile-hover);
+  border-color: var(--line-strong);
+}
+
+.sc-copy-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sc-lead-icon {
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .sc-copy-text {
