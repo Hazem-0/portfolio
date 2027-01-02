@@ -304,7 +304,7 @@
     "tags": ["Unity 3D", "C#", "Game Architecture", "AI State Machines", "VFX Shaders"],
     "github": "https://github.com/Hazem-0/Dooms-Countdown",
     "formFactor": "desktop",
-    "coverImage": "/assets/dooms-countdown/main-menu.jpg",
+    "coverImage": "/assets/dooms-countdown/mockups/mockup-01-hero-showcase.webp",
     "screenshots": [
       { "src": "/assets/dooms-countdown/mockups/mockup-01-hero-showcase.webp", "caption": "Showcase — Meet Doom's Countdown (Hero Campaign)", "kind": "mockup" },
       { "src": "/assets/dooms-countdown/mockups/mockup-02-combat-arena.webp", "caption": "Showcase — Combat, Arena & Boss Encounters", "kind": "mockup" },

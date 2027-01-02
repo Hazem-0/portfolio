@@ -49,6 +49,10 @@ export function renderProjectsSection(): string {
     { idx: 0, label: 'Hero', src: '/assets/local-file-agent/mockups/mockup-01-hero-showcase.webp', alt: 'Local File Agent Hero Campaign — Windows Desktop AI Search' },
     { idx: 1, label: 'RAG & OCR', src: '/assets/local-file-agent/mockups/mockup-02-rag-ocr-workspace.webp', alt: 'Local File Agent Hybrid Semantic Search & RTL Workspace mockup' },
   ];
+  const doomsCountdownMockups = [
+    { idx: 0, label: 'Hero', src: '/assets/dooms-countdown/mockups/mockup-01-hero-showcase.webp', alt: "Doom's Countdown Hero Campaign — 3D Action Game Showcase" },
+    { idx: 1, label: 'Combat', src: '/assets/dooms-countdown/mockups/mockup-02-combat-arena.webp', alt: "Doom's Countdown Combat, Dungeon Arena & Boss Encounters mockup" },
+  ];
   const ticTacToeMockups = [
     { idx: 0, label: 'Hero', src: '/assets/tic-tac-toe/mockups/mockup-01-hero-showcase.webp', alt: 'Tic-Tac-Toe Neon Hero Campaign — Client & Server Showcase' },
     { idx: 1, label: 'AI & Arena', src: '/assets/tic-tac-toe/mockups/mockup-02-ai-multiplayer.webp', alt: 'Tic-Tac-Toe Minimax AI & Real-Time Online Arena mockup' },
@@ -178,11 +182,9 @@ export function renderProjectsSection(): string {
           </div>
         </article>
 
-        <!-- Sheet 3: Doom's Countdown (Cinematic Full-Bleed Menu Art) -->
-        <article class="stack-sheet sheet-game">
-          <img class="sheet-game-bg" src="/assets/dooms-countdown/main-menu.jpg" alt="Doom's Countdown main menu" style="object-position: center 28%;" loading="lazy" decoding="async" />
-          <div class="sheet-game-scrim"></div>
-          <div class="sheet-copy sheet-copy-over">
+        <!-- Sheet 3: Doom's Countdown (3D Action Game) -->
+        <article class="stack-sheet sheet-dark sheet-game">
+          <div class="sheet-copy">
             <div class="sheet-title-row">
               ${renderProjectLogo('dooms-countdown', '/assets/logos/projects/dooms-countdown.webp', "Doom's Countdown", 'sheet-logo')}
               <h3>Doom’s Countdown</h3>
@@ -191,8 +193,49 @@ export function renderProjectsSection(): string {
             <p class="sheet-desc">Third-person combat game built with custom melee controllers, enemy wave AI state machines, cutscene sequencing, and real-time dungeon slash shaders.</p>
             <div class="sheet-actions">
               <button type="button" class="ap-btn ap-btn-primary" data-open-video="dooms-countdown">${iconSvg('play', { size: 14 })} Watch Gameplay</button>
-              <button type="button" class="ap-btn ap-btn-outline-dark" data-open-modal="dooms-countdown">Screenshots</button>
+              <button type="button" class="ap-btn ap-btn-outline" data-open-modal="dooms-countdown">Screenshots</button>
               <a href="https://github.com/Hazem-0/Dooms-Countdown" target="_blank" rel="noopener" class="ap-link">GitHub ${iconSvg('arrow-up-right', { size: 15 })}</a>
+            </div>
+          </div>
+
+          <div class="sheet-media sheet-media-mockup" data-mockup-switcher>
+            <div
+              class="sheet-mockup-frame"
+              id="dc-sheet-mockup-frame"
+              data-open-modal="dooms-countdown"
+              data-initial-index="0"
+              role="button"
+              tabindex="0"
+              aria-label="Inspect Doom's Countdown showcase mockups"
+            >
+              <img
+                class="sheet-mockup-img"
+                id="dc-sheet-mockup-img"
+                src="${doomsCountdownMockups[0].src}"
+                alt="${doomsCountdownMockups[0].alt}"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="sheet-mockup-badge" aria-hidden="true">
+                Inspect all 6 screens &amp; mockups ${iconSvg('arrow-up-right', { size: 13 })}
+              </span>
+            </div>
+            <div class="sheet-mockup-tabs" role="tablist" aria-label="Doom's Countdown showcase mockups">
+              ${doomsCountdownMockups
+                .map(
+                  (m, i) => `
+                  <button
+                    type="button"
+                    role="tab"
+                    class="sheet-mockup-tab${i === 0 ? ' active' : ''}"
+                    aria-selected="${i === 0}"
+                    data-mockup-idx="${m.idx}"
+                    data-mockup-src="${m.src}"
+                    data-mockup-alt="${m.alt}"
+                  >${m.label}</button>
+                `
+                )
+                .join('')}
             </div>
           </div>
         </article>

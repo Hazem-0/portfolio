@@ -66,30 +66,8 @@
   background: #060918;
 }
 
-.sheet-game {
-  position: sticky;
-  top: 80px;
-  grid-template-columns: 1fr;
-  align-items: end;
-  background: #111114;
-  color: #F5F5F7;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 36px 80px -24px rgba(0, 0, 0, 0.65);
-}
-
-.sheet-game-bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-}
-
-.sheet-game-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.48) 54%, rgba(0, 0, 0, 0.14) 100%);
-  z-index: 1;
+.sheet-game .sheet-mockup-frame {
+  background: #14090A;
 }
 
 .sheet-copy {
@@ -166,32 +144,6 @@
   line-height: 1.55;
   color: var(--ink-secondary);
   text-wrap: pretty;
-}
-
-/* Keep cinematic gameplay text high-contrast white in BOTH Light & Dark modes */
-.sheet-copy-over h3 {
-  color: #F5F5F7;
-}
-
-.sheet-copy-over .sheet-cat {
-  color: #B4B4BC;
-}
-
-.sheet-copy-over .sheet-desc {
-  color: #D2D2D7;
-}
-
-.sheet-copy-over .ap-btn-outline-dark {
-  color: #F5F5F7;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.34);
-}
-
-.sheet-copy-over .ap-btn-outline-dark:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.sheet-copy-over .ap-link {
-  color: #58AEFF;
 }
 
 .sheet-actions {
@@ -530,9 +482,6 @@
   .sheet-mockup-badge {
     opacity: 1;
     transform: none;
-  }
-  .sheet-game {
-    min-height: 400px;
   }
   .gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
